@@ -10,6 +10,7 @@ import { usePathname } from "next/navigation";
 
 import Logo from "@/shared/brand/logo";
 import { Button } from "@/shared/components/button";
+import { ThemeSwitcher } from "@/shared/theme/theme-switcher";
 
 export default function Header() {
   const pathname = usePathname();
@@ -81,7 +82,7 @@ export default function Header() {
           {/* Social icons - appears below on mobile, to the right on desktop */}
           <div className="relative z-101 flex w-full items-center gap-4 md:ml-auto md:w-auto">
             {/* Social icons */}
-            <div className="hidden items-center md:ml-auto md:flex">
+            <div className="hidden items-center pr-9 md:ml-auto md:flex">
               {SOCIAL_LINKS.map(({ href, icon }) => (
                 <Button
                   key={href}
@@ -96,6 +97,13 @@ export default function Header() {
           </div>
         </div>
       </motion.header>
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-101">
+        <div className="container flex justify-end items-center px-4 py-2 mx-auto max-w-6xl h-[70px] md:h-[84px]">
+          <div className="pointer-events-auto">
+            <ThemeSwitcher />
+          </div>
+        </div>
+      </div>
       {/* Spacer so content isn't hidden under the fixed header on non-home pages */}
       {!isHome && <div className="h-[70px] md:h-[84px]" aria-hidden="true" />}
     </>
