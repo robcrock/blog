@@ -1,3 +1,4 @@
+import addonDocs from "@storybook/addon-docs";
 import { definePreview } from "@storybook/react-vite";
 
 import "../src/app/globals.css";
@@ -5,7 +6,6 @@ import "../src/app/globals.css";
 import { ThemeProvider } from "../src/shared/theme/theme-provider";
 
 import "./fonts.css"; // Define font CSS variables for Storybook
-import addonDocs from "@storybook/addon-docs";
 
 export default definePreview({
   parameters: {
