@@ -1,9 +1,7 @@
-// src/components/playgrounds/popover-playground.stories.tsx
-import type { Meta, StoryObj } from "@storybook/react-vite";
-
+import preview from "../../../../.storybook/preview";
 import { PopoverPlayground } from "./";
 
-const meta = {
+const meta = preview.meta({
   title: "Playgrounds/PopoverPlayground",
   component: PopoverPlayground,
   parameters: {
@@ -16,9 +14,6 @@ const meta = {
     },
   },
   tags: ["autodocs"],
-} satisfies Meta<typeof PopoverPlayground>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();

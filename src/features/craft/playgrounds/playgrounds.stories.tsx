@@ -1,9 +1,8 @@
-// src/components/playgrounds/playgrounds.stories.tsx
 import React from "react";
 
-import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Toaster } from "sonner";
 
+import preview from "../../../../.storybook/preview";
 import { PopoverPlayground, ToastPlayground, TransformPlayground } from "./";
 
 /**
@@ -30,7 +29,7 @@ import { PopoverPlayground, ToastPlayground, TransformPlayground } from "./";
  * - `PlaygroundCode`: Code snippet display
  * - Control components: `RangeControl`, `SelectControl`, `ButtonControl`
  */
-const meta = {
+const meta = preview.meta({
   title: "Playgrounds/Overview",
   parameters: {
     layout: "padded",
@@ -42,10 +41,7 @@ const meta = {
     },
   },
   tags: ["autodocs"],
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * ## Transform Playground
@@ -58,7 +54,7 @@ type Story = StoryObj<typeof meta>;
  *
  * Features smooth spring animations using Framer Motion and responds to hover interactions.
  */
-export const Transform: Story = {
+export const Transform = meta.story({
   render: () => <TransformPlayground />,
   parameters: {
     docs: {
@@ -68,7 +64,7 @@ export const Transform: Story = {
       },
     },
   },
-};
+});
 
 /**
  * ## Toast Playground
@@ -80,7 +76,7 @@ export const Transform: Story = {
  *
  * Built using the Sonner library for beautiful, accessible toast notifications.
  */
-export const Toast: Story = {
+export const Toast = meta.story({
   render: () => (
     <>
       <ToastPlayground />
@@ -95,7 +91,7 @@ export const Toast: Story = {
       },
     },
   },
-};
+});
 
 /**
  * ## Popover Playground
@@ -108,7 +104,7 @@ export const Toast: Story = {
  * Shows best practices for origin-aware animations where the popover appears
  * to "grow" from the trigger element.
  */
-export const Popover: Story = {
+export const Popover = meta.story({
   render: () => <PopoverPlayground />,
   parameters: {
     docs: {
@@ -118,7 +114,7 @@ export const Popover: Story = {
       },
     },
   },
-};
+});
 
 /**
  * ## All Playgrounds
@@ -128,7 +124,7 @@ export const Popover: Story = {
  * - Testing interactions between multiple playgrounds
  * - Visual regression testing
  */
-export const AllPlaygrounds: Story = {
+export const AllPlaygrounds = meta.story({
   render: () => (
     <div className="space-y-8">
       <TransformPlayground />
@@ -145,7 +141,7 @@ export const AllPlaygrounds: Story = {
       },
     },
   },
-};
+});
 
 /**
  * ## Playground Components
@@ -229,9 +225,9 @@ export const AllPlaygrounds: Story = {
  * 4. **Performance**: Optimized animations using transform and opacity
  * 5. **Consistency**: Follows the design system's spacing and color tokens
  */
-export const ComponentDocumentation: Story = {
+export const ComponentDocumentation = meta.story({
   render: () => (
-    <div className="p-8 max-w-none prose dark:prose-invert">
+    <div className="prose dark:prose-invert max-w-none p-8">
       <p className="text-lg">
         See the documentation above for detailed information about the
         playground component system and how to create your own interactive
@@ -247,4 +243,4 @@ export const ComponentDocumentation: Story = {
       },
     },
   },
-};
+});

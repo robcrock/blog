@@ -1,7 +1,6 @@
 import React from "react";
 
-import type { Meta, StoryObj } from "@storybook/react-vite";
-
+import preview from "../../../.storybook/preview";
 import {
   Card,
   CardContent,
@@ -11,16 +10,12 @@ import {
   CardTitle,
 } from "./card";
 
-const meta = {
+const meta = preview.meta({
   title: "UI/Card",
   component: Card,
-} satisfies Meta<typeof Card>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   render: () => (
     <Card className="w-[380px]">
       <CardHeader>
@@ -28,33 +23,32 @@ export const Default: Story = {
         <CardDescription>You have 3 unread messages.</CardDescription>
       </CardHeader>
       <CardContent>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-muted-foreground text-sm">
           Stay up to date with your latest notifications and updates from your
           team.
         </p>
       </CardContent>
       <CardFooter className="gap-2">
-        <button className="px-4 py-2 text-sm font-medium rounded bg-primary text-primary-foreground hover:bg-primary/90">
+        <button className="bg-primary text-primary-foreground hover:bg-primary/90 rounded px-4 py-2 text-sm font-medium">
           Mark all as read
         </button>
-        <button className="px-4 py-2 text-sm font-medium rounded border border-input hover:bg-accent">
+        <button className="border-input hover:bg-accent rounded border px-4 py-2 text-sm font-medium">
           Settings
         </button>
       </CardFooter>
     </Card>
   ),
-};
+});
 
-export const WithImage: Story = {
+export const WithImage = meta.story({
   render: () => (
     <Card className="w-[350px] overflow-hidden">
-      <div className="relative w-full h-48">
-        {/* Storybook renders this with Vite, not the Next image optimizer. */}
+      <div className="relative h-48 w-full">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/featured-projects/bookmark_landing_page.png"
           alt="Bookmark Landing Page"
-          className="object-cover w-full h-full"
+          className="h-full w-full object-cover"
         />
       </div>
       <CardHeader>
@@ -62,7 +56,7 @@ export const WithImage: Story = {
         <CardDescription>Next.js • Tailwind • Shadcn</CardDescription>
       </CardHeader>
       <CardContent>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-muted-foreground text-sm">
           This challenge will really test your layout skills. There are also
           areas that will require some JavaScript.
         </p>
@@ -70,16 +64,16 @@ export const WithImage: Story = {
       <CardFooter>
         <a
           href="#"
-          className="text-sm font-medium text-primary hover:underline"
+          className="text-primary text-sm font-medium hover:underline"
         >
           View Project →
         </a>
       </CardFooter>
     </Card>
   ),
-};
+});
 
-export const Simple: Story = {
+export const Simple = meta.story({
   render: () => (
     <Card className="w-[300px]">
       <CardHeader>
@@ -87,25 +81,25 @@ export const Simple: Story = {
       </CardHeader>
       <CardContent>
         <div className="space-y-2">
-          <div className="flex gap-2 items-center">
-            <div className="w-8 h-8 bg-linear-to-br from-purple-500 to-pink-500 rounded-full" />
+          <div className="flex items-center gap-2">
+            <div className="h-8 w-8 rounded-full bg-linear-to-br from-purple-500 to-pink-500" />
             <span className="text-sm">Sarah Johnson</span>
           </div>
-          <div className="flex gap-2 items-center">
-            <div className="w-8 h-8 bg-linear-to-br from-blue-500 to-cyan-500 rounded-full" />
+          <div className="flex items-center gap-2">
+            <div className="h-8 w-8 rounded-full bg-linear-to-br from-blue-500 to-cyan-500" />
             <span className="text-sm">Mike Chen</span>
           </div>
-          <div className="flex gap-2 items-center">
-            <div className="w-8 h-8 bg-linear-to-br from-orange-500 to-yellow-500 rounded-full" />
+          <div className="flex items-center gap-2">
+            <div className="h-8 w-8 rounded-full bg-linear-to-br from-orange-500 to-yellow-500" />
             <span className="text-sm">Emily Davis</span>
           </div>
         </div>
       </CardContent>
     </Card>
   ),
-};
+});
 
-export const WithoutFooter: Story = {
+export const WithoutFooter = meta.story({
   render: () => (
     <Card className="w-[380px]">
       <CardHeader>
@@ -114,22 +108,22 @@ export const WithoutFooter: Story = {
       </CardHeader>
       <CardContent>
         <div className="space-y-4">
-          <div className="flex justify-between items-center">
-            <span className="text-sm text-muted-foreground">Page Views</span>
+          <div className="flex items-center justify-between">
+            <span className="text-muted-foreground text-sm">Page Views</span>
             <span className="text-2xl font-bold">12,543</span>
           </div>
-          <div className="flex justify-between items-center">
-            <span className="text-sm text-muted-foreground">
+          <div className="flex items-center justify-between">
+            <span className="text-muted-foreground text-sm">
               Unique Visitors
             </span>
             <span className="text-2xl font-bold">8,291</span>
           </div>
-          <div className="flex justify-between items-center">
-            <span className="text-sm text-muted-foreground">Bounce Rate</span>
+          <div className="flex items-center justify-between">
+            <span className="text-muted-foreground text-sm">Bounce Rate</span>
             <span className="text-2xl font-bold">42%</span>
           </div>
         </div>
       </CardContent>
     </Card>
   ),
-};
+});

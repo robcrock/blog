@@ -1,15 +1,12 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../.storybook/preview";
 import { SectionHeader } from "./SectionHeader";
 
-const meta = {
+const meta = preview.meta({
   title: "Layout/SectionHeader",
   component: SectionHeader,
   tags: ["autodocs"],
-} satisfies Meta<typeof SectionHeader>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: { label: "LAB", href: "/lab", linkLabel: "view all" },
-};
+});

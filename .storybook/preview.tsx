@@ -1,12 +1,13 @@
-import type { Preview } from "@storybook/react";
+import addonDocs from "@storybook/addon-docs";
+import { definePreview } from "@storybook/react-vite";
 
 import "../src/app/globals.css";
 
 import { ThemeProvider } from "../src/shared/theme/theme-provider";
 
-import "./fonts.css"; // Define font CSS variables for Storybook
+import "./fonts.css";
 
-const preview: Preview = {
+export default definePreview({
   parameters: {
     controls: {
       matchers: {
@@ -45,6 +46,5 @@ const preview: Preview = {
       value: "light",
     },
   },
-};
-
-export default preview;
+  addons: [addonDocs()],
+});

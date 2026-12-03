@@ -1,13 +1,13 @@
-// This file has been automatically migrated to valid ESM format by Storybook.
 import { fileURLToPath } from "node:url";
-import type { StorybookConfig } from "@storybook/react-vite";
-import { mergeConfig } from "vite";
 import path, { dirname } from "path";
+
+import { defineMain } from "@storybook/react-vite/node";
+import { mergeConfig } from "vite";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-const config: StorybookConfig = {
+export default defineMain({
   stories: ["../src/**/*.stories.@(ts|tsx|mdx)"],
   addons: ["@storybook/addon-docs", "@storybook/addon-vitest"],
   framework: {
@@ -25,6 +25,4 @@ const config: StorybookConfig = {
       },
     });
   },
-};
-
-export default config;
+});
