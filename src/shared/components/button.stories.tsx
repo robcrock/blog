@@ -1,8 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-
+import preview from "../../../.storybook/preview";
 import { Button } from "./button";
 
-const meta = {
+const meta = preview.meta({
   title: "UI/Button",
   component: Button,
   parameters: {
@@ -26,77 +25,74 @@ const meta = {
       options: ["default", "sm", "lg", "icon"],
     },
   },
-} satisfies Meta<typeof Button>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: "Button",
     variant: "default",
   },
-};
+});
 
-export const Destructive: Story = {
+export const Destructive = meta.story({
   args: {
     children: "Delete",
     variant: "destructive",
   },
-};
+});
 
-export const Outline: Story = {
+export const Outline = meta.story({
   args: {
     children: "Outline",
     variant: "outline",
   },
-};
+});
 
-export const Secondary: Story = {
+export const Secondary = meta.story({
   args: {
     children: "Secondary",
     variant: "secondary",
   },
-};
+});
 
-export const Ghost: Story = {
+export const Ghost = meta.story({
   args: {
     children: "Ghost",
     variant: "ghost",
   },
-};
+});
 
-export const Link: Story = {
+export const Link = meta.story({
   args: {
     children: "Link",
     variant: "link",
   },
-};
+});
 
-export const Small: Story = {
+export const Small = meta.story({
   args: {
     children: "Small Button",
     size: "sm",
   },
-};
+});
 
-export const Large: Story = {
+export const Large = meta.story({
   args: {
     children: "Large Button",
     size: "lg",
   },
-};
+});
 
-export const Icon: Story = {
+export const Icon = meta.story({
   args: {
     children: "🚀",
     size: "icon",
   },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
     children: "Disabled",
     disabled: true,
   },
-};
+});

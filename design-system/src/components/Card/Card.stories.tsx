@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../.storybook/preview";
+import { Button } from "../Button";
 import {
   Card,
   CardContent,
@@ -7,19 +8,15 @@ import {
   CardHeader,
   CardTitle,
 } from "./Card";
-import { Button } from "../Button";
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Card",
   component: Card,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-} satisfies Meta<typeof Card>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   render: () => (
     <Card className="w-[360px]">
       <CardHeader>
@@ -27,7 +24,7 @@ export const Default: Story = {
         <CardDescription>Supporting description for the card.</CardDescription>
       </CardHeader>
       <CardContent>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-muted-foreground text-sm">
           Ported from the site shared UI kit.
         </p>
       </CardContent>
@@ -36,4 +33,4 @@ export const Default: Story = {
       </CardFooter>
     </Card>
   ),
-};
+});

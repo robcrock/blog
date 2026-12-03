@@ -1,17 +1,14 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../.storybook/preview";
 import { Skeleton } from "./Skeleton";
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Skeleton",
   component: Skeleton,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-} satisfies Meta<typeof Skeleton>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   render: () => (
     <div className="flex w-[280px] flex-col gap-3">
       <Skeleton className="h-4 w-3/4" />
@@ -19,4 +16,4 @@ export const Default: Story = {
       <Skeleton className="h-4 w-1/2" />
     </div>
   ),
-};
+});

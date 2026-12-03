@@ -1,9 +1,8 @@
 // src/components/playgrounds/TransformPlayground.stories.tsx
-import type { Meta, StoryObj } from "@storybook/react-vite";
-
+import preview from "../../../../.storybook/preview";
 import { TransformPlayground } from "./";
 
-const meta = {
+const meta = preview.meta({
   title: "Playgrounds/TransformPlayground",
   component: TransformPlayground,
   parameters: {
@@ -16,9 +15,6 @@ const meta = {
     },
   },
   tags: ["autodocs"],
-} satisfies Meta<typeof TransformPlayground>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();

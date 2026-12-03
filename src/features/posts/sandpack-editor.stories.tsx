@@ -1,19 +1,14 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-
+import preview from "../../../.storybook/preview";
 import { SandpackEditor } from "./sandpack-editor";
 
-const meta = {
+const meta = preview.meta({
   title: "Content/SandpackEditor",
   component: SandpackEditor,
-} satisfies Meta<typeof SandpackEditor>;
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-
-export const WithCustomCSS: Story = {
+export const WithCustomCSS = meta.story({
   args: {
     files: {
       "/App.tsx": {
@@ -75,4 +70,4 @@ root.render(
       },
     },
   },
-};
+});

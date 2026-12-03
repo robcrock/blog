@@ -1,16 +1,13 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../.storybook/preview";
 import { Logo } from "./Logo";
 
-const meta = {
+const meta = preview.meta({
   title: "Brand/Logo",
   component: Logo,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-} satisfies Meta<typeof Logo>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: { className: "text-foreground" },
-};
+});
