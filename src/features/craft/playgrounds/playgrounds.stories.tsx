@@ -1,4 +1,3 @@
-// src/components/playgrounds/playgrounds.stories.tsx
 import React from "react";
 
 import { Toaster } from "sonner";

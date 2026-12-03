@@ -5,7 +5,7 @@ import "../src/app/globals.css";
 
 import { ThemeProvider } from "../src/shared/theme/theme-provider";
 
-import "./fonts.css"; // Define font CSS variables for Storybook
+import "./fonts.css";
 
 export default definePreview({
   parameters: {

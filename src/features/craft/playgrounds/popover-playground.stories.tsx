@@ -1,4 +1,3 @@
-// src/components/playgrounds/popover-playground.stories.tsx
 import preview from "../../../../.storybook/preview";
 import { PopoverPlayground } from "./";
 

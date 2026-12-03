@@ -1,4 +1,3 @@
-// src/components/playgrounds/TransformPlayground.stories.tsx
 import preview from "../../../../.storybook/preview";
 import { TransformPlayground } from "./";
 

@@ -44,7 +44,6 @@ export const WithImage = meta.story({
   render: () => (
     <Card className="w-[350px] overflow-hidden">
       <div className="relative h-48 w-full">
-        {/* Storybook renders this with Vite, not the Next image optimizer. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/featured-projects/bookmark_landing_page.png"
