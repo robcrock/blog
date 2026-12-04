@@ -28,7 +28,9 @@ Preconditions:
 
 ## Gotchas
 
-- `ThemeSwitcher` exists in `src/shared/theme/theme-switcher.tsx` and is not rendered. The button name would be Toggle theme, from its visually hidden text.
-- `ThemeProvider` sets `forcedTheme` to `light`. A reader stays on light even if a later change mounts the button, until that force is removed.
+- `ThemeSwitcher` from `src/shared/theme/theme-switcher.tsx` renders once, in `src/shared/layout/header.tsx`. It sits outside `motion.header`, so it stays on screen and clickable on `/` while the hero hides the header bar. Its accessible name is Toggle theme, from `aria-label`.
+- `ThemeProvider` sets `defaultTheme` to `system` and forces no theme. A click on the button changes the html class between `light` and `dark`. The button stores that explicit choice in localStorage, so a reload keeps it.
+- With no stored choice, the page follows the browser color scheme. The CLI browser uses the Playwright default, which is light, so every command opens on light.
 - Dark CSS under the `.dark` class is present in `src/app/globals.css`. Adding that class from the browser console is not the reader path. The CLI refuses to do it.
 - `screenshot --theme light` passes because the page is already light. That does not prove the toggle.
+- `screenshot --theme dark` clicks Toggle theme and then captures the page. The pointer can remain on the button, so the button shows its accent hover. The page theme is still the proof.

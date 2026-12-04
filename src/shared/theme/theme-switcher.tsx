@@ -6,13 +6,14 @@ import { useTheme } from "next-themes";
 import { Button } from "@/shared/components/button";
 
 const ThemeSwitcher = () => {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
 
   return (
     <Button
       size="icon"
-      onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       variant="ghost"
+      aria-label="Toggle theme"
     >
       <LucideMoon className="w-4 h-4 transition-all scale-100 rotate-0 dark:-rotate-90 dark:scale-0" />
       <LucideSun className="absolute w-4 h-4 transition-transform scale-0 rotate-90 dark:rotate-0 dark:scale-100" />

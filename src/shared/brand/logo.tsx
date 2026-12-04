@@ -1,5 +1,7 @@
 import { ComponentProps } from "react";
 
+import { cn } from "@/shared/lib/utils";
+
 export function Logo({
   className,
   ...restProps
@@ -11,13 +13,13 @@ export function Logo({
       xmlns="http://www.w3.org/2000/svg"
       width="40"
       height="40"
-      className={className}
+      className={cn("text-foreground", className)}
       style={{ display: "block", flexShrink: 0 }}
       {...restProps}
     >
       <path
         d="M8 7.034L38.615 43.39a1 1 0 01-.764 1.644H8v-38z"
-        fill="#000"
+        fill="currentColor"
         fillOpacity={0.6}
       />
       <g filter="url(#filter0_d_185_3550)">
@@ -25,7 +27,7 @@ export function Logo({
           fillRule="evenodd"
           clipRule="evenodd"
           d="M26.02 6.966H8v31h18.02v-.009C34.34 37.683 41 30.86 41 22.483c0-8.377-6.66-15.2-14.98-15.474v-.043z"
-          fill="#000"
+          fill="currentColor"
           fillOpacity={0.6}
           shapeRendering="crispEdges"
         />

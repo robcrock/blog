@@ -57,7 +57,7 @@ On Linux, doctor reads `/proc` to see the process marker, the process tree, and 
 
 Prefer the accessible name `Toggle theme`, the route path, and the heading text. The viewport is 1280 by 800. Browser commands wait until every `svg circle` is fully opaque, or for 2 seconds. Pages with no such circles return at once.
 
-Theme `light` is the theme a reader gets. `ThemeProvider` in `src/shared/theme/theme-provider.tsx` sets `forcedTheme` to `light`. Theme `dark` is reached only by clicking the button named `Toggle theme`. That button is `ThemeSwitcher`, and no page renders it. `screenshot --theme dark`, `snapshot --theme dark`, and `toggle-theme` exit non-zero and name that fact. They do not add the `dark` class from script.
+Theme `light` is the theme the CLI opens on. `ThemeProvider` in `src/shared/theme/theme-provider.tsx` follows the system color scheme until a reader picks a theme, and the Playwright browser reports light. Theme `dark` is reached only by clicking the button named `Toggle theme`. That button is `ThemeSwitcher`, rendered once in the header, and it stays clickable on `/` while the hero hides the header bar. If the button is missing, `screenshot --theme dark`, `snapshot --theme dark`, and `toggle-theme` exit non-zero and name that fact. They do not add the `dark` class from script.
 
 ```bash
 node .cursor/skills/verify-robcrock/verify-robcrock.mjs screenshot / --theme light --out .cursor/skills/verify-robcrock/artifacts/home/light.png
