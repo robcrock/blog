@@ -5,10 +5,18 @@ export const SITE_URL = "https://robcrock.com";
 export const BLOG_TITLE = "Robert's Site";
 export const COLOR_THEME_COOKIE_NAME = "color-theme";
 
+export const POSTS_NAV_ITEM = {
+  id: "posts",
+  label: "POSTS",
+  href: "/posts",
+  page: "/posts",
+} as const;
+
 export const NAVIGATION_ITEMS = [
   { id: "lab", label: "LAB", href: "#lab", page: "/lab" },
   { id: "craft", label: "CRAFT", href: "#craft", page: "/craft" },
   { id: "projects", label: "WORK", href: "#projects", page: "/projects" },
+  POSTS_NAV_ITEM,
 ] as const;
 
 export const SOCIAL_LINKS = [

@@ -11,7 +11,7 @@ The posts index lists published writing. Each row opens that post.
 ## How to get to it (user POV)
 
 - Open `/posts`.
-- The home page does not link to `/posts`. Type the path or follow a link from a post.
+- Activate POSTS in the header. That link goes to `/posts`. On `/` the header stays off screen until the hero scrolls away.
 
 ## Driving it with verify-robcrock
 
@@ -26,6 +26,6 @@ Preconditions:
 
 ## Gotchas
 
-- The back link is named with the text Back to home and points at `/#posts`. The home page has no element with id `posts`, so the browser opens `/` and does not scroll to a posts section.
+- The back link is named with the text Back to home and points at `/`. The home page has no element with id `posts`.
 - An empty list would show No posts yet. This checkout has published posts. Do not unpublish them to see the empty copy.
 - The accessible name of a post link includes the topic, reading time, and title. Match the title text. Do not require the name to be the title alone.

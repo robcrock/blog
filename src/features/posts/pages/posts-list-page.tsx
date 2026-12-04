@@ -13,7 +13,7 @@ export function PostsListPage({ posts }: PostsListPageProps) {
       {/* Page Header */}
       <header className="mb-4 md:mb-8">
         <Link
-          href="/#posts"
+          href="/"
           className="inline-flex gap-2 items-center mb-6 text-sm font-medium transition-colors text-muted-foreground hover:text-primary"
         >
           ← Back to home
