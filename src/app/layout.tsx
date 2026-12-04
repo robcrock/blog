@@ -23,6 +23,11 @@ export const metadata = {
   },
   description:
     "Personal website of Robert Crocker. I build useful things, write about web development, and share interactive experiments.",
+  alternates: {
+    types: {
+      "application/rss+xml": "/rss.xml",
+    },
+  },
   keywords: [
     "web development",
     "frontend",
