@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-import { SOCIAL_LINKS } from "@/shared/lib/constants";
+import { POSTS_NAV_ITEM, SOCIAL_LINKS } from "@/shared/lib/constants";
 import { renderSocialIcon } from "@/shared/lib/social-icons";
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -55,7 +55,7 @@ export default function Header() {
         // @ts-expect-error - Framer Motion 11 + React 19 type compatibility issue
         className="fixed left-0 right-0 top-0 z-100 bg-background/95 backdrop-blur-xs"
       >
-        <div className="container flex flex-col items-center px-4 py-2 mx-auto max-w-6xl md:flex-row">
+        <div className="container relative flex flex-col items-center px-4 py-2 mx-auto max-w-6xl md:flex-row">
           {/* Logo and name container - appears first on mobile */}
           <div className="flex gap-1 items-center -ml-3 w-full md:w-auto md:gap-4">
             <div className="shrink-0">
@@ -79,10 +79,19 @@ export default function Header() {
             </div>
           </div>
 
-          {/* Social icons - appears below on mobile, to the right on desktop */}
-          <div className="relative z-101 flex w-full items-center gap-4 md:ml-auto md:w-auto">
-            {/* Social icons */}
-            <div className="hidden items-center pr-9 md:ml-auto md:flex">
+          <nav
+            aria-label="Primary"
+            className="absolute right-16 top-2 md:static md:top-auto md:right-auto md:order-2 md:ml-auto md:mr-2"
+          >
+            <Link
+              href={POSTS_NAV_ITEM.page}
+              className="rounded text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              {POSTS_NAV_ITEM.label}
+            </Link>
+          </nav>
+          <div className="relative z-101 flex w-full items-center md:order-3 md:ml-0 md:w-auto">
+            <div className="hidden items-center pr-9 md:flex">
               {SOCIAL_LINKS.map(({ href, icon }) => (
                 <Button
                   key={href}
