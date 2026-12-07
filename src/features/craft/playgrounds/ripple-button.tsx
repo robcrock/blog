@@ -64,9 +64,9 @@ function RippleButtonComponent({
         fontFamily: "'SF Mono', 'Fira Code', 'JetBrains Mono', monospace",
         fontWeight: 500,
         letterSpacing: "0.02em",
-        color: "white",
-        background: "hsl(210deg 15% 14%)",
-        border: "1px solid hsl(210deg 15% 22%)",
+        color: "var(--color-playground-ink)",
+        background: "var(--color-playground-slate-14)",
+        border: "1px solid var(--color-playground-slate-22)",
         borderRadius: 8,
         cursor: "pointer",
         outline: "none",
@@ -87,7 +87,7 @@ function RippleButtonComponent({
             top: ripple.y,
             translate: "-50% -50%",
             borderRadius: "50%",
-            background: "white",
+            background: "var(--color-playground-ink)",
             opacity: 0.15,
             pointerEvents: "none",
             animation:
@@ -109,7 +109,7 @@ export function RippleButtonDemo() {
         alignItems: "center",
         gap: 48,
         padding: "64px 20px",
-        background: "hsl(210deg 15% 6%)",
+        background: "var(--color-playground-surface)",
         borderRadius: 12,
         position: "relative",
         overflow: "hidden",
@@ -132,7 +132,7 @@ export function RippleButtonDemo() {
           position: "absolute",
           inset: 0,
           backgroundImage:
-            "radial-gradient(circle at 1px 1px, hsl(210deg 15% 14%) 1px, transparent 0)",
+            "radial-gradient(circle at 1px 1px, var(--color-playground-slate-14) 1px, transparent 0)",
           backgroundSize: "32px 32px",
           opacity: 0.5,
           pointerEvents: "none",
@@ -144,7 +144,7 @@ export function RippleButtonDemo() {
         style={{
           fontFamily: "'SF Mono', 'Fira Code', 'JetBrains Mono', monospace",
           fontSize: 12,
-          color: "hsl(210deg 15% 40%)",
+          color: "var(--color-playground-label)",
           letterSpacing: "0.06em",
           textTransform: "uppercase",
           margin: 0,
@@ -167,8 +167,8 @@ export function RippleButtonDemo() {
         <RippleButtonComponent>Click me</RippleButtonComponent>
         <RippleButtonComponent
           style={{
-            background: "hsl(185deg 50% 18%)",
-            borderColor: "hsl(185deg 40% 28%)",
+            background: "var(--color-playground-teal-fill)",
+            borderColor: "var(--color-playground-teal-stroke)",
             padding: "12px 48px",
           }}
         >
@@ -177,7 +177,7 @@ export function RippleButtonDemo() {
         <RippleButtonComponent
           style={{
             background: "transparent",
-            borderColor: "hsl(210deg 15% 28%)",
+            borderColor: "var(--color-playground-slate-28)",
             borderStyle: "dashed",
           }}
         >
@@ -190,7 +190,7 @@ export function RippleButtonDemo() {
         style={{
           fontFamily: "'SF Mono', 'Fira Code', 'JetBrains Mono', monospace",
           fontSize: 11,
-          color: "hsl(210deg 15% 32%)",
+          color: "var(--color-playground-slate-32)",
           textAlign: "center",
           maxWidth: 380,
           lineHeight: 1.6,

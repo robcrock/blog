@@ -64,6 +64,41 @@
 }
 
 /*
+  Craft playgrounds only. Not for site UI.
+  On html, not :root, so scripts/sync-tokens.mjs does not copy this palette.
+  The unset var() stops the CSS build from rewriting hsl() to hex.
+  That rewrite shifts the 1px grid dots by one channel.
+*/
+html {
+  --color-playground-surface: hsl(210deg 15% var(--color-playground-hold, 6%));
+  --color-playground-canvas: hsl(210deg 15% var(--color-playground-hold, 8%));
+  --color-playground-slate-14: hsl(210deg 15% var(--color-playground-hold, 14%));
+  --color-playground-slate-16: hsl(210deg 15% var(--color-playground-hold, 16%));
+  --color-playground-slate-22: hsl(210deg 15% var(--color-playground-hold, 22%));
+  --color-playground-slate-25: hsl(210deg 15% var(--color-playground-hold, 25%));
+  --color-playground-slate-28: hsl(210deg 15% var(--color-playground-hold, 28%));
+  --color-playground-slate-32: hsl(210deg 15% var(--color-playground-hold, 32%));
+  --color-playground-slate-35: hsl(210deg 15% var(--color-playground-hold, 35%));
+  --color-playground-slate-38: hsl(210deg 15% var(--color-playground-hold, 38%));
+  --color-playground-label: hsl(210deg 15% var(--color-playground-hold, 40%));
+  --color-playground-slate-50: hsl(210deg 15% var(--color-playground-hold, 50%));
+  --color-playground-slate-70: hsl(210deg 15% var(--color-playground-hold, 70%));
+  --color-playground-slate-72: hsl(210deg 15% var(--color-playground-hold, 72%));
+  --color-playground-accent: hsl(15deg 65% var(--color-playground-hold, 55%));
+  --color-playground-ember: #d4623a;
+  --color-playground-teal: #5ec4b6;
+  --color-playground-teal-fill: hsl(185deg 50% var(--color-playground-hold, 18%));
+  --color-playground-teal-stroke: hsl(185deg 40% var(--color-playground-hold, 28%));
+  --color-playground-teal-ring: hsl(185deg 40% var(--color-playground-hold, 24%));
+  --color-playground-ink: #fff;
+  --color-playground-dot: #6d7d8c;
+  --color-playground-ember-dot: #4a4a52;
+  --color-playground-graphite-dot: #8a8a8f;
+  --color-playground-graphite-hover: #b0b0b8;
+  --color-playground-tide-dot: #3a5a6d;
+}
+
+/*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
   looks the same as it did with Tailwind CSS v3.
