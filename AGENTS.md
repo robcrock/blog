@@ -9,6 +9,7 @@ Read the `design-system` skill before building any UI.
 - Not a shared look pasted onto `Button` `className`. Add the `variant` in `src/shared/components/button.tsx`.
 - Not a hex color in `src/shared`. Use a color from `src/app/globals.css`.
 - A file in `src/shared` does not import `src/features`.
+- `pnpm lint` enforces `design-system/one-way-imports` and `design-system/layout-only-classname` as errors, and `design-system/no-raw-values` as a warning. Primitives are `src/shared/components`.
 
 <!-- BEGIN:storybook-skills -->
 <!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
