@@ -64,7 +64,7 @@ export default function Header() {
                 onClick={handleLogoClick}
                 className="block rounded ring-offset-1 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
               >
-                <Logo className="h-[54px] w-[54px] md:h-[68px] md:w-[68px]" />
+                <Logo className="h-13.5 w-13.5 md:h-17 md:w-17" />
               </Link>
             </div>
 
@@ -107,14 +107,14 @@ export default function Header() {
         </div>
       </motion.header>
       <div className="pointer-events-none fixed inset-x-0 top-0 z-101">
-        <div className="container flex justify-end items-center px-4 py-2 mx-auto max-w-6xl h-[70px] md:h-[84px]">
+        <div className="container flex justify-end items-center px-4 py-2 mx-auto max-w-6xl h-17.5 md:h-21">
           <div className="pointer-events-auto">
             <ThemeSwitcher />
           </div>
         </div>
       </div>
       {/* Spacer so content isn't hidden under the fixed header on non-home pages */}
-      {!isHome && <div className="h-[70px] md:h-[84px]" aria-hidden="true" />}
+      {!isHome && <div className="h-17.5 md:h-21" aria-hidden="true" />}
     </>
   );
 }

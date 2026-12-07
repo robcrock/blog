@@ -270,7 +270,7 @@ export function InteractiveDotGridPlayground() {
         <div className="flex gap-4">
           <PlaygroundCanvas
             backgroundPattern="none"
-            className="min-h-[360px] flex-1 rounded-lg bg-[hsl(210deg_15%_8%)]"
+            className="min-h-90 flex-1 rounded-lg bg-[hsl(210deg_15%_8%)]"
           >
             <svg
               ref={svgRef}
@@ -307,7 +307,7 @@ export function InteractiveDotGridPlayground() {
             </svg>
           </PlaygroundCanvas>
 
-          <div className="hidden w-[260px] shrink-0 md:block">
+          <div className="hidden w-65 shrink-0 md:block">
             <DialRoot mode="inline" defaultOpen={true} />
           </div>
         </div>

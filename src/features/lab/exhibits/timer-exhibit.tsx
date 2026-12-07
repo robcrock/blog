@@ -46,7 +46,7 @@ export function TimerExhibit() {
 
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#191919]">
-      <div className="flex w-[240px] items-center justify-between gap-4 rounded-full bg-black pr-5 text-[#f6a11e]">
+      <div className="flex w-60 items-center justify-between gap-4 rounded-full bg-black pr-5 text-[#f6a11e]">
         <svg viewBox="0 0 24 24" width="56" strokeWidth="1.5">
           <g fill="none" stroke="currentColor">
             <circle cx="12" cy="12" r="6" opacity="0.2" />

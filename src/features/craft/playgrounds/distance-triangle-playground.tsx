@@ -101,7 +101,7 @@ const distance = Math.sqrt(deltaX ** 2 + deltaY ** 2);`;
       title="The Distance Triangle"
       description="Move your cursor to see the right triangle formed between two points—and the Pythagorean theorem in action."
     >
-      <PlaygroundCanvas backgroundPattern="grid" className="min-h-[400px]">
+      <PlaygroundCanvas backgroundPattern="grid" className="min-h-100">
         <div
           ref={canvasRef}
           className="absolute inset-0 cursor-crosshair"
@@ -186,7 +186,7 @@ const distance = Math.sqrt(deltaX ** 2 + deltaY ** 2);`;
                     x={deltaXLabelPos.x}
                     y={deltaXLabelPos.y + (deltaY >= 0 ? -10 : 18)}
                     textAnchor="middle"
-                    className="select-none fill-muted-foreground font-mono text-[12px] font-semibold"
+                    className="select-none fill-muted-foreground font-mono text-xs font-semibold"
                   >
                     Δx: {Math.abs(deltaX)}
                   </text>
@@ -198,7 +198,7 @@ const distance = Math.sqrt(deltaX ** 2 + deltaY ** 2);`;
                     x={deltaYLabelPos.x + (deltaX >= 0 ? 14 : -14)}
                     y={deltaYLabelPos.y + 4}
                     textAnchor={deltaX >= 0 ? "start" : "end"}
-                    className="select-none fill-muted-foreground font-mono text-[12px] font-semibold"
+                    className="select-none fill-muted-foreground font-mono text-xs font-semibold"
                   >
                     Δy: {Math.abs(deltaY)}
                   </text>

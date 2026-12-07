@@ -10,7 +10,7 @@ export default function LabSection() {
   );
 
   return (
-    <section id="lab" className="mb-20 scroll-mt-[72px]">
+    <section id="lab" className="mb-20 scroll-mt-18">
       {/* Section Header */}
       <div className="mb-2 flex items-center gap-4">
         <h2 className="whitespace-nowrap text-lg">LAB</h2>

@@ -20,7 +20,7 @@ export default function CraftSection() {
   const hasMore = allCrafts.filter((c) => c.published).length > DISPLAY_COUNT;
 
   return (
-    <section id="craft" className="mb-20 scroll-mt-[72px]">
+    <section id="craft" className="mb-20 scroll-mt-18">
       {/* Section Header */}
       <div className="flex gap-4 items-center mb-2">
         <h2 className="text-lg whitespace-nowrap">CRAFT</h2>
