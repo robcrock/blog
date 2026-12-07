@@ -64,7 +64,7 @@ export function PopoverOriginExhibit() {
             </button>
           ))}
         </div>
-        <p className="mt-2 text-center font-mono text-[11px] tracking-wide text-muted-foreground">
+        <p className="mt-2 text-center font-mono text-xs tracking-wide text-muted-foreground">
           {origin}
         </p>
       </div>

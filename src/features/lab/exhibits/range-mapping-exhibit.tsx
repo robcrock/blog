@@ -59,10 +59,10 @@ export function RangeMappingExhibit() {
         </text>
 
         {/* Endpoint values */}
-        <text x={LX - 14} y={TY + 4} textAnchor="end" className="fill-muted-foreground font-mono text-[11px]">{IN_MAX}</text>
-        <text x={LX - 14} y={BY + 4} textAnchor="end" className="fill-muted-foreground font-mono text-[11px]">{IN_MIN}</text>
-        <text x={RX + 14} y={TY + 4} textAnchor="start" className="fill-muted-foreground font-mono text-[11px]">{OUT_MAX}</text>
-        <text x={RX + 14} y={BY + 4} textAnchor="start" className="fill-muted-foreground font-mono text-[11px]">{OUT_MIN}</text>
+        <text x={LX - 14} y={TY + 4} textAnchor="end" className="fill-muted-foreground font-mono text-xs">{IN_MAX}</text>
+        <text x={LX - 14} y={BY + 4} textAnchor="end" className="fill-muted-foreground font-mono text-xs">{IN_MIN}</text>
+        <text x={RX + 14} y={TY + 4} textAnchor="start" className="fill-muted-foreground font-mono text-xs">{OUT_MAX}</text>
+        <text x={RX + 14} y={BY + 4} textAnchor="start" className="fill-muted-foreground font-mono text-xs">{OUT_MIN}</text>
 
         {/* Boundary mapping lines */}
         <line x1={LX} y1={TY} x2={RX} y2={TY} strokeWidth={1} strokeDasharray="4 4" className="stroke-border" />
@@ -86,7 +86,7 @@ export function RangeMappingExhibit() {
         <circle cx={RX} cy={outputY} r={5.5} className="fill-primary" />
       </svg>
 
-      <p className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[11px] tracking-wide text-muted-foreground tabular-nums">
+      <p className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-xs tracking-wide text-muted-foreground tabular-nums">
         clampedNormalize({input}) → {output.toFixed(1)}
       </p>
     </div>

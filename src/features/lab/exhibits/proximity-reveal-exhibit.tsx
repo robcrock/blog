@@ -66,7 +66,7 @@ export function ProximityRevealExhibit() {
         </svg>
       </div>
 
-      <p className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[11px] tracking-wide text-muted-foreground tabular-nums">
+      <p className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-xs tracking-wide text-muted-foreground tabular-nums">
         {values.distance > 900
           ? "move closer"
           : `dist ${values.distance.toFixed(0)}px · blur ${values.blur.toFixed(1)}px`}

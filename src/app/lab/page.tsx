@@ -28,7 +28,7 @@ export default function LabPage() {
           <h1 className="text-balance text-4xl font-bold tracking-tighter sm:text-5xl">
             Lab
           </h1>
-          <p className="font-mono text-[11px] uppercase tracking-wide text-muted-foreground tabular-nums">
+          <p className="font-mono text-xs uppercase tracking-wide text-muted-foreground tabular-nums">
             {EXHIBITS.length} specimens · all live
           </p>
         </div>
@@ -53,12 +53,12 @@ export default function LabPage() {
             >
               {/* Chapter header */}
               <div className="mb-2 flex items-baseline gap-4">
-                <span className="font-mono text-[11px] text-muted-foreground">
+                <span className="font-mono text-xs text-muted-foreground">
                   {chapter.numeral}
                 </span>
                 <h2 className="text-lg font-medium">{chapter.title}</h2>
                 <div className="h-px flex-1 self-center bg-border" />
-                <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
+                <span className="font-mono text-xs text-muted-foreground tabular-nums">
                   {exhibits[0].number}–{exhibits[exhibits.length - 1].number}
                 </span>
               </div>
