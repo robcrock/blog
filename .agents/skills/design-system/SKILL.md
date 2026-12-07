@@ -1,0 +1,125 @@
+---
+name: design-system
+description: How robcrock.com UI is structured, its conventions, and its rules. Use when building or changing any UI, component, layout, or style in this repo.
+---
+
+# Design system
+
+Read `src/COMPONENTS.md` before you add a component or decide one does not exist.
+
+## Structure
+
+Route files in `src/app` render modules from `src/features/home`, `src/features/posts`, `src/features/craft`, `src/features/lab`, and `src/features/projects`. Shared UI is in `src/shared/components`, `src/shared/layout`, `src/shared/brand`, and `src/shared/theme`.
+
+Imports go from `src/app` and `src/features` into `src/shared`. A file in `src/shared` does not import `src/features` or `src/app`.
+
+`SandboxFrame` stays in `src/features/lab`. `src/app/projects/[slug]/page.tsx` imports it. `MDXContent` stays in `src/features/posts`. `src/features/craft/pages/craft-detail-page.tsx` imports it.
+
+The repo-root `design-system/` folder is an unused Figma extraction. No file under `src/` imports it. `scripts/sync-tokens.mjs` copies token values from `src/app/globals.css` into `design-system/tokens/`.
+
+These shared files have no importer in `src/app` or `src/features`.
+
+- `src/shared/components/avatar.tsx` is imported by `src/shared/components/avatar.stories.tsx` only.
+- `src/shared/components/skeleton.tsx` has no importer.
+- `src/shared/components/tooltip.tsx` has no importer.
+- `src/shared/layout/section.tsx` has no importer.
+
+## Conventions
+
+Component files are kebab-case. Exports are PascalCase.
+
+`Container`, `Header`, `Footer`, `Logo`, `PostImage`, and `TransformerCopyButton` are default exports. `Button`, `Card`, `AspectRatio`, `ThemeProvider`, and `ThemeSwitcher` are named exports. `src/features/home/index.ts` exports `HeroSection`, `LabSection`, `CraftSection`, and `ProjectSection`. The function in `src/features/home/sections/project-section.tsx` is named `ProjectsSection`.
+
+`Button` in `src/shared/components/button.tsx` types `variant` and `size` with `cva`. `variant` is `default`, `destructive`, `outline`, `secondary`, `ghost`, or `link`. `size` is `default`, `sm`, `lg`, or `icon`. Add a variant in that file.
+
+`className` is merged with `cn` from `@/shared/lib/utils`. On `Button`, color, height, padding, and shadow come from `variant` and `size`. Call sites also pass `className` for placement. `TransformerCopyButton` passes `absolute top-3 right-4 p-2 group`. `Card` call sites pass ring and hover classes.
+
+Color tokens are HSL channels on `:root` and `.dark` in `src/app/globals.css`. `@theme inline` maps them to Tailwind colors `background`, `foreground`, `primary`, `primary-foreground`, `secondary`, `secondary-foreground`, `destructive`, `destructive-foreground`, `muted`, `muted-foreground`, `accent`, `accent-foreground`, `popover`, `popover-foreground`, `card`, `card-foreground`, `border`, `input`, and `ring`. `--radius` is `0.25rem`. `--radius-lg`, `--radius-md`, and `--radius-sm` derive from it. `src/app/layout.tsx` sets `GeistSans` and `GeistMono` on `<html>`, which expose `--font-geist-sans` and `--font-geist-mono`. This file does not define a numbered gray scale. Spacing uses Tailwind's default scale.
+
+`Card` exports `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, and `CardFooter` from `src/shared/components/card.tsx`. Pages import `Card` and pass children. `src/shared/components/card.stories.tsx` assembles every part. The story footer uses two raw `<button>` elements. A new action uses `Button`.
+
+```tsx
+<Card className="w-[380px]">
+  <CardHeader>
+    <CardTitle>Notifications</CardTitle>
+    <CardDescription>You have 3 unread messages.</CardDescription>
+  </CardHeader>
+  <CardContent>
+    <p className="text-muted-foreground text-sm">
+      Stay up to date with your latest notifications and updates from your
+      team.
+    </p>
+  </CardContent>
+  <CardFooter className="gap-2">
+    <button className="bg-primary text-primary-foreground hover:bg-primary/90 rounded px-4 py-2 text-sm font-medium">
+      Mark all as read
+    </button>
+    <button className="border-input hover:bg-accent rounded border px-4 py-2 text-sm font-medium">
+      Settings
+    </button>
+  </CardFooter>
+</Card>
+```
+
+A craft playground imports its parts from `@/features/craft/playground`. Assemble every part, as `src/features/craft/playgrounds/popover-playground.tsx` does.
+
+```tsx
+<Playground
+  title="Popover Transform Origin Demo"
+  description="Click the button and watch how the transform-origin affects the popover animation."
+  allowOverflow
+>
+  <PlaygroundCanvas backgroundPattern="dots" className="overflow-visible!" />
+  <PlaygroundCode code={code} />
+  <PlaygroundControls className="mt-6 space-y-4">
+    <SelectControl
+      label="Transform Origin"
+      value={transformOrigin}
+      onChange={setTransformOrigin}
+      options={[
+        { label: "Top Left", value: "top left" },
+        { label: "Top Center", value: "top center" },
+        { label: "Top Right", value: "top right" },
+        { label: "Center", value: "center" },
+        { label: "Bottom Left", value: "bottom left" },
+        { label: "Bottom Center", value: "bottom center" },
+        { label: "Bottom Right", value: "bottom right" },
+      ]}
+    />
+    <ButtonControl
+      label={isOpen ? "Close Popover" : "Open Popover"}
+      onClick={() => setIsOpen(!isOpen)}
+      variant="primary"
+    />
+  </PlaygroundControls>
+</Playground>
+```
+
+`RangeControl` and `DualRangeControl` are the other controls in that module. `ButtonControl` `variant` is `primary` or `secondary`.
+
+MDX tags are the keys of the object in `src/mdx-components.tsx`. `MDXContent` passes that object to the compiled MDX.
+
+## Rules
+
+- Not `design-system/src/components/Button`. Use `Button` from `@/shared/components/button`.
+- Not a second button for the header, footer, hero, theme switch, or MDX copy control. Use `Button`. Exception: `ButtonControl` and the lab exhibits render their own `<button>`.
+- Not a text navigation link built as `Button`. Use `next/link`. An icon link that should look like `Button` passes `render={<Link href="..." />}` from `next/link`. `ProjectCard` and `ExhibitTile` use `Link` from `next-view-transitions`.
+- Not a hex color or a `text-gray-*` class on a component in `src/shared`. Use a color from the `@theme inline` list in `src/app/globals.css`, such as `bg-primary` or `text-muted-foreground`. Exception: `src/mdx-components.tsx`, `src/features/craft/playground/playground-code.tsx`, and the rehype and Shiki rules in `src/app/globals.css` use gray palette classes and hex.
+- Not string concatenation for class names. Use `cn` from `@/shared/lib/utils`.
+- Not `Section` from `@/shared/layout/section` for a page section. Home sections are a `<section>` in `src/features/home/sections`. `Section` has no importer. Its `backgroundColor` values `blue`, `blue-dark`, and `purple` use `bg-brand-blue-medium`, `bg-brand-blue-dark`, and `bg-brand-purple`, which `src/app/globals.css` does not define.
+- Not a new page-width wrapper. Use `Container` from `@/shared/layout/container` (`mx-auto max-w-7xl`). Exception: `src/app/layout.tsx` sets `max-w-6xl` on `<body>`, and `Header` uses its own `max-w-6xl` bar.
+- Not a second theme toggle. Use `ThemeSwitcher` from `@/shared/theme/theme-switcher`.
+- Not a second logo. Use `Logo` from `@/shared/brand/logo`.
+- Not `AspectRatio` for a project image. `PostImage` uses `AspectRatio` with `ratio={16 / 9}`. `ProjectCard` uses `next/image` with `fill` inside `aspect-video`.
+- Not `ProjectCard` for a craft card or a post row. Craft cards use `Card`. The posts index uses `next/link` with border classes in `src/features/posts/pages/posts-list-page.tsx`.
+- Not an MDX tag that is missing from `src/mdx-components.tsx`. `content/craft/ripple-button.mdx` renders `<RippleButtonDemo />`, and that key is not in the map.
+- Where two components overlap, follow the "Use" clause on each line in `src/COMPONENTS.md`.
+
+## Where things live
+
+- Index: `src/COMPONENTS.md`
+- Tokens and theme variables: `src/app/globals.css`
+- Class joiner: `cn` in `src/shared/lib/utils.ts`
+- Lint: `eslint.config.mjs`, run with `pnpm lint`. No design-system lint rules are configured. `biome.json` sets no lint rules.
+- Unused extraction: `design-system/`
+- This skill is copied at `.agents/skills/design-system/SKILL.md` and `.claude/skills/design-system/SKILL.md`. Edit both.

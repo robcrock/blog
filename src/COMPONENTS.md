@@ -1,0 +1,87 @@
+# Components
+
+React components the Next.js app imports. `design-system/` is not in this list. Storybook-only files are not in this list. Sandbox HTML under `public/lab/sandboxes/` is not in this list. `SandboxFrame` renders that HTML.
+
+## Chrome
+
+- Header: fixed site header with the logo, the Posts link, social icon buttons, and `ThemeSwitcher`. `@/shared/layout/header`
+- Footer: social icon buttons on a top border. `@/shared/layout/footer`
+- Logo: the header mark. Use this for the site mark. `@/shared/brand/logo`
+- ThemeProvider: `next-themes` with `attribute="class"`, `defaultTheme="system"`, and `enableSystem`. Mounted in `src/app/layout.tsx`. `@/shared/theme/theme-provider`
+- ThemeSwitcher: the only theme toggle. Its accessible name is `Toggle theme`. `@/shared/theme/theme-switcher`
+- renderSocialIcon: the LinkedIn, GitHub, X, and email icons for `SOCIAL_LINKS`. Use this for those four icons. `@/shared/lib/social-icons`
+
+## Actions
+
+- Button: header, footer, and hero icon links, the theme toggle, and the MDX copy control. `variant` is `default`, `destructive`, `outline`, `secondary`, `ghost`, or `link`. `size` is `default`, `sm`, `lg`, or `icon`. Use `next/link` for a text navigation link. Use `ButtonControl` inside a craft playground. Pass `render={<Link href="..." />}` from `next/link` for an icon link. `@/shared/components/button`
+- ButtonControl: a labeled `<button>` in a playground. `variant` is `primary` or `secondary`. Use `Button` outside a playground. `@/features/craft/playground`
+- TransformerCopyButton: copies the nearest `pre` in an MDX code block. `src/mdx-components.tsx` renders it from `pre`. `@/features/posts/transformer-copy-button`
+
+## Layout
+
+- Container: `mx-auto max-w-7xl` around posts, craft, lab, and projects pages. `src/app/layout.tsx` sets `max-w-6xl` on `<body>`, and `Header` uses its own `max-w-6xl` bar. Use `Container` for a new page of that kind. `@/shared/layout/container`
+- Card: rounded `bg-card` surface. Craft cards and `ProjectCard` use it and pass children. The file also exports `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, and `CardFooter`. No page imports those parts. Use `ProjectCard` for a project. Use the posts-index `next/link` row for a post. `@/shared/components/card`
+- AspectRatio: a `relative w-full` div with an `aspectRatio` style. Default `ratio` is `16 / 9`. `PostImage` sets `ratio={16 / 9}`. Use `aspect-video` on `ProjectCard`, which does not use this component. `@/shared/components/aspect-ratio`
+- ProjectCard: a project image, title, description, and tags inside `Card`. The image frame is `aspect-video` with `next/image` `fill`. The link is `Link` from `next-view-transitions`. Use `Card` for a craft card. Use `PostImage` for an MDX image. `@/features/projects/project-card`
+
+## Home
+
+`src/app/page.tsx` renders these four exports from `@/features/home`.
+
+- HeroSection: name, tagline, social `Button` links, and `InteractiveDotGrid`. `@/features/home`
+- LabSection: three featured `ExhibitTile`s. `@/features/home`
+- CraftSection: up to six craft cards built with `Card`. `@/features/home`
+- ProjectSection: up to six `ProjectCard`s. The function in `src/features/home/sections/project-section.tsx` is named `ProjectsSection`. `@/features/home`
+- InteractiveDotGrid: the hero dot field. Use `InteractiveDotGridPlayground` in a craft essay. Use `DotGridExhibit` for the lab tile. `@/features/home/components/interactive-dot-grid`
+
+## Posts and craft pages
+
+- PostsListPage: the posts index. Each row is `next/link` with border classes, not `Card`. `@/features/posts`
+- PostsDetailPage: one post. It renders `Container` and `MDXContent`. `@/features/posts`
+- CraftListPage: the craft index. Each card is `Card`. `@/features/craft`
+- CraftDetailPage: one craft essay. It renders `Container` and `MDXContent`. `@/features/craft`
+- MDXContent: compiled MDX with the map from `src/mdx-components.tsx`. `@/features/posts/mdx-content`
+- PostImage: an MDX image inside `AspectRatio`. `content/posts/hiding-scrollbars-in-tailwind.mdx` uses the tag. Use `aspect-video` on `ProjectCard` for a project image. `@/features/posts/post-image`
+- SandpackEditor: a `@codesandbox/sandpack-react` editor registered on the MDX map. No file in `content/` uses the tag. `@/features/posts/sandpack-editor`
+
+Element tags `h1`, `h2`, `h3`, `p`, `a`, `ul`, `ol`, `li`, `blockquote`, `code`, `pre`, and `figure` are functions in `src/mdx-components.tsx`. There is no separate typography component. `pre` renders `TransformerCopyButton`.
+
+## Craft playground
+
+Import the shell and controls from `@/features/craft/playground`. Import a finished demo from `@/features/craft/playgrounds`.
+
+- Playground: bordered demo shell with `title`, `description`, and `children`. `@/features/craft/playground`
+- PlaygroundCanvas: the demo stage. `backgroundPattern` is `dots`, `grid`, or `none`. `@/features/craft/playground`
+- PlaygroundCode: a code sample under the stage. `@/features/craft/playground`
+- PlaygroundControls: the control stack. `@/features/craft/playground`
+- RangeControl: one numeric range. `@/features/craft/playground`
+- DualRangeControl: a min and max pair. `@/features/craft/playground`
+- SelectControl: a labeled `<select>` of fixed options. There is no shared Select. `@/features/craft/playground`
+- ClampedNormalizePlayground: craft essay demo of `clampedNormalize`. Use `RangeMappingExhibit` for the lab tile. `@/features/craft/playgrounds`
+- DistanceTrianglePlayground: craft essay distance triangle. Use `DistanceTriangleExhibit` for the lab tile. `@/features/craft/playgrounds`
+- InteractiveDotGridPlayground: craft essay dot grid. Use `InteractiveDotGrid` on the hero. Use `DotGridExhibit` for the lab tile. `@/features/craft/playgrounds`
+- PopoverPlayground: craft essay for transform origin. Use `PopoverOriginExhibit` for the lab tile. `@/features/craft/playgrounds`
+- ProximityReveal: craft essay proximity demo. Use `ProximityRevealExhibit` for the lab tile. `@/features/craft/playgrounds`
+- TransformPlayground: craft essay CSS transform explorer. Use `TransformExhibit` for the lab tile. `@/features/craft/playgrounds`
+- ToastPlayground: sonner toast demo. The MDX map registers it. No file in `content/` uses the tag. The site toaster is `Toaster` from `sonner` in `src/app/layout.tsx`. Use `ToastExhibit` for the lab tile. `@/features/craft/playgrounds`
+- RippleButtonDemo: rendered by `content/craft/ripple-button.mdx`. `src/mdx-components.tsx` does not register it. Use `RippleExhibit` for the lab tile. `@/features/craft/playgrounds`
+
+## Lab
+
+`LabGallery` and `ExhibitTile` come from `@/features/lab`. Native exhibits are `Component` on an entry in `src/features/lab/registry.ts`. Entries with `src` and no `Component` render through `SandboxFrame`.
+
+- LabGallery: the lab index grid. `@/features/lab`
+- ExhibitTile: one lab tile. The title link is `Link` from `next-view-transitions`. `@/features/lab`
+- SandboxFrame: lazy iframe for a registry `src`. Also used by `src/app/projects/[slug]/page.tsx`. `@/features/lab/sandbox-frame`
+- ExhibitCode: tabbed Shiki source on a lab detail page. `@/features/lab/exhibit-code`
+- DistanceTriangleExhibit: cursor distance triangle. Use `DistanceTrianglePlayground` in a craft essay. `@/features/lab/exhibits/distance-triangle-exhibit`
+- RangeMappingExhibit: `clampedNormalize` on a hover. Use `ClampedNormalizePlayground` in a craft essay. `@/features/lab/exhibits/range-mapping-exhibit`
+- DotGridExhibit: SVG dots scaled by proximity. Use `InteractiveDotGrid` on the hero. Use `InteractiveDotGridPlayground` in a craft essay. `@/features/lab/exhibits/dot-grid-exhibit`
+- ProximityRevealExhibit: blur and lift as the cursor approaches. Use `ProximityReveal` in a craft essay. `@/features/lab/exhibits/proximity-reveal-exhibit`
+- TransformExhibit: pointer position drives rotation and scale. Use `TransformPlayground` in a craft essay. `@/features/lab/exhibits/transform-exhibit`
+- PopoverOriginExhibit: one animation from nine origins. Use `PopoverPlayground` in a craft essay. `@/features/lab/exhibits/popover-origin-exhibit`
+- RippleExhibit: a click-point ripple. Use `RippleButtonDemo` in the craft essay. `@/features/lab/exhibits/ripple-exhibit`
+- ToastExhibit: stacked notification motion. Use `ToastPlayground` for the sonner demo. The page toaster is `Toaster` from `sonner`. `@/features/lab/exhibits/toast-exhibit`
+- TimerExhibit: SVG timer ring. `@/features/lab/exhibits/timer-exhibit`
+- FeyChartExhibit: radar chart morph. `@/features/lab/exhibits/fey-chart-exhibit`
+- LikeButtonExhibit: particle like button. `@/features/lab/exhibits/like-button-exhibit`

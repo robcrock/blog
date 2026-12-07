@@ -1,3 +1,15 @@
+## Design system
+
+UI that the app renders lives in `src/shared` and `src/features`. The repo-root `design-system/` folder is unused by the app.
+
+Read `src/COMPONENTS.md` before building or choosing a component.
+Read the `design-system` skill before building any UI.
+
+- Not `design-system/src/components`. Use the file under `src/shared` or `src/features` named in `src/COMPONENTS.md`.
+- Not a shared look pasted onto `Button` `className`. Add the `variant` in `src/shared/components/button.tsx`.
+- Not a hex color in `src/shared`. Use a color from `src/app/globals.css`.
+- A file in `src/shared` does not import `src/features`.
+
 <!-- BEGIN:storybook-skills -->
 <!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
 
