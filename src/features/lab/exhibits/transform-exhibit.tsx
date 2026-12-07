@@ -48,7 +48,7 @@ export function TransformExhibit() {
         style={{ transform: `rotate(${rotate}deg) scale(${scale})` }}
       />
 
-      <p className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[11px] tracking-wide text-muted-foreground tabular-nums">
+      <p className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-xs tracking-wide text-muted-foreground tabular-nums">
         rotate({rotate.toFixed(0).padStart(3, "\u2007")}deg) scale(
         {scale.toFixed(2)})
       </p>

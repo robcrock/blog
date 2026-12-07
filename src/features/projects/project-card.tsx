@@ -53,7 +53,7 @@ export function ProjectCard({ project, headingLevel, id }: ProjectCardProps) {
             {project.tags.map((tag) => (
               <li
                 key={tag}
-                className="rounded-full bg-muted px-2 py-1 text-[11px] font-medium text-muted-foreground"
+                className="rounded-full bg-muted px-2 py-1 text-xs font-medium text-muted-foreground"
               >
                 {tag}
               </li>

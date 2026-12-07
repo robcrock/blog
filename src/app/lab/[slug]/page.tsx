@@ -58,7 +58,7 @@ export default async function ExhibitPage({ params }: PageProps) {
             </span>
             {exhibit.title}
           </h1>
-          <p className="font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
+          <p className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
             {chapter ? `${chapter.numeral} · ${chapter.title}` : null}
           </p>
         </div>
@@ -82,7 +82,7 @@ export default async function ExhibitPage({ params }: PageProps) {
         </div>
         {exhibit.hint && (
           <div className="flex justify-end border-t border-border px-4 py-2">
-            <span className="font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
+            <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
               {exhibit.hint}
             </span>
           </div>
@@ -95,7 +95,7 @@ export default async function ExhibitPage({ params }: PageProps) {
           <div className="mb-4 flex items-baseline gap-4">
             <h2 className="text-lg font-medium">Source</h2>
             <div className="h-px flex-1 self-center bg-border" />
-            <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
+            <span className="font-mono text-xs text-muted-foreground tabular-nums">
               {files.length} {files.length === 1 ? "file" : "files"}
             </span>
           </div>
@@ -127,7 +127,7 @@ export default async function ExhibitPage({ params }: PageProps) {
             href={`/lab/${prev.slug}`}
             className="group min-w-0 text-left transition-colors hover:text-primary"
           >
-            <span className="font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
+            <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
               ← {prev.number}
             </span>
             <span className="mt-0.5 block truncate text-sm font-medium">
@@ -142,7 +142,7 @@ export default async function ExhibitPage({ params }: PageProps) {
             href={`/lab/${next.slug}`}
             className="group min-w-0 text-right transition-colors hover:text-primary"
           >
-            <span className="font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
+            <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
               {next.number} →
             </span>
             <span className="mt-0.5 block truncate text-sm font-medium">

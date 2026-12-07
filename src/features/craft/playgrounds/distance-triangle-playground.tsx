@@ -121,7 +121,7 @@ const distance = Math.sqrt(deltaX ** 2 + deltaY ** 2);`;
               x={center.x}
               y={center.y - 12}
               textAnchor="middle"
-              className="select-none fill-muted-foreground text-[11px] font-medium"
+              className="select-none fill-muted-foreground text-xs font-medium"
             >
               center
             </text>
@@ -219,7 +219,7 @@ const distance = Math.sqrt(deltaX ** 2 + deltaY ** 2);`;
                       x={distanceLabelPos.x}
                       y={distanceLabelPos.y - 11}
                       textAnchor="middle"
-                      className="select-none fill-primary-foreground font-mono text-[11px] font-bold"
+                      className="select-none fill-primary-foreground font-mono text-xs font-bold"
                     >
                       {distance}px
                     </text>

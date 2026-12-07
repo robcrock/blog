@@ -23,7 +23,7 @@ export function ToastExhibit() {
           </button>
         ))}
       </div>
-      <p className="font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
+      <p className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
         renders at the viewport edge
       </p>
     </div>

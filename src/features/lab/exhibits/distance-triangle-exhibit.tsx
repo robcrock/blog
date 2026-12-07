@@ -99,7 +99,7 @@ export function DistanceTriangleExhibit() {
       </svg>
 
       {/* Readout — fixed position, no layout shift */}
-      <p className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[11px] tracking-wide text-muted-foreground tabular-nums">
+      <p className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-xs tracking-wide text-muted-foreground tabular-nums">
         {cursor
           ? `√(${Math.abs(deltaX)}² + ${Math.abs(deltaY)}²) = ${distance}px`
           : "trace the hypotenuse"}

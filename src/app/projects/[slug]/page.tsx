@@ -53,7 +53,7 @@ export default async function ProjectPage({ params }: PageProps) {
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-border px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wide text-muted-foreground"
+                className="rounded-full border border-border px-2.5 py-0.5 font-mono text-xs uppercase tracking-wide text-muted-foreground"
               >
                 {tag}
               </span>
@@ -80,7 +80,7 @@ export default async function ProjectPage({ params }: PageProps) {
           />
         </div>
         <div className="flex items-center justify-between gap-4 border-t border-border px-4 py-2">
-          <span className="font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
+          <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
             Live preview
           </span>
           <a
@@ -120,7 +120,7 @@ export default async function ProjectPage({ params }: PageProps) {
             href={`/projects/${prev.slug}`}
             className="group min-w-0 text-left transition-colors hover:text-primary"
           >
-            <span className="font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
+            <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
               ← Previous
             </span>
             <span className="mt-0.5 block truncate text-sm font-medium">
@@ -135,7 +135,7 @@ export default async function ProjectPage({ params }: PageProps) {
             href={`/projects/${next.slug}`}
             className="group min-w-0 text-right transition-colors hover:text-primary"
           >
-            <span className="font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
+            <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
               Next →
             </span>
             <span className="mt-0.5 block truncate text-sm font-medium">

@@ -101,6 +101,7 @@ MDX tags are the keys of the object in `src/mdx-components.tsx`. `MDXContent` pa
 
 ## Rules
 
+- Not `text-[11px]`. Use `text-xs`. 12px is the smallest text size.
 - Not `design-system/src/components/Button`. Use `Button` from `@/shared/components/button`.
 - Not a second button for the header, footer, hero, theme switch, or MDX copy control. Use `Button`. Exception: `ButtonControl` and the lab exhibits render their own `<button>`.
 - Not a text navigation link built as `Button`. Use `next/link`. An icon link that should look like `Button` passes `render={<Link href="..." />}` from `next/link`. `ProjectCard` and `ExhibitTile` use `Link` from `next-view-transitions`.
