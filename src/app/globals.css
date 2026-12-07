@@ -65,8 +65,8 @@
 
 /*
   Craft playgrounds only. Not for site UI.
-  On html, not :root, so scripts/sync-tokens.mjs does not copy this palette.
-  The unset var() stops the CSS build from rewriting hsl() to hex.
+  On html, outside @theme. Tailwind rewrites hsl() to hex inside @theme.
+  The unset var() keeps that hsl() text through the CSS build.
   That rewrite shifts the 1px grid dots by one channel.
 */
 html {

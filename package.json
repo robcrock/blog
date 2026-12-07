@@ -8,7 +8,6 @@
     "start": "next start",
     "lint": "eslint .",
     "check": "vp check",
-    "tokens:sync": "node scripts/sync-tokens.mjs",
     "contentlayer": "contentlayer2 build",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"

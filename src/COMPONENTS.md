@@ -1,6 +1,6 @@
 # Components
 
-React components the Next.js app imports. `design-system/` is not in this list. Storybook-only files are not in this list. Sandbox HTML under `public/lab/sandboxes/` is not in this list. `SandboxFrame` renders that HTML.
+React components the Next.js app imports. Storybook-only files are not in this list. Sandbox HTML under `public/lab/sandboxes/` is not in this list. `SandboxFrame` renders that HTML.
 
 ## Chrome
 

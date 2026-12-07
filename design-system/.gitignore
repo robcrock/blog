@@ -1,6 +1,0 @@
-node_modules/
-dist/
-storybook-static/
-debug-storybook.log
-.DS_Store
-*.log
