@@ -1,14 +1,38 @@
-import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 import prettier from "eslint-config-prettier/flat";
 import storybook from "eslint-plugin-storybook";
+import { defineConfig, globalIgnores } from "eslint/config";
+import outtrue from "outtrue";
 
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   ...storybook.configs["flat/recommended"],
   prettier,
+  {
+    files: ["**/*.{js,jsx,ts,tsx}"],
+    ignores: [
+      // Stories show primitives. They are not product call sites.
+      "**/*.stories.tsx",
+      // Generated lab sandbox manifest. Not authored UI.
+      "src/features/lab/generated/**",
+      // Unused Figma extraction. Nothing under src/ imports it.
+      // scripts/sync-tokens.mjs only copies token values into this folder.
+      "design-system/**",
+    ],
+    plugins: { "design-system": outtrue },
+    settings: {
+      "design-system": {
+        primitives: "src/shared/components",
+      },
+    },
+    rules: {
+      ...outtrue.configs.base.rules,
+      // Call sites still hardcode lengths and colors. Warn until a later burn-down.
+      "design-system/no-raw-values": "warn",
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next.

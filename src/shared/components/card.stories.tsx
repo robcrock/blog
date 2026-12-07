@@ -1,5 +1,7 @@
 import React from "react";
 
+import { expect } from "storybook/test";
+
 import preview from "../../../.storybook/preview";
 import {
   Card,
@@ -97,6 +99,42 @@ export const Simple = meta.story({
       </CardContent>
     </Card>
   ),
+});
+
+export const Hover = meta.story({
+  render: () => (
+    <Card interaction="hover" className="w-[380px]">
+      <CardHeader>
+        <CardTitle>Craft card</CardTitle>
+        <CardDescription>Hover shows a primary ring.</CardDescription>
+      </CardHeader>
+    </Card>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const title = canvas.getByRole("heading", { name: "Craft card" });
+    const card = title.closest("div")?.parentElement;
+    await expect(card).toHaveClass("hover:ring-primary");
+    await userEvent.hover(title);
+    await expect(title).toBeVisible();
+  },
+});
+
+export const HoverShadow = meta.story({
+  render: () => (
+    <Card interaction="hoverShadow" className="group/card w-[380px]">
+      <CardHeader>
+        <CardTitle>Project card</CardTitle>
+        <CardDescription>Hover shows a primary ring.</CardDescription>
+      </CardHeader>
+    </Card>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const title = canvas.getByRole("heading", { name: "Project card" });
+    const card = title.closest("div")?.parentElement;
+    await expect(card).toHaveClass("hover:ring-primary");
+    await userEvent.hover(title);
+    await expect(title).toBeVisible();
+  },
 });
 
 export const WithoutFooter = meta.story({

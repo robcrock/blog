@@ -1,14 +1,30 @@
 import * as React from "react";
 
 import { cn } from "@/shared/lib/utils";
+import { cva, type VariantProps } from "class-variance-authority";
+
+const cardVariants = cva("rounded shadow-sm bg-card text-card-foreground", {
+  variants: {
+    interaction: {
+      none: "",
+      hover:
+        "overflow-hidden ring-2 ring-transparent ring-offset-1 transition-all duration-200 focus-within:ring-primary hover:ring-primary",
+      hoverShadow:
+        "overflow-hidden ring-2 ring-transparent ring-offset-1 transition-shadow duration-200 ease-(--ease-out-quart) focus-within:ring-primary hover:ring-primary",
+    },
+  },
+  defaultVariants: {
+    interaction: "none",
+  },
+});
 
 const Card = React.forwardRef<
   HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => (
+  React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof cardVariants>
+>(({ className, interaction, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("rounded shadow-sm bg-card text-card-foreground", className)}
+    className={cn(cardVariants({ interaction, className }))}
     {...props}
   />
 ));
