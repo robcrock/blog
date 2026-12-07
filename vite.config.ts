@@ -17,11 +17,6 @@ const ignorePatterns = [
   "**/*.stories.ts",
   "**/*.stories.tsx",
   ".storybook/**",
-  "design-system/.storybook/**",
-  "design-system/src/stories/**",
-  "design-system/.extraction/**",
-  "design-system/figma-desktop-bridge/**",
-  "design-system/figma-import-plugin/**",
   "pnpm-lock.yaml",
 ];
 

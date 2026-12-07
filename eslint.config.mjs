@@ -17,9 +17,6 @@ const eslintConfig = defineConfig([
       "**/*.stories.tsx",
       // Generated lab sandbox manifest. Not authored UI.
       "src/features/lab/generated/**",
-      // Unused Figma extraction. Nothing under src/ imports it.
-      // scripts/sync-tokens.mjs only copies token values into this folder.
-      "design-system/**",
     ],
     plugins: { "design-system": outtrue },
     settings: {
@@ -58,12 +55,8 @@ const eslintConfig = defineConfig([
     ".vercel/**",
     ".lab-shots/**",
     "codesandboxes/_extracted/**",
-    "design-system/.extraction/**",
-    "design-system/figma-desktop-bridge/**",
-    "design-system/figma-import-plugin/**",
     // ESLint skips dot-directories by default; Storybook's plugin lints these.
     "!.storybook/**",
-    "!design-system/.storybook/**",
   ]),
 ]);
 

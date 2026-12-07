@@ -15,8 +15,6 @@ Imports go from `src/app` and `src/features` into `src/shared`. A file in `src/s
 
 `SandboxFrame` stays in `src/features/lab`. `src/app/projects/[slug]/page.tsx` imports it. `MDXContent` stays in `src/features/posts`. `src/features/craft/pages/craft-detail-page.tsx` imports it.
 
-The repo-root `design-system/` folder is an unused Figma extraction. No file under `src/` imports it. `scripts/sync-tokens.mjs` copies token values from `src/app/globals.css` into `design-system/tokens/`.
-
 These shared files have no importer in `src/app` or `src/features`.
 
 - `src/shared/components/avatar.tsx` is imported by `src/shared/components/avatar.stories.tsx` only.
@@ -102,7 +100,6 @@ MDX tags are the keys of the object in `src/mdx-components.tsx`. `MDXContent` pa
 ## Rules
 
 - Not arbitrary `text-[Npx]`. Use the type scale (`text-xs` minimum, `text-display` for the hero).
-- Not `design-system/src/components/Button`. Use `Button` from `@/shared/components/button`.
 - Not a second button for the header, footer, hero, theme switch, or MDX copy control. Use `Button`. Exception: `ButtonControl` and the lab exhibits render their own `<button>`.
 - Not a text navigation link built as `Button`. Use `next/link`. An icon link that should look like `Button` passes `render={<Link href="..." />}` from `next/link`. `ProjectCard` and `ExhibitTile` use `Link` from `next-view-transitions`.
 - Not a hex color or a `text-gray-*` class on a component in `src/shared`. Use a color from the `@theme inline` list in `src/app/globals.css`, such as `bg-primary` or `text-muted-foreground`. Exception: `src/mdx-components.tsx`, `src/features/craft/playground/playground-code.tsx`, and the rehype and Shiki rules in `src/app/globals.css` use gray palette classes and hex.
@@ -127,6 +124,5 @@ MDX tags are the keys of the object in `src/mdx-components.tsx`. `MDXContent` pa
 - Tokens and theme variables: `src/app/globals.css`
 - Playground palette: `--color-playground-*` on `html` in `src/app/globals.css`. Craft playgrounds only. Not in `@theme`.
 - Class joiner: `cn` in `src/shared/lib/utils.ts`
-- Lint: `eslint.config.mjs` runs `pnpm lint`. `outtrue` registers as `design-system` with primitives `src/shared/components`. Enforced: `design-system/one-way-imports` (error), `design-system/layout-only-classname` (error), `design-system/no-raw-values` (error). That block ignores `**/*.stories.tsx`, `src/features/lab/generated/**`, and `design-system/**`. `no-raw-values` is off for `src/features/lab/exhibits/**`. `biome.json` sets no lint rules.
-- Unused extraction: `design-system/`
+- Lint: `eslint.config.mjs` runs `pnpm lint`. `outtrue` registers as `design-system` with primitives `src/shared/components`. Enforced: `design-system/one-way-imports` (error), `design-system/layout-only-classname` (error), `design-system/no-raw-values` (error). That block ignores `**/*.stories.tsx` and `src/features/lab/generated/**`. `no-raw-values` is off for `src/features/lab/exhibits/**`. `biome.json` sets no lint rules.
 - This skill is copied at `.agents/skills/design-system/SKILL.md` and `.claude/skills/design-system/SKILL.md`. Edit both.
