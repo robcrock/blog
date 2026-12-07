@@ -234,7 +234,7 @@ const distance = Math.sqrt(deltaX ** 2 + deltaY ** 2);`;
                 x={center.x}
                 y={center.y + 28}
                 textAnchor="middle"
-                className="select-none fill-muted-foreground/60 text-[13px]"
+                className="select-none fill-muted-foreground/60 text-xs"
               >
                 Move your cursor into the canvas to see the triangle
               </text>

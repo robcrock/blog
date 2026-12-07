@@ -37,6 +37,10 @@
   --tracking-tightest: -0.025em;
   --tracking-tighter: -0.02em;
 
+  --text-display: 84px;
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: var(--tracking-tighter);
+
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);

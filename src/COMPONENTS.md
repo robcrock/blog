@@ -28,7 +28,7 @@ React components the Next.js app imports. `design-system/` is not in this list. 
 
 `src/app/page.tsx` renders these four exports from `@/features/home`.
 
-- HeroSection: name, tagline, social `Button` links, and `InteractiveDotGrid`. `@/features/home`
+- HeroSection: name, tagline, social `Button` links, and `InteractiveDotGrid`. The name uses `text-display` at `xl`. That size is for this hero only. `@/features/home`
 - LabSection: three featured `ExhibitTile`s. `@/features/home`
 - CraftSection: up to six craft cards built with `Card`. `@/features/home`
 - ProjectSection: up to six `ProjectCard`s. The function in `src/features/home/sections/project-section.tsx` is named `ProjectsSection`. `@/features/home`

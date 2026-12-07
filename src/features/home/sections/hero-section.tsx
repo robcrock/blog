@@ -19,7 +19,7 @@ const HeroSection = () => {
       {/* Right col: name, tagline, socials — vertically centered */}
       <div className="flex flex-col gap-8 px-8 py-10 md:px-10 md:pt-44 lg:px-14">
         <div>
-          <h1 className="text-5xl font-bold leading-none tracking-tighter md:text-7xl lg:text-8xl xl:text-[84px]">
+          <h1 className="text-5xl font-bold leading-none tracking-tighter md:text-7xl lg:text-8xl xl:text-display">
             Robert
             <br />
             Crocker

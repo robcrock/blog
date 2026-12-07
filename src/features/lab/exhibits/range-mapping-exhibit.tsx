@@ -51,10 +51,10 @@ export function RangeMappingExhibit() {
         preserveAspectRatio="xMidYMid meet"
       >
         {/* Axis captions */}
-        <text x={LX} y={TY - 16} textAnchor="middle" className="fill-muted-foreground font-mono text-[10px] uppercase" letterSpacing={1.5}>
+        <text x={LX} y={TY - 16} textAnchor="middle" className="fill-muted-foreground font-mono text-xs uppercase" letterSpacing={1.5}>
           input
         </text>
-        <text x={RX} y={TY - 16} textAnchor="middle" className="fill-muted-foreground font-mono text-[10px] uppercase" letterSpacing={1.5}>
+        <text x={RX} y={TY - 16} textAnchor="middle" className="fill-muted-foreground font-mono text-xs uppercase" letterSpacing={1.5}>
           output
         </text>
 
