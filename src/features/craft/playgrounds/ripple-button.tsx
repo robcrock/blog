@@ -185,7 +185,6 @@ export function RippleButtonDemo() {
         </RippleButtonComponent>
       </div>
 
-      {/* Explanation */}
       <p
         className="text-xs"
         style={{
