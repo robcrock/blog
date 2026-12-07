@@ -68,6 +68,7 @@
     "eslint": "9.39.5",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-storybook": "11.0.1",
+    "outtrue": "^0.7.0",
     "playwright": "^1.57.0",
     "postcss": "^8.4.49",
     "prettier": "^3.4.2",

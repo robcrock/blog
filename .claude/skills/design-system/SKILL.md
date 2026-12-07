@@ -32,7 +32,7 @@ Component files are kebab-case. Exports are PascalCase.
 
 `Button` in `src/shared/components/button.tsx` types `variant` and `size` with `cva`. `variant` is `default`, `destructive`, `outline`, `secondary`, `ghost`, or `link`. `size` is `default`, `sm`, `lg`, or `icon`. Add a variant in that file.
 
-`className` is merged with `cn` from `@/shared/lib/utils`. On `Button`, color, height, padding, and shadow come from `variant` and `size`. Call sites also pass `className` for placement. `TransformerCopyButton` passes `absolute top-3 right-4 p-2 group`. `Card` call sites pass ring and hover classes.
+`className` is merged with `cn` from `@/shared/lib/utils`. On `Button`, color, height, padding, and shadow come from `variant` and `size`. Call sites also pass `className` for placement. `TransformerCopyButton` passes `absolute top-3 right-4 group`. `Card` `interaction` is `none`, `hover`, or `hoverShadow`. Craft cards use `hover`. Project cards use `hoverShadow` and pass `group/card` for placement.
 
 Color tokens are HSL channels on `:root` and `.dark` in `src/app/globals.css`. `@theme inline` maps them to Tailwind colors `background`, `foreground`, `primary`, `primary-foreground`, `secondary`, `secondary-foreground`, `destructive`, `destructive-foreground`, `muted`, `muted-foreground`, `accent`, `accent-foreground`, `popover`, `popover-foreground`, `card`, `card-foreground`, `border`, `input`, and `ring`. `--radius` is `0.25rem`. `--radius-lg`, `--radius-md`, and `--radius-sm` derive from it. `src/app/layout.tsx` sets `GeistSans` and `GeistMono` on `<html>`, which expose `--font-geist-sans` and `--font-geist-mono`. This file does not define a numbered gray scale. Spacing uses Tailwind's default scale.
 
@@ -120,6 +120,6 @@ MDX tags are the keys of the object in `src/mdx-components.tsx`. `MDXContent` pa
 - Index: `src/COMPONENTS.md`
 - Tokens and theme variables: `src/app/globals.css`
 - Class joiner: `cn` in `src/shared/lib/utils.ts`
-- Lint: `eslint.config.mjs`, run with `pnpm lint`. No design-system lint rules are configured. `biome.json` sets no lint rules.
+- Lint: `eslint.config.mjs` runs `pnpm lint`. `outtrue` registers as `design-system` with primitives `src/shared/components`. Enforced: `design-system/one-way-imports` (error), `design-system/layout-only-classname` (error), `design-system/no-raw-values` (warn). That block ignores `**/*.stories.tsx`, `src/features/lab/generated/**`, and `design-system/**`. `biome.json` sets no lint rules.
 - Unused extraction: `design-system/`
 - This skill is copied at `.agents/skills/design-system/SKILL.md` and `.claude/skills/design-system/SKILL.md`. Edit both.

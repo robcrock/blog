@@ -178,6 +178,9 @@ importers:
       eslint-plugin-storybook:
         specifier: 11.0.1
         version: 11.0.1(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
+      outtrue:
+        specifier: ^0.7.0
+        version: 0.7.0(@typescript-eslint/parser@8.19.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(oxlint@1.94.0(vite-plus@1.8.0(@opentelemetry/api@1.9.0)(@types/node@20.5.1)(@vitest/browser-playwright@4.0.16)(@vitest/coverage-v8@4.0.16(@vitest/browser@4.0.16(vite@7.3.0(@types/node@20.5.1)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.8.2))(vitest@4.0.16))(vitest@4.0.16))(esbuild@0.27.2)(jiti@2.7.0)(playwright@1.57.0)(typescript@5.9.3)(yaml@2.8.2)))
       playwright:
         specifier: ^1.57.0
         version: 1.57.0
@@ -4503,6 +4506,22 @@ packages:
   optionator@0.9.4:
     resolution: {integrity: sha512-6IpQ7mKUxRcZNLIObR0hz7lxsapSSIYNZJwXPGeF0mTVqGKFIXj1DQcMoT22S3ROcLyY/rz0PWaWZ9ayWmad9g==}
     engines: {node: '>= 0.8.0'}
+
+  outtrue@0.7.0:
+    resolution: {integrity: sha512-WwRjWKLBRl4h/s91DwFglA/B87A0tB4p31eVgsvt8WMj0hxyx81KYn7VpQms1IyxSW3DI/6EUgI9CpF929/CeQ==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    hasBin: true
+    peerDependencies:
+      '@typescript-eslint/parser': '>=8.40.0'
+      eslint: '>=9.30.0'
+      oxlint: '>=1.92.0 <2'
+    peerDependenciesMeta:
+      '@typescript-eslint/parser':
+        optional: true
+      eslint:
+        optional: true
+      oxlint:
+        optional: true
 
   outvariant@1.4.0:
     resolution: {integrity: sha512-AlWY719RF02ujitly7Kk/0QlV+pXGFDHrHf9O2OKqyqgBieaPOIeuSkL8sRK6j2WK+/ZAURq2kZsY0d8JapUiw==}
@@ -10184,6 +10203,12 @@ snapshots:
       prelude-ls: 1.2.1
       type-check: 0.4.0
       word-wrap: 1.2.5
+
+  outtrue@0.7.0(@typescript-eslint/parser@8.19.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(oxlint@1.94.0(vite-plus@1.8.0(@opentelemetry/api@1.9.0)(@types/node@20.5.1)(@vitest/browser-playwright@4.0.16)(@vitest/coverage-v8@4.0.16(@vitest/browser@4.0.16(vite@7.3.0(@types/node@20.5.1)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.8.2))(vitest@4.0.16))(vitest@4.0.16))(esbuild@0.27.2)(jiti@2.7.0)(playwright@1.57.0)(typescript@5.9.3)(yaml@2.8.2))):
+    optionalDependencies:
+      '@typescript-eslint/parser': 8.19.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
+      eslint: 9.39.5(jiti@2.7.0)
+      oxlint: 1.94.0(vite-plus@1.8.0(@opentelemetry/api@1.9.0)(@types/node@20.5.1)(@vitest/browser-playwright@4.0.16)(@vitest/coverage-v8@4.0.16(@vitest/browser@4.0.16(vite@7.3.0(@types/node@20.5.1)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.8.2))(vitest@4.0.16))(vitest@4.0.16))(esbuild@0.27.2)(jiti@2.7.0)(playwright@1.57.0)(typescript@5.9.3)(yaml@2.8.2))
 
   outvariant@1.4.0: {}
 

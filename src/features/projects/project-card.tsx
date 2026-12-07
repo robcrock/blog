@@ -16,7 +16,8 @@ export function ProjectCard({ project, headingLevel, id }: ProjectCardProps) {
   return (
     <Card
       id={id}
-      className="group/card overflow-hidden ring-2 ring-transparent ring-offset-1 transition-shadow duration-200 ease-(--ease-out-quart) focus-within:ring-primary hover:ring-primary"
+      interaction="hoverShadow"
+      className="group/card"
     >
       <Link
         href={`/projects/${project.slug}`}
