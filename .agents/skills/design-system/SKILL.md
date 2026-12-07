@@ -106,6 +106,7 @@ MDX tags are the keys of the object in `src/mdx-components.tsx`. `MDXContent` pa
 - Not a second button for the header, footer, hero, theme switch, or MDX copy control. Use `Button`. Exception: `ButtonControl` and the lab exhibits render their own `<button>`.
 - Not a text navigation link built as `Button`. Use `next/link`. An icon link that should look like `Button` passes `render={<Link href="..." />}` from `next/link`. `ProjectCard` and `ExhibitTile` use `Link` from `next-view-transitions`.
 - Not a hex color or a `text-gray-*` class on a component in `src/shared`. Use a color from the `@theme inline` list in `src/app/globals.css`, such as `bg-primary` or `text-muted-foreground`. Exception: `src/mdx-components.tsx`, `src/features/craft/playground/playground-code.tsx`, and the rehype and Shiki rules in `src/app/globals.css` use gray palette classes and hex.
+- Not a raw color in a craft playground. Use a `--color-playground-*` token from `src/app/globals.css`. Those tokens are for craft playgrounds only.
 - Not string concatenation for class names. Use `cn` from `@/shared/lib/utils`.
 - Not `Section` from `@/shared/layout/section` for a page section. Home sections are a `<section>` in `src/features/home/sections`. `Section` has no importer. Its `backgroundColor` values `blue`, `blue-dark`, and `purple` use `bg-brand-blue-medium`, `bg-brand-blue-dark`, and `bg-brand-purple`, which `src/app/globals.css` does not define.
 - Not a new page-width wrapper. Use `Container` from `@/shared/layout/container` (`mx-auto max-w-7xl`). Exception: `src/app/layout.tsx` sets `max-w-6xl` on `<body>`, and `Header` uses its own `max-w-6xl` bar.
@@ -116,11 +117,16 @@ MDX tags are the keys of the object in `src/mdx-components.tsx`. `MDXContent` pa
 - Not an MDX tag that is missing from `src/mdx-components.tsx`. `content/craft/ripple-button.mdx` renders `<RippleButtonDemo />`, and that key is not in the map.
 - Where two components overlap, follow the "Use" clause on each line in `src/COMPONENTS.md`.
 
+## Exceptions
+
+- `src/features/lab/exhibits/**` is exempt from `design-system/no-raw-values`. An exhibit recreates another product, so its hex values are that design. The like-button `hsl(${...})` is computed.
+
 ## Where things live
 
 - Index: `src/COMPONENTS.md`
 - Tokens and theme variables: `src/app/globals.css`
+- Playground palette: `--color-playground-*` on `html` in `src/app/globals.css`. Craft playgrounds only. Not in `@theme`.
 - Class joiner: `cn` in `src/shared/lib/utils.ts`
-- Lint: `eslint.config.mjs` runs `pnpm lint`. `outtrue` registers as `design-system` with primitives `src/shared/components`. Enforced: `design-system/one-way-imports` (error), `design-system/layout-only-classname` (error), `design-system/no-raw-values` (warn). That block ignores `**/*.stories.tsx`, `src/features/lab/generated/**`, and `design-system/**`. `biome.json` sets no lint rules.
+- Lint: `eslint.config.mjs` runs `pnpm lint`. `outtrue` registers as `design-system` with primitives `src/shared/components`. Enforced: `design-system/one-way-imports` (error), `design-system/layout-only-classname` (error), `design-system/no-raw-values` (error). That block ignores `**/*.stories.tsx`, `src/features/lab/generated/**`, and `design-system/**`. `no-raw-values` is off for `src/features/lab/exhibits/**`. `biome.json` sets no lint rules.
 - Unused extraction: `design-system/`
 - This skill is copied at `.agents/skills/design-system/SKILL.md` and `.claude/skills/design-system/SKILL.md`. Edit both.

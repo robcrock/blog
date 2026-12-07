@@ -67,7 +67,7 @@ function DebugOverlay({ distance, blur, translateY }: DebugOverlayProps) {
         transform: "translateX(-50%)",
         fontFamily: "'SF Mono', 'Fira Code', 'JetBrains Mono', monospace",
         fontSize: 16,
-        color: "hsl(210deg 15% 50%)",
+        color: "var(--color-playground-slate-50)",
         whiteSpace: "nowrap",
         letterSpacing: "0.02em",
         display: "flex",
@@ -76,19 +76,19 @@ function DebugOverlay({ distance, blur, translateY }: DebugOverlayProps) {
     >
       <span>
         dist:{" "}
-        <span style={{ color: "hsl(210deg 15% 72%)" }}>
+        <span style={{ color: "var(--color-playground-slate-72)" }}>
           {distance.toFixed(0)}px
         </span>
       </span>
       <span>
         blur:{" "}
-        <span style={{ color: "hsl(210deg 15% 72%)" }}>
+        <span style={{ color: "var(--color-playground-slate-72)" }}>
           {blur.toFixed(1)}px
         </span>
       </span>
       <span>
         y:{" "}
-        <span style={{ color: "hsl(210deg 15% 72%)" }}>
+        <span style={{ color: "var(--color-playground-slate-72)" }}>
           {translateY.toFixed(1)}px
         </span>
       </span>
@@ -139,7 +139,7 @@ export function ProximityReveal() {
         alignItems: "center",
         justifyContent: "center",
         padding: "80px 20px 148px",
-        background: "hsl(210deg 15% 6%)",
+        background: "var(--color-playground-surface)",
         borderRadius: 12,
         position: "relative",
         overflow: "hidden",
@@ -153,7 +153,7 @@ export function ProximityReveal() {
           position: "absolute",
           inset: 0,
           backgroundImage:
-            "radial-gradient(circle at 1px 1px, hsl(210deg 15% 14%) 1px, transparent 0)",
+            "radial-gradient(circle at 1px 1px, var(--color-playground-slate-14) 1px, transparent 0)",
           backgroundSize: "32px 32px",
           opacity: 0.5,
           pointerEvents: "none",
@@ -165,7 +165,7 @@ export function ProximityReveal() {
         style={{
           fontFamily: "'SF Mono', 'Fira Code', 'JetBrains Mono', monospace",
           fontSize: 12,
-          color: "hsl(210deg 15% 40%)",
+          color: "var(--color-playground-label)",
           marginBottom: 32,
           letterSpacing: "0.06em",
           textTransform: "uppercase",
@@ -243,7 +243,7 @@ export function ProximityReveal() {
           marginLeft: -200,
           marginTop: -170,
           borderRadius: "50%",
-          border: "1px dashed hsl(210deg 15% 16%)",
+          border: "1px dashed var(--color-playground-slate-16)",
           pointerEvents: "none",
           opacity: 0.6,
         }}
@@ -258,7 +258,7 @@ export function ProximityReveal() {
           marginLeft: -60,
           marginTop: -30,
           borderRadius: "50%",
-          border: "1px dashed hsl(185deg 40% 24%)",
+          border: "1px dashed var(--color-playground-teal-ring)",
           pointerEvents: "none",
           opacity: 0.6,
         }}

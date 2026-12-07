@@ -29,8 +29,16 @@ const eslintConfig = defineConfig([
     },
     rules: {
       ...outtrue.configs.base.rules,
-      // Call sites still hardcode lengths and colors. Warn until a later burn-down.
-      "design-system/no-raw-values": "warn",
+      "design-system/no-raw-values": "error",
+    },
+  },
+  {
+    files: ["src/features/lab/exhibits/**"],
+    plugins: { "design-system": outtrue },
+    rules: {
+      // Lab exhibits recreate another product's UI. Those hex values are
+      // the recreated design. The like-button hsl(${...}) is computed.
+      "design-system/no-raw-values": "off",
     },
   },
   // Override default ignores of eslint-config-next.

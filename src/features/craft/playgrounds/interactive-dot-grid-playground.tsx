@@ -1,6 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useSyncExternalStore,
+} from "react";
 
 import { DialRoot, DialStore, useDialKit } from "dialkit";
 
@@ -63,8 +70,8 @@ const PRESETS = {
     influence: 120,
     baseRadius: 1.5,
     maxRadius: 10,
-    dotColor: "#4a4a52",
-    hoverColor: "#d4623a",
+    dotColor: "--color-playground-ember-dot",
+    hoverColor: "--color-playground-ember",
     cols: 20,
     rows: 10,
   },
@@ -72,8 +79,8 @@ const PRESETS = {
     influence: 50,
     baseRadius: 1,
     maxRadius: 5,
-    dotColor: "#8a8a8f",
-    hoverColor: "#b0b0b8",
+    dotColor: "--color-playground-graphite-dot",
+    hoverColor: "--color-playground-graphite-hover",
     cols: 45,
     rows: 22,
   },
@@ -81,8 +88,8 @@ const PRESETS = {
     influence: 160,
     baseRadius: 1,
     maxRadius: 12,
-    dotColor: "#3a5a6d",
-    hoverColor: "#5ec4b6",
+    dotColor: "--color-playground-tide-dot",
+    hoverColor: "--color-playground-teal",
     cols: 25,
     rows: 12,
   },
@@ -97,16 +104,41 @@ function getPanelId(): string | undefined {
   )?.id;
 }
 
+function emptySubscribe() {
+  return () => {};
+}
+
+function readPlaygroundColor(token: string): string {
+  const value = getComputedStyle(document.documentElement)
+    .getPropertyValue(token)
+    .trim();
+  return value || `var(${token})`;
+}
+
+function usePlaygroundColor(token: string): string {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => readPlaygroundColor(token),
+    () => `var(${token})`,
+  );
+}
+
 function applyPreset(name: PresetName) {
   const panelId = getPanelId();
   if (!panelId) return;
   const values = PRESETS[name];
   for (const [key, value] of Object.entries(values)) {
-    DialStore.updateValue(panelId, key, value);
+    DialStore.updateValue(
+      panelId,
+      key,
+      typeof value === "string" ? readPlaygroundColor(value) : value,
+    );
   }
 }
 
 export function InteractiveDotGridPlayground() {
+  const dotColor = usePlaygroundColor("--color-playground-dot");
+  const hoverColor = usePlaygroundColor("--color-playground-ember");
   const svgRef = useRef<SVGSVGElement>(null);
   const cursorRef = useRef<Point | null>(null);
   const rafRef = useRef<number>(0);
@@ -117,8 +149,8 @@ export function InteractiveDotGridPlayground() {
     influence: [80, 30, 200],
     baseRadius: [2, 1, 5, 0.5],
     maxRadius: [7, 3, 15],
-    dotColor: "#6d7d8c",
-    hoverColor: "#d4623a",
+    dotColor: { type: "color", default: dotColor },
+    hoverColor: { type: "color", default: hoverColor },
     cols: [30, 10, 60],
     rows: [15, 5, 30],
   });
@@ -130,6 +162,15 @@ export function InteractiveDotGridPlayground() {
   useLayoutEffect(() => {
     paramsRef.current = p;
   }, [p]);
+
+  useEffect(() => {
+    const panelId = getPanelId();
+    if (!panelId) return;
+    if (dotColor.startsWith("#")) DialStore.updateValue(panelId, "dotColor", dotColor);
+    if (hoverColor.startsWith("#")) {
+      DialStore.updateValue(panelId, "hoverColor", hoverColor);
+    }
+  }, [dotColor, hoverColor]);
 
   // Derive dot positions reactively from params
   const dots = useMemo(() => {
@@ -270,7 +311,7 @@ export function InteractiveDotGridPlayground() {
         <div className="flex gap-4">
           <PlaygroundCanvas
             backgroundPattern="none"
-            className="min-h-90 flex-1 rounded-lg bg-[hsl(210deg_15%_8%)]"
+            className="min-h-90 flex-1 rounded-lg bg-[var(--color-playground-canvas)]"
           >
             <svg
               ref={svgRef}
@@ -299,7 +340,7 @@ export function InteractiveDotGridPlayground() {
                 ref={influenceCircleRef}
                 r={p.influence}
                 fill="none"
-                stroke="hsl(210deg 15% 25%)"
+                stroke="var(--color-playground-slate-25)"
                 strokeWidth={1}
                 strokeDasharray="4 4"
                 style={{ pointerEvents: "none", display: "none" }}

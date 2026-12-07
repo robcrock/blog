@@ -80,12 +80,12 @@ export function ClampedNormalizePlayground() {
     `// → ${output.toFixed(2)}`,
   ].join("\n");
 
-  const axis     = "hsl(210deg 15% 35%)";
-  const endpoint = "hsl(210deg 15% 50%)";
-  const dim      = "hsl(210deg 15% 38%)";
-  const val      = "hsl(210deg 15% 70%)";
-  const dash     = "hsl(210deg 15% 22%)";
-  const active   = "hsl(15deg 65% 55%)";
+  const axis = "var(--color-playground-slate-35)";
+  const endpoint = "var(--color-playground-slate-50)";
+  const dim = "var(--color-playground-slate-38)";
+  const val = "var(--color-playground-slate-70)";
+  const dash = "var(--color-playground-slate-22)";
+  const active = "var(--color-playground-accent)";
 
   return (
     <Playground
@@ -95,7 +95,7 @@ export function ClampedNormalizePlayground() {
       <div className="flex flex-col gap-4">
         <PlaygroundCanvas
           backgroundPattern="none"
-          className="rounded-lg bg-[hsl(210deg_15%_8%)]"
+          className="rounded-lg bg-[var(--color-playground-canvas)]"
         >
           <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-full">
 
