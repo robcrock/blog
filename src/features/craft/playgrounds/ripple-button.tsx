@@ -185,11 +185,10 @@ export function RippleButtonDemo() {
         </RippleButtonComponent>
       </div>
 
-      {/* Explanation */}
       <p
+        className="text-xs"
         style={{
           fontFamily: "'SF Mono', 'Fira Code', 'JetBrains Mono', monospace",
-          fontSize: 11,
           color: "var(--color-playground-slate-32)",
           textAlign: "center",
           maxWidth: 380,

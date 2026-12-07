@@ -70,7 +70,7 @@ const PRESETS = {
     influence: 120,
     baseRadius: 1.5,
     maxRadius: 10,
-    dotColor: "--color-playground-ember-dot",
+    dotColor: "--color-playground-ember-dot-base",
     hoverColor: "--color-playground-ember",
     cols: 20,
     rows: 10,

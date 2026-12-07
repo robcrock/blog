@@ -20,7 +20,7 @@ React components the Next.js app imports. Storybook-only files are not in this l
 ## Layout
 
 - Container: `mx-auto max-w-7xl` around posts, craft, lab, and projects pages. `src/app/layout.tsx` sets `max-w-6xl` on `<body>`, and `Header` uses its own `max-w-6xl` bar. Use `Container` for a new page of that kind. `@/shared/layout/container`
-- Card: rounded `bg-card` surface. Craft cards and `ProjectCard` use it and pass children. The file also exports `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, and `CardFooter`. No page imports those parts. Use `ProjectCard` for a project. Use the posts-index `next/link` row for a post. `@/shared/components/card`
+- Card: rounded `bg-card` surface. `interaction` is `none`, `hover`, or `hoverShadow`. Craft cards use `hover`. `ProjectCard` uses `hoverShadow`. Both pass children. The file also exports `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, and `CardFooter`. No page imports those parts. Use `ProjectCard` for a project. Use the posts-index `next/link` row for a post. `@/shared/components/card`
 - AspectRatio: a `relative w-full` div with an `aspectRatio` style. Default `ratio` is `16 / 9`. `PostImage` sets `ratio={16 / 9}`. Use `aspect-video` on `ProjectCard`, which does not use this component. `@/shared/components/aspect-ratio`
 - ProjectCard: a project image, title, description, and tags inside `Card`. The image frame is `aspect-video` with `next/image` `fill`. The link is `Link` from `next-view-transitions`. Use `Card` for a craft card. Use `PostImage` for an MDX image. `@/features/projects/project-card`
 
