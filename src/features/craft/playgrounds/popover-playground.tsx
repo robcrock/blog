@@ -54,7 +54,7 @@ export function PopoverPlayground() {
       allowOverflow
     >
       <PlaygroundCanvas backgroundPattern="dots" className="overflow-visible!">
-        <div className="relative flex items-center justify-center min-h-[400px] py-8">
+        <div className="relative flex items-center justify-center min-h-100 py-8">
           <div className="relative">
             <button
               onClick={() => setIsOpen(!isOpen)}

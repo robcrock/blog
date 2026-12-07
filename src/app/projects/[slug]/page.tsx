@@ -69,7 +69,7 @@ export default async function ProjectPage({ params }: PageProps) {
       {/* Live embed of the deployed site */}
       <div className="overflow-hidden rounded-sm border border-border bg-card">
         <div
-          className="relative h-[480px] overflow-hidden sm:h-[620px]"
+          className="relative h-120 overflow-hidden sm:h-155"
           style={{ viewTransitionName: `projects-canvas-${project.slug}` }}
         >
           <SandboxFrame

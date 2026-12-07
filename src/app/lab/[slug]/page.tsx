@@ -71,7 +71,7 @@ export default async function ExhibitPage({ params }: PageProps) {
       {/* Live canvas */}
       <div className="overflow-hidden rounded-sm border border-border bg-card">
         <div
-          className="relative h-[420px] overflow-hidden sm:h-[480px]"
+          className="relative h-105 overflow-hidden sm:h-120"
           style={{ viewTransitionName: `lab-canvas-${exhibit.slug}` }}
         >
           {Component ? (

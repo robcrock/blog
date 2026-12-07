@@ -13,7 +13,7 @@ export function PlaygroundCanvas({
   return (
     <div
       className={cn(
-        "relative flex min-h-[300px] items-center justify-center",
+        "relative flex min-h-75 items-center justify-center",
         "overflow-hidden rounded",
         backgroundPattern === "dots" &&
           "bg-[radial-gradient(hsl(var(--muted-foreground)/0.3)_1px,transparent_1px)] bg-size-[20px_20px]",
