@@ -60,7 +60,7 @@
     "@types/node": "20.5.1",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
-    "@typescript-eslint/parser": "8.19.0",
+    "@typescript-eslint/parser": "8.75.0",
     "@vitest/browser-playwright": "^4.0.16",
     "@vitest/coverage-v8": "^4.0.16",
     "baseline-browser-mapping": "^2.10.0",

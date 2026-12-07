@@ -92,7 +92,7 @@ html {
   --color-playground-teal-ring: hsl(185deg 40% var(--color-playground-hold, 24%));
   --color-playground-ink: #fff;
   --color-playground-dot: #6d7d8c;
-  --color-playground-ember-dot: #4a4a52;
+  --color-playground-ember-dot-base: #4a4a52;
   --color-playground-graphite-dot: #8a8a8f;
   --color-playground-graphite-hover: #b0b0b8;
   --color-playground-tide-dot: #3a5a6d;
