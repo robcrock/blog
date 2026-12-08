@@ -1,5 +1,7 @@
 import { ColorPalette } from "@/features/design-system/color-palette";
 import { LogoSpecimen } from "@/features/design-system/logo-specimen";
+import { Motion } from "@/features/design-system/motion";
+import { RadiusAndShadow } from "@/features/design-system/radius-and-shadow";
 import { Typography } from "@/features/design-system/typography";
 import Container from "@/shared/layout/container";
 import { pageAlternates } from "@/shared/lib/page-alternates";
@@ -24,6 +26,8 @@ function sectionBody(id: (typeof sections)[number]["id"]) {
   if (id === "logo") return <LogoSpecimen />;
   if (id === "colors") return <ColorPalette />;
   if (id === "typography") return <Typography />;
+  if (id === "radius-and-shadow") return <RadiusAndShadow />;
+  if (id === "motion") return <Motion />;
   return null;
 }
 
