@@ -4,7 +4,14 @@ import { allCrafts, allPosts } from "contentlayer/generated";
 import { compareDesc } from "date-fns";
 import type { MetadataRoute } from "next";
 
-const STATIC_PATHS = ["/", "/posts", "/craft", "/lab", "/projects"] as const;
+const STATIC_PATHS = [
+  "/",
+  "/posts",
+  "/craft",
+  "/lab",
+  "/projects",
+  "/design-system",
+] as const;
 
 function absoluteUrl(path: string): string {
   return path === "/" ? SITE_URL : `${SITE_URL}${path}`;
