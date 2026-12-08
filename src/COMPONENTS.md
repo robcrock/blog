@@ -98,3 +98,4 @@ Playground colors are `--color-playground-*` on `html` in `src/app/globals.css`.
 - RadiusAndShadow: one tile per radius token and per shadow token. Each tile uses that token. The shadow tile is `bg-popover`, the surface `shadow-subtle` is used on. `@/features/design-system/radius-and-shadow`
 - Motion: `--ease-out-quart` and the fade-in-up animation. Each has a replay control. `@/features/design-system/motion`
 - Components: every Button variant and size, a disabled Button, and each Card interaction, with a mono label. Card specimens use short title and description copy. Use Button and Card in the product. `@/features/design-system/components`
+- Content: article text as posts render it. Headings, the paragraph, lists, the blockquote, inline code, and the highlighted code block all use the map in `src/mdx-components.tsx`. `@/features/design-system/content`
