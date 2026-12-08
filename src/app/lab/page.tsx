@@ -5,12 +5,14 @@ import {
   exhibitsByChapter,
 } from "@/features/lab";
 import Container from "@/shared/layout/container";
+import { pageAlternates } from "@/shared/lib/page-alternates";
 import Link from "next/link";
 
 export const metadata = {
   title: "Lab",
   description:
     "A gallery of live animation and interaction studies — SVG drawing, particle systems, cursor physics, and motion details you can play with.",
+  alternates: pageAlternates("/lab"),
 };
 
 export default function LabPage() {
