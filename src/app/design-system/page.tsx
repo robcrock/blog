@@ -1,5 +1,6 @@
 import { ColorPalette } from "@/features/design-system/color-palette";
 import { LogoSpecimen } from "@/features/design-system/logo-specimen";
+import { Typography } from "@/features/design-system/typography";
 import Container from "@/shared/layout/container";
 import { pageAlternates } from "@/shared/lib/page-alternates";
 
@@ -22,6 +23,7 @@ const sections = [
 function sectionBody(id: (typeof sections)[number]["id"]) {
   if (id === "logo") return <LogoSpecimen />;
   if (id === "colors") return <ColorPalette />;
+  if (id === "typography") return <Typography />;
   return null;
 }
 
