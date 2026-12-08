@@ -18,6 +18,9 @@ export default defineMain({
   viteFinal: async (config) => {
     // Ensure proper path resolution for TypeScript paths
     return mergeConfig(config, {
+      optimizeDeps: {
+        include: ["@contentlayer2/core/client", "react-dom"],
+      },
       resolve: {
         alias: {
           "@": path.resolve(__dirname, "../src"),
