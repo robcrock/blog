@@ -1,5 +1,6 @@
 import { PostsDetailPage } from "@/features/posts";
 import { SITE_URL } from "@/shared/lib/constants";
+import { pageAlternates } from "@/shared/lib/page-alternates";
 import { allPosts } from "contentlayer/generated";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -56,6 +57,7 @@ export async function generateMetadata({
       description: post.description,
       images: [ogImage],
     },
+    alternates: pageAlternates(`/posts/${slug}`),
   };
 }
 

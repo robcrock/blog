@@ -5,6 +5,7 @@ import { ArrowUpRight, Github } from "lucide-react";
 
 import { SandboxFrame } from "@/features/lab/sandbox-frame";
 import { PROJECTS } from "@/shared/lib/constants";
+import { pageAlternates } from "@/shared/lib/page-alternates";
 import Container from "@/shared/layout/container";
 
 interface PageProps {
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }: PageProps) {
   return {
     title: `${project.title} | Work`,
     description: project.description,
+    alternates: pageAlternates(`/projects/${slug}`),
   };
 }
 

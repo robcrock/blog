@@ -12,6 +12,7 @@ import "dialkit/styles.css";
 import Footer from "@/shared/layout/footer";
 import Header from "@/shared/layout/header";
 import { SITE_URL } from "@/shared/lib/constants";
+import { rssAlternateTypes } from "@/shared/lib/page-alternates";
 import { ThemeProvider } from "@/shared/theme/theme-provider";
 import { Toaster } from "sonner";
 
@@ -24,9 +25,7 @@ export const metadata = {
   description:
     "Personal website of Robert Crocker. I build useful things, write about web development, and share interactive experiments.",
   alternates: {
-    types: {
-      "application/rss+xml": "/rss.xml",
-    },
+    types: rssAlternateTypes,
   },
   keywords: [
     "web development",

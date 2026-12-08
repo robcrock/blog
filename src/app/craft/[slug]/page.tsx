@@ -1,6 +1,7 @@
 // src/app/craft/[slug]/page.tsx
 import { CraftDetailPage } from "@/features/craft";
 import { SITE_URL } from "@/shared/lib/constants";
+import { pageAlternates } from "@/shared/lib/page-alternates";
 import { allCrafts } from "contentlayer/generated";
 import { compareDesc } from "date-fns";
 import type { Metadata } from "next";
@@ -60,6 +61,7 @@ export async function generateMetadata({
       description: craft.description,
       images: [ogImage],
     },
+    alternates: pageAlternates(`/craft/${slug}`),
   };
 }
 

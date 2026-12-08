@@ -8,6 +8,7 @@ import { ExhibitCode } from "@/features/lab/exhibit-code";
 import { highlightedSourcesFor } from "@/features/lab/exhibit-sources";
 import { SandboxFrame } from "@/features/lab/sandbox-frame";
 import Container from "@/shared/layout/container";
+import { pageAlternates } from "@/shared/lib/page-alternates";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -25,6 +26,7 @@ export async function generateMetadata({ params }: PageProps) {
   return {
     title: `${exhibit.title} | Lab`,
     description: exhibit.description,
+    alternates: pageAlternates(`/lab/${slug}`),
   };
 }
 
