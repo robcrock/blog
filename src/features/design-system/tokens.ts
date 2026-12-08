@@ -76,3 +76,41 @@ export const fontWeights = [
   { name: "font-semibold", value: "600" },
   { name: "font-bold", value: "700" },
 ] as const;
+
+export const radiusTokens = [
+  { name: "--radius", value: "0.25rem", className: "rounded" },
+  {
+    name: "--radius-sm",
+    value: "calc(var(--radius) - 4px)",
+    className: "rounded-sm",
+  },
+  {
+    name: "--radius-md",
+    value: "calc(var(--radius) - 2px)",
+    className: "rounded-md",
+  },
+  { name: "--radius-lg", value: "var(--radius)", className: "rounded-lg" },
+] as const;
+
+export const shadowTokens = [
+  {
+    name: "--shadow-subtle",
+    value:
+      "0px 0px 0px 1px rgba(9, 9, 11, 0.08), 0px 1px 2px -1px rgba(9, 9, 11, 0.08), 0px 2px 4px 0px rgba(9, 9, 11, 0.04)",
+    className: "shadow-subtle",
+  },
+] as const;
+
+export const easeOutQuart = {
+  name: "--ease-out-quart",
+  value: "cubic-bezier(0.165, 0.84, 0.44, 1)",
+  className: "ease-(--ease-out-quart)",
+} as const;
+
+export const fadeInUp = {
+  name: "--animate-fade-in-up",
+  value: "fade-in-up 0.4s cubic-bezier(0.215, 0.61, 0.355, 1) both",
+  className: "animate-fade-in-up",
+} as const;
+
+export const motionTokens = [easeOutQuart, fadeInUp] as const;
