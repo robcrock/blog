@@ -1,3 +1,5 @@
+import { ColorPalette } from "@/features/design-system/color-palette";
+import { LogoSpecimen } from "@/features/design-system/logo-specimen";
 import Container from "@/shared/layout/container";
 import { pageAlternates } from "@/shared/lib/page-alternates";
 
@@ -17,6 +19,12 @@ const sections = [
   { id: "content", title: "Content" },
 ] as const;
 
+function sectionBody(id: (typeof sections)[number]["id"]) {
+  if (id === "logo") return <LogoSpecimen />;
+  if (id === "colors") return <ColorPalette />;
+  return null;
+}
+
 export default function DesignSystemPage() {
   return (
     <Container className="max-w-2xl pt-8 pb-20">
@@ -30,17 +38,21 @@ export default function DesignSystemPage() {
       </header>
 
       <div className="divide-border mt-16 divide-y">
-        {sections.map((section) => (
-          <section
-            key={section.id}
-            id={section.id}
-            className="scroll-mt-24 py-8"
-          >
-            <h2 className="text-xl font-medium tracking-tight">
-              {section.title}
-            </h2>
-          </section>
-        ))}
+        {sections.map((section) => {
+          const body = sectionBody(section.id);
+          return (
+            <section
+              key={section.id}
+              id={section.id}
+              className="scroll-mt-24 py-8"
+            >
+              <h2 className="text-xl font-medium tracking-tight">
+                {section.title}
+              </h2>
+              {body ? <div className="mt-6">{body}</div> : null}
+            </section>
+          );
+        })}
       </div>
     </Container>
   );

@@ -87,3 +87,10 @@ Playground colors are `--color-playground-*` on `html` in `src/app/globals.css`.
 - TimerExhibit: SVG timer ring. `@/features/lab/exhibits/timer-exhibit`
 - FeyChartExhibit: radar chart morph. `@/features/lab/exhibits/fey-chart-exhibit`
 - LikeButtonExhibit: particle like button. `@/features/lab/exhibits/like-button-exhibit`
+
+## Design system
+
+`src/app/design-system/page.tsx` renders these in the Logo and Colors sections. The other sections on that page are empty.
+
+- LogoSpecimen: the site mark with a mono label. Use `Logo` for the mark itself. `@/features/design-system/logo-specimen`
+- ColorPalette: one swatch per semantic color token. Each swatch uses that token's color. `@/features/design-system/color-palette`
