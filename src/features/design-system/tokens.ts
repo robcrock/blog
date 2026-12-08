@@ -114,3 +114,16 @@ export const fadeInUp = {
 } as const;
 
 export const motionTokens = [easeOutQuart, fadeInUp] as const;
+
+export const buttonVariantNames = [
+  "default",
+  "destructive",
+  "outline",
+  "secondary",
+  "ghost",
+  "link",
+] as const;
+
+export const buttonSizeNames = ["default", "sm", "lg", "icon"] as const;
+
+export const cardInteractions = ["none", "hover", "hoverShadow"] as const;

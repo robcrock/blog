@@ -1,4 +1,5 @@
 import { ColorPalette } from "@/features/design-system/color-palette";
+import { Components } from "@/features/design-system/components";
 import { LogoSpecimen } from "@/features/design-system/logo-specimen";
 import { Motion } from "@/features/design-system/motion";
 import { RadiusAndShadow } from "@/features/design-system/radius-and-shadow";
@@ -28,6 +29,7 @@ function sectionBody(id: (typeof sections)[number]["id"]) {
   if (id === "typography") return <Typography />;
   if (id === "radius-and-shadow") return <RadiusAndShadow />;
   if (id === "motion") return <Motion />;
+  if (id === "components") return <Components />;
   return null;
 }
 
