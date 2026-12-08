@@ -8,7 +8,6 @@ if (typeof globalThis.process === "undefined") {
 }
 
 const { Content } = await import("./content");
-const { highlightedPostCode } = await import("./highlight-post-code");
 
 const meta = preview.meta({
   component: Content,
@@ -18,9 +17,6 @@ const meta = preview.meta({
 });
 
 export const Default = meta.story({
-  args: {
-    code: highlightedPostCode,
-  },
   play: async ({ canvas, userEvent }) => {
     await expect(
       canvas.getByRole("heading", { level: 2, name: "A custom utility" })

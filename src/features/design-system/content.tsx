@@ -1,24 +1,22 @@
 "use client";
 
-import { createElement, type ReactNode } from "react";
+import { type ReactNode } from "react";
+import * as React from "react";
+import * as jsxRuntime from "react/jsx-runtime";
 
 import { useMDXComponents } from "@/mdx-components";
+import { getMDXComponent } from "@contentlayer2/core/client";
+import * as ReactDOM from "react-dom";
 
-import type {
-  HighlightedNode,
-  HighlightedPostCode,
-} from "./highlight-post-code";
+import codeSample from "../../../.contentlayer/generated/DesignSystemSample/design-system__code-sample.mdx.json";
 
-function renderHighlighted(nodes: HighlightedNode[]): ReactNode {
-  return nodes.map((node, index) => {
-    if (node.type === "text") return node.value;
-    return createElement(
-      node.tagName,
-      { ...node.properties, key: index },
-      renderHighlighted(node.children)
-    );
-  });
-}
+// Same runtime next-contentlayer2's useMDXComponent passes to compiled posts.
+// Importing that hooks barrel also loads Next live reload, which Storybook cannot.
+const CodeSample = getMDXComponent(codeSample.body.code, {
+  React,
+  ReactDOM,
+  _jsx_runtime: jsxRuntime,
+});
 
 function Specimen({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -29,7 +27,8 @@ function Specimen({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-export function Content({ code }: { code: HighlightedPostCode }) {
+export function Content() {
+  const components = useMDXComponents();
   const {
     h2: H2,
     h3: H3,
@@ -40,9 +39,7 @@ export function Content({ code }: { code: HighlightedPostCode }) {
     li: Li,
     blockquote: Blockquote,
     code: Code,
-    figure: Figure,
-    pre: Pre,
-  } = useMDXComponents();
+  } = components;
 
   return (
     <div className="flex min-w-0 flex-col gap-8">
@@ -85,11 +82,7 @@ export function Content({ code }: { code: HighlightedPostCode }) {
         </P>
       </Specimen>
       <Specimen label="pre">
-        <Figure {...code.figure}>
-          <Pre {...code.pre}>
-            <Code {...code.code}>{renderHighlighted(code.children)}</Code>
-          </Pre>
-        </Figure>
+        <CodeSample components={components} />
       </Specimen>
     </div>
   );

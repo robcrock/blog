@@ -1,13 +1,10 @@
 // contentlayer.config.ts
 import { defineDocumentType, makeSource } from "contentlayer2/source-files";
-import rehypePrettyCode, {
-  type CharsElement,
-  type LineElement,
-} from "rehype-pretty-code";
+import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 
-import { SHIKI_THEMES } from "./src/shared/lib/shiki-themes";
+import { prettyCodeOptions } from "./src/shared/lib/pretty-code-options";
 
 // =============================================================================
 // CRAFT - Interactive experiments with deep-dive explanations
@@ -138,38 +135,27 @@ export const Post = defineDocumentType(() => ({
   },
 }));
 
+// A code sample for /design-system. Not a post: nothing lists this type.
+export const DesignSystemSample = defineDocumentType(() => ({
+  name: "DesignSystemSample",
+  filePathPattern: "design-system/**/*.mdx",
+  contentType: "mdx",
+  fields: {
+    title: {
+      type: "string",
+      required: true,
+    },
+  },
+}));
+
 // =============================================================================
 // SOURCE CONFIGURATION
 // =============================================================================
 export default makeSource({
   contentDirPath: "content",
-  documentTypes: [Craft, Post],
+  documentTypes: [Craft, Post, DesignSystemSample],
   mdx: {
     remarkPlugins: [remarkGfm],
-    rehypePlugins: [
-      rehypeSlug,
-      [
-        rehypePrettyCode,
-        {
-          theme: SHIKI_THEMES,
-          keepBackground: true,
-          onVisitLine(node: LineElement) {
-            // Prevent lines from collapsing in display
-            if (node.children.length === 0) {
-              node.children = [{ type: "text", value: " " }];
-            }
-          },
-          onVisitHighlightedLine(node: LineElement) {
-            node.properties.className = [
-              ...(node.properties.className ?? []),
-              "highlighted-line",
-            ];
-          },
-          onVisitHighlightedChars(node: CharsElement) {
-            node.properties.className = ["highlighted-chars"];
-          },
-        },
-      ],
-    ],
+    rehypePlugins: [rehypeSlug, [rehypePrettyCode, prettyCodeOptions]],
   },
 });
