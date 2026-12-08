@@ -28,15 +28,10 @@ export function RadiusAndShadow() {
         <ul className="mt-4 flex flex-col gap-6">
           {shadowTokens.map((token) => (
             <li key={token.name}>
-              <div className="bg-primary-foreground inline-block p-6">
-                <div
-                  aria-hidden="true"
-                  className={cn(
-                    "bg-primary-foreground h-16 w-40",
-                    token.className
-                  )}
-                />
-              </div>
+              <div
+                aria-hidden="true"
+                className={cn("bg-popover h-16 w-40", token.className)}
+              />
               <p className="text-muted-foreground mt-2 font-mono text-xs">
                 <span className="block">{token.name}</span>
                 <span className="block">{token.value}</span>
