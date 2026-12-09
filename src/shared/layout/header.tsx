@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import { POSTS_NAV_ITEM, SOCIAL_LINKS } from "@/shared/lib/constants";
 import { renderSocialIcon } from "@/shared/lib/social-icons";
+import { cn } from "@/shared/lib/utils";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -11,6 +12,14 @@ import { usePathname } from "next/navigation";
 import Logo from "@/shared/brand/logo";
 import { Button } from "@/shared/components/button";
 import { ThemeSwitcher } from "@/shared/theme/theme-switcher";
+
+const navLinkClass =
+  "rounded text-sm font-medium transition-colors duration-200 hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary";
+
+const PRIMARY_NAV = [
+  { href: "/design-system", label: "DESIGN SYSTEM" },
+  { href: POSTS_NAV_ITEM.page, label: POSTS_NAV_ITEM.label },
+] as const;
 
 export default function Header() {
   const pathname = usePathname();
@@ -81,14 +90,24 @@ export default function Header() {
 
           <nav
             aria-label="Primary"
-            className="absolute right-16 top-2 md:static md:top-auto md:right-auto md:order-2 md:ml-auto md:mr-2"
+            className="mt-2 flex items-center gap-3 self-end whitespace-nowrap md:order-2 md:ml-auto md:mr-2 md:mt-0 md:self-auto"
           >
-            <Link
-              href={POSTS_NAV_ITEM.page}
-              className="rounded text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              {POSTS_NAV_ITEM.label}
-            </Link>
+            {PRIMARY_NAV.map(({ href, label }) => {
+              const active = pathname === href;
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    navLinkClass,
+                    active ? "text-primary" : "text-muted-foreground"
+                  )}
+                >
+                  {label}
+                </Link>
+              );
+            })}
           </nav>
           <div className="relative z-101 flex w-full items-center md:order-3 md:ml-0 md:w-auto">
             <div className="hidden items-center pr-9 md:flex">
@@ -114,7 +133,7 @@ export default function Header() {
         </div>
       </div>
       {/* Spacer so content isn't hidden under the fixed header on non-home pages */}
-      {!isHome && <div className="h-17.5 md:h-21" aria-hidden="true" />}
+      {!isHome && <div className="h-24.5 md:h-21" aria-hidden="true" />}
     </>
   );
 }
