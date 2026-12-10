@@ -7,9 +7,9 @@ export function ColorPalette() {
     <div className="flex flex-col gap-8">
       {colorGroups.map((group) => (
         <div key={group.title}>
-          <h3 className="text-muted-foreground font-mono text-xs">
+          <h4 className="text-muted-foreground font-mono text-xs">
             {group.title}
-          </h3>
+          </h4>
           <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3">
             {group.tokens.map((token) => (
               <li key={token.name}>

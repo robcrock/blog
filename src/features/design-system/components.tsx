@@ -34,10 +34,10 @@ export function Components() {
   return (
     <div className="flex flex-col gap-8">
       <div>
-        <h3 className="text-muted-foreground font-mono text-xs">Button</h3>
+        <h4 className="text-muted-foreground font-mono text-xs">Button</h4>
         <div className="mt-4 flex flex-col gap-8">
           <div>
-            <h4 className="text-muted-foreground font-mono text-xs">Variant</h4>
+            <h5 className="text-muted-foreground font-mono text-xs">Variant</h5>
             <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-6">
               {buttonVariantNames.map((variant) => (
                 <li key={variant}>
@@ -51,7 +51,7 @@ export function Components() {
           </div>
 
           <div>
-            <h4 className="text-muted-foreground font-mono text-xs">Size</h4>
+            <h5 className="text-muted-foreground font-mono text-xs">Size</h5>
             <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-6">
               {buttonSizeNames.map((size) => (
                 <li key={size}>
@@ -73,9 +73,9 @@ export function Components() {
           </div>
 
           <div>
-            <h4 className="text-muted-foreground font-mono text-xs">
+            <h5 className="text-muted-foreground font-mono text-xs">
               Disabled
-            </h4>
+            </h5>
             <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-6">
               <li>
                 <Button type="button" disabled>
@@ -89,7 +89,7 @@ export function Components() {
       </div>
 
       <div>
-        <h3 className="text-muted-foreground font-mono text-xs">Card</h3>
+        <h4 className="text-muted-foreground font-mono text-xs">Card</h4>
         <ul className="mt-4 flex flex-col gap-6">
           {cardInteractions.map((interaction) => {
             const sample = cardSamples[interaction];
@@ -97,9 +97,9 @@ export function Components() {
               <li key={interaction} className="min-w-0">
                 <Card interaction={interaction} className="w-full">
                   <div className="space-y-1.5 p-4">
-                    <h4 className="text-foreground text-base font-semibold tracking-tight">
+                    <h5 className="text-foreground text-base font-semibold tracking-tight">
                       {sample.title}
-                    </h4>
+                    </h5>
                     <p className="text-muted-foreground text-sm leading-relaxed">
                       {sample.description}
                     </p>
