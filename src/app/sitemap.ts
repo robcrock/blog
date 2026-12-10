@@ -1,3 +1,4 @@
+import { designSystemPages } from "@/features/design-system/catalog";
 import { EXHIBITS } from "@/features/lab";
 import { PROJECTS, SITE_URL } from "@/shared/lib/constants";
 import { allCrafts, allPosts } from "contentlayer/generated";
@@ -10,8 +11,8 @@ const STATIC_PATHS = [
   "/craft",
   "/lab",
   "/projects",
-  "/design-system",
-] as const;
+  ...designSystemPages.map((page) => page.path),
+];
 
 function absoluteUrl(path: string): string {
   return path === "/" ? SITE_URL : `${SITE_URL}${path}`;

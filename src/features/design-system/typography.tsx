@@ -8,7 +8,7 @@ export function Typography() {
   return (
     <div className="flex flex-col gap-8">
       <div>
-        <h4 className="text-muted-foreground font-mono text-xs">Family</h4>
+        <h3 className="text-muted-foreground font-mono text-xs">Family</h3>
         <ul className="mt-4 flex flex-col gap-6">
           {fontFamilies.map((font) => (
             <li key={font.name}>
@@ -22,7 +22,7 @@ export function Typography() {
       </div>
 
       <div>
-        <h4 className="text-muted-foreground font-mono text-xs">Size</h4>
+        <h3 className="text-muted-foreground font-mono text-xs">Size</h3>
         <ul className="mt-4 flex flex-col gap-6">
           {textSizes.map((step) => (
             <li key={step.name}>
@@ -36,7 +36,7 @@ export function Typography() {
       </div>
 
       <div>
-        <h4 className="text-muted-foreground font-mono text-xs">Tracking</h4>
+        <h3 className="text-muted-foreground font-mono text-xs">Tracking</h3>
         <ul className="mt-4 flex flex-col gap-6">
           {trackingSteps.map((step) => (
             <li key={step.name}>
@@ -50,7 +50,7 @@ export function Typography() {
       </div>
 
       <div>
-        <h4 className="text-muted-foreground font-mono text-xs">Weight</h4>
+        <h3 className="text-muted-foreground font-mono text-xs">Weight</h3>
         <ul className="mt-4 flex flex-col gap-6">
           {fontWeights.map((step) => (
             <li key={step.name}>
