@@ -95,6 +95,7 @@ Playground colors are `--color-playground-*` on `html` in `src/app/globals.css`.
 - LogoSpecimen: the site mark with a mono label. Use `Logo` for the mark itself. `@/features/design-system/logo-specimen`
 - ColorPalette: one swatch per semantic color token. Each swatch uses that token's color. `@/features/design-system/color-palette`
 - Typography: Geist Sans, Geist Mono, the size scale, tracking, and the weights this site uses. `@/features/design-system/typography`
+- SpacingAndLayout: the spacing scale, content and container widths, breakpoints, page gutters, and header spacer heights. Each spacing step is a bar of that step. `@/features/design-system/spacing-and-layout`
 - RadiusAndShadow: one tile per radius token and per shadow token. Each tile uses that token. The shadow tile is `bg-popover`, the surface `shadow-subtle` is used on. `@/features/design-system/radius-and-shadow`
 - Motion: `--ease-out-quart` and the fade-in-up animation. Each has a replay control. `@/features/design-system/motion`
 - ButtonSpecimen: every Button variant and size, and a disabled Button, with a mono label. Use Button in the product. `@/features/design-system/button-specimen`

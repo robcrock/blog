@@ -12,12 +12,14 @@ import { Content } from "./content";
 import { LogoSpecimen } from "./logo-specimen";
 import { Motion } from "./motion";
 import { RadiusAndShadow } from "./radius-and-shadow";
+import { SpacingAndLayout } from "./spacing-and-layout";
 import { Typography } from "./typography";
 
 const specimens = {
   logo: LogoSpecimen,
   colors: ColorPalette,
   typography: Typography,
+  "spacing-and-layout": SpacingAndLayout,
   "radius-and-shadow": RadiusAndShadow,
   motion: Motion,
   button: ButtonSpecimen,

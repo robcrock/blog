@@ -47,6 +47,7 @@ export const Foundations = meta.story({
       "Logo",
       "Colors",
       "Typography",
+      "Spacing & layout",
       "Radius & shadow",
       "Motion",
     ]) {
