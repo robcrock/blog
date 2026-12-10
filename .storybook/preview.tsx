@@ -1,11 +1,14 @@
 import addonDocs from "@storybook/addon-docs";
 import { definePreview } from "@storybook/react-vite";
+import { sb } from "storybook/test";
 
 import "../src/app/globals.css";
 
 import { ThemeProvider } from "../src/shared/theme/theme-provider";
 
 import "./fonts.css";
+
+sb.mock(import("next/navigation"));
 
 export default definePreview({
   parameters: {

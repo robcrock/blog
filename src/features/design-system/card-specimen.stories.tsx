@@ -1,15 +1,11 @@
 import { expect } from "storybook/test";
 
 import preview from "../../../.storybook/preview";
-import { Components } from "./components";
-import {
-  buttonSizeNames,
-  buttonVariantNames,
-  cardInteractions,
-} from "./tokens";
+import { CardSpecimen } from "./card-specimen";
+import { cardInteractions } from "./tokens";
 
 const meta = preview.meta({
-  component: Components,
+  component: CardSpecimen,
   parameters: {
     layout: "padded",
   },
@@ -17,22 +13,6 @@ const meta = preview.meta({
 
 export const Default = meta.story({
   play: async ({ canvas, userEvent }) => {
-    for (const name of [
-      ...buttonVariantNames,
-      ...buttonSizeNames,
-      "disabled",
-    ]) {
-      const label = canvas.getAllByText(name)[0];
-      await expect(label).toBeVisible();
-    }
-    await expect(canvas.getAllByText("default")).toHaveLength(2);
-
-    const disabled = canvas
-      .getAllByRole("button", { name: "Button" })
-      .find((button) => button.matches(":disabled"));
-    await expect(disabled).toBeDisabled();
-    await expect(canvas.getByRole("button", { name: "Icon" })).toBeVisible();
-
     for (const interaction of cardInteractions) {
       const label = canvas.getByText(interaction);
       const card = label.previousElementSibling;
@@ -46,5 +26,8 @@ export const Default = meta.story({
         await expect(card).toBeVisible();
       }
     }
+    await expect(
+      canvas.getByRole("heading", { level: 3, name: "Notes" })
+    ).toBeVisible();
   },
 });
