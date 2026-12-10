@@ -15,11 +15,12 @@ export const designSystemPages = [
     heading: "Foundations",
     documentTitle: "Foundations · Design system",
     path: "/design-system/foundations",
-    description: "Logo, colors, type, radius, shadow, and motion.",
+    description: "Logo, colors, type, spacing, radius, shadow, and motion.",
     sections: [
       { id: "logo", title: "Logo" },
       { id: "colors", title: "Colors" },
       { id: "typography", title: "Typography" },
+      { id: "spacing-and-layout", title: "Spacing & layout" },
       { id: "radius-and-shadow", title: "Radius & shadow" },
       { id: "motion", title: "Motion" },
     ],
