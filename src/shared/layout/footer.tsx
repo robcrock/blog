@@ -6,7 +6,13 @@ import Link from "next/link";
 export default function Footer() {
   return (
     <footer className="py-4 md:py-10 border-t border-border">
-      <div className="flex justify-end items-center">
+      <div className="flex items-center justify-between">
+        <Link
+          href="/design-system"
+          className="rounded text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          Design system
+        </Link>
         <div className="flex items-center">
           {SOCIAL_LINKS.map(({ href, icon }) => (
             <Button
