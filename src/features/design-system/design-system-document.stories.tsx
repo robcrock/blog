@@ -28,7 +28,7 @@ export const About = meta.story({
   ),
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("heading", { level: 1, name: "About" })
+      canvas.getByRole("heading", { level: 1, name: "Design system" })
     ).toBeVisible();
     await expect(
       canvas.getByText(/foundations \(tokens and styles\)/)

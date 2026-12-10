@@ -40,7 +40,7 @@ export function DesignSystemDocument({
     <>
       <header>
         <h1 className="text-4xl font-bold tracking-tighter text-balance sm:text-5xl">
-          {page.title}
+          {page.heading}
         </h1>
       </header>
       {children}

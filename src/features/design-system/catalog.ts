@@ -4,12 +4,16 @@ import type { Metadata } from "next";
 export const designSystemPages = [
   {
     title: "About",
+    heading: "Design system",
+    documentTitle: "Design system",
     path: "/design-system",
     description: "The small design system behind this site.",
     sections: [],
   },
   {
     title: "Foundations",
+    heading: "Foundations",
+    documentTitle: "Foundations · Design system",
     path: "/design-system/foundations",
     description: "Logo, colors, type, radius, shadow, and motion.",
     sections: [
@@ -22,6 +26,8 @@ export const designSystemPages = [
   },
   {
     title: "Components",
+    heading: "Components",
+    documentTitle: "Components · Design system",
     path: "/design-system/components",
     description: "Button and Card as they are used on this site.",
     sections: [
@@ -31,6 +37,8 @@ export const designSystemPages = [
   },
   {
     title: "Patterns",
+    heading: "Patterns",
+    documentTitle: "Patterns · Design system",
     path: "/design-system/patterns",
     description: "Article text as posts render it.",
     sections: [{ id: "content", title: "Article" }],
@@ -51,7 +59,7 @@ export function designSystemPage(path: DesignSystemPath) {
 export function designSystemMetadata(path: DesignSystemPath): Metadata {
   const page = designSystemPage(path);
   return {
-    title: page.title,
+    title: page.documentTitle,
     description: page.description,
     alternates: pageAlternates(page.path),
   };

@@ -7,68 +7,65 @@ import { usePathname } from "next/navigation";
 
 import { designSystemPages } from "./catalog";
 
+// Same offset as `scroll-mt-28` on each section (7rem).
 const ACTIVATION_LINE = 112;
 
 const linkClass =
   "block rounded text-sm transition-colors duration-200 hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary";
 
-function sectionAboveLine(ids: readonly string[]) {
-  const root = document.documentElement;
+function activeSection(ids: readonly string[]) {
   const atBottom =
     window.scrollY > 0 &&
-    window.innerHeight + window.scrollY >= root.scrollHeight - 2;
-  if (atBottom) return ids[ids.length - 1] ?? null;
+    window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 2;
+  if (atBottom) return ids.at(-1) ?? null;
 
   let current = ids[0] ?? null;
   for (const id of ids) {
-    const element = document.getElementById(id);
-    if (!element) continue;
-    if (element.getBoundingClientRect().top <= ACTIVATION_LINE + 8) {
-      current = id;
-    }
+    const top = document.getElementById(id)?.getBoundingClientRect().top;
+    if (top !== undefined && top <= ACTIVATION_LINE) current = id;
   }
   return current;
 }
 
-function useActiveSection(ids: readonly string[]) {
-  const [activeId, setActiveId] = useState<string | null>(ids[0] ?? null);
-  const idKey = ids.join(" ");
+function useActiveSection(idKey: string) {
+  const [activeId, setActiveId] = useState<string | null>(
+    idKey.split(" ")[0] || null
+  );
 
   useEffect(() => {
-    const sectionIds = idKey ? idKey.split(" ") : [];
-    const elements = sectionIds.flatMap((id) => {
-      const element = document.getElementById(id);
-      return element ? [element] : [];
-    });
-    if (elements.length === 0) return;
+    const ids = idKey ? idKey.split(" ") : [];
+    if (ids.length === 0) return;
 
+    let frame = 0;
     const update = () => {
-      const next = sectionAboveLine(sectionIds);
-      if (!next) return;
-      setActiveId((current) => (current === next ? current : next));
+      frame = 0;
+      const next = activeSection(ids);
+      if (next) setActiveId((current) => (current === next ? current : next));
+    };
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(update);
     };
 
-    const observer = new IntersectionObserver(update, {
-      rootMargin: "-112px 0px 0px 0px",
-      threshold: [0, 1],
-    });
-    for (const element of elements) observer.observe(element);
-    window.addEventListener("scroll", update, { passive: true });
     update();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", update);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
     };
   }, [idKey]);
 
   return activeId;
 }
 
-function Outline({ pathname }: { pathname: string }) {
+export function DesignSystemOutline() {
+  const pathname = usePathname();
   const page = designSystemPages.find((item) => item.path === pathname);
   const sections = page?.sections ?? [];
-  const ids = sections.map((section) => section.id);
-  const activeId = useActiveSection(ids);
+  const activeId = useActiveSection(
+    sections.map((section) => section.id).join(" ")
+  );
 
   if (sections.length === 0) {
     return <div className="hidden w-44 shrink-0 lg:block" />;
@@ -101,9 +98,4 @@ function Outline({ pathname }: { pathname: string }) {
       </ul>
     </nav>
   );
-}
-
-export function DesignSystemOutline() {
-  const pathname = usePathname();
-  return <Outline key={pathname} pathname={pathname} />;
 }
