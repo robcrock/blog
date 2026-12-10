@@ -173,6 +173,33 @@ it("matches content widths to the theme and the layout sources", () => {
     const measure = /min\((\d+px),100%\)/.exec(article.join(" "));
     expect(measure?.[1]).toBe(readingMeasure.value);
   }
+
+  const pxOf = (value: string) =>
+    value.endsWith("rem")
+      ? Number.parseFloat(value) * 16
+      : Number.parseFloat(value);
+  const widest = Math.max(
+    ...contentWidths.map((width) => pxOf(width.value)),
+    pxOf(readingMeasure.value)
+  );
+  for (const width of [
+    ...contentWidths,
+    {
+      value: readingMeasure.value,
+      px: readingMeasure.px,
+      share: readingMeasure.share,
+    },
+  ]) {
+    expect(width.px).toBe(
+      width.value.endsWith("px") ? width.value : `${pxOf(width.value)}px`
+    );
+    expect(width.share).toBe(
+      `${Number(((pxOf(width.value) / widest) * 100).toFixed(4))}%`
+    );
+  }
+  expect(
+    contentWidths.find((width) => width.className === "max-w-7xl")?.share
+  ).toBe("100%");
 });
 
 it("matches page gutters and header spacers to the layout sources", () => {

@@ -83,6 +83,22 @@ const containerWidths = defaultTheme.maxWidth({
   },
 } as Parameters<typeof defaultTheme.maxWidth>[0]) as Record<string, string>;
 
+function toPx(value: string): number {
+  if (value.endsWith("rem")) return Number.parseFloat(value) * 16;
+  if (value.endsWith("px")) return Number.parseFloat(value);
+  throw new Error(`Cannot size ${value}`);
+}
+
+function pxText(value: string): string {
+  if (value.endsWith("px")) return value;
+  const px = Math.round(toPx(value) * 1000) / 1000;
+  return `${px}px`;
+}
+
+function shareOf(px: number, widest: number): string {
+  return `${Number(((px / widest) * 100).toFixed(4))}%`;
+}
+
 function widthValue(className: string): string {
   const named = /^max-w-(3xs|2xs|xs|sm|md|lg|xl|2xl|3xl|4xl|5xl|6xl|7xl)$/.exec(
     className
@@ -107,17 +123,33 @@ const widthDefs = [
   { name: "Article", className: "max-w-215", where: "Posts and craft" },
 ] as const;
 
+const readingValue = "700px";
+
+const widestPx = Math.max(
+  ...widthDefs.map((width) => toPx(widthValue(width.className))),
+  toPx(readingValue)
+);
+
 export const contentWidths = widthDefs.map((width) => {
   const value = widthValue(width.className);
-  return { ...width, value, label: withPx(value) };
+  const px = toPx(value);
+  return {
+    ...width,
+    value,
+    label: withPx(value),
+    px: pxText(value),
+    share: shareOf(px, widestPx),
+  };
 });
 
 export const readingMeasure = {
   name: "Reading",
   track: "min(700px, 100%)",
-  value: "700px",
+  value: readingValue,
+  px: pxText(readingValue),
+  share: shareOf(toPx(readingValue), widestPx),
   where: "Posts and craft",
-} as const;
+};
 
 export const breakpoints = (
   Object.entries(defaultTheme.screens) as [string, string][]

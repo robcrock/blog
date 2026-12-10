@@ -36,58 +36,37 @@ export function SpacingAndLayout() {
       <div>
         <h3 className="text-muted-foreground font-mono text-xs">Width</h3>
         <ul className="mt-4 flex flex-col gap-6">
-          {contentWidths.map((width) => (
+          {[
+            ...contentWidths.map((width) => ({
+              name: width.name,
+              className: width.className,
+              px: width.px,
+              where: width.where,
+              share: width.share,
+            })),
+            {
+              name: readingMeasure.name,
+              className: readingMeasure.track,
+              px: readingMeasure.px,
+              where: readingMeasure.where,
+              share: readingMeasure.share,
+            },
+          ].map((width) => (
             <li key={width.name}>
-              <p className="font-mono text-xs">{width.name}</p>
+              <div
+                aria-hidden="true"
+                className="bg-foreground h-4"
+                style={{ width: width.share }}
+              />
+              <p className="mt-2 font-mono text-xs">{width.name}</p>
               <p className="text-muted-foreground mt-2 font-mono text-xs">
                 <span className="block">{width.className}</span>
-                <span className="block">{width.label}</span>
+                <span className="block">{width.px}</span>
                 <span className="block">{width.where}</span>
               </p>
             </li>
           ))}
-          <li>
-            <p className="font-mono text-xs">{readingMeasure.name}</p>
-            <p className="text-muted-foreground mt-2 font-mono text-xs">
-              <span className="block">{readingMeasure.track}</span>
-              <span className="block">{readingMeasure.where}</span>
-            </p>
-          </li>
         </ul>
-        <div
-          className={cn(
-            "border-border mt-6 rounded-md border py-4",
-            pageGutter.className
-          )}
-        >
-          <p className="text-muted-foreground font-mono text-xs">
-            {pageGutter.className} {pageGutter.label}
-          </p>
-          {headerSpacers.slice(0, 1).map((spacer) => (
-            <div key={spacer.className} className="mt-3">
-              <div
-                aria-hidden="true"
-                className={cn("bg-muted w-full", spacer.barClass)}
-              />
-              <p className="text-muted-foreground mt-2 font-mono text-xs">
-                {spacer.className} {spacer.label}
-              </p>
-            </div>
-          ))}
-          <ul className="border-border mt-4 flex flex-col gap-2 border border-dashed p-4">
-            {contentWidths.map((width) => (
-              <li
-                key={width.name}
-                className="text-muted-foreground font-mono text-xs"
-              >
-                {width.name} {width.className} {width.label}
-              </li>
-            ))}
-            <li className="text-muted-foreground font-mono text-xs">
-              {readingMeasure.name} {readingMeasure.track}
-            </li>
-          </ul>
-        </div>
       </div>
 
       <div>
