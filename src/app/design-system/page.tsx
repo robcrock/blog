@@ -1,5 +1,6 @@
 import { designSystemMetadata } from "@/features/design-system/catalog";
 import { DesignSystemDocument } from "@/features/design-system/design-system-document";
+import Link from "next/link";
 
 export const metadata = designSystemMetadata("/design-system");
 
@@ -45,6 +46,21 @@ export default function DesignSystemAboutPage() {
           </a>{" "}
           is the other credit.
         </p>
+        <div>
+          <h2 className="text-muted-foreground font-mono text-xs">
+            Machine-readable
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed">
+            <Link href="/design-system/tokens.json" className={linkClass}>
+              tokens.json
+            </Link>{" "}
+            is the token export.{" "}
+            <Link href="/llms.txt" className={linkClass}>
+              llms.txt
+            </Link>{" "}
+            lists the pages.
+          </p>
+        </div>
       </div>
     </DesignSystemDocument>
   );
