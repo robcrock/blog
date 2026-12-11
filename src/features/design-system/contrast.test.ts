@@ -4,19 +4,21 @@ import { fileURLToPath } from "node:url";
 
 import { expect, it } from "vitest";
 
+import { colorChannels } from "./color-channels";
 import {
   aaLargeMinimum,
   aaNormalMinimum,
   contrastPairs,
   contrastRatio,
-  documentedContrast,
+  contrastRows,
+  contrastRowsFromChannels,
   formatRatio,
   meetsAaLarge,
   meetsAaNormal,
   parseHslChannels,
   type Hsl,
 } from "./contrast";
-import { globalsCssSource } from "./globals-css";
+import { extractBlock } from "./extract-block";
 import { colorGroups } from "./tokens";
 
 const globalsPath = path.join(
@@ -86,15 +88,42 @@ it("matches the WCAG fixtures for black, white, and pure red", () => {
   expect(referenceRatio(white, red)).toBeCloseTo(contrastRatio(white, red), 8);
 });
 
+function channelString(block: string, name: string): string {
+  const match = new RegExp(
+    `--${name}:\\s*([\\d.]+)\\s+([\\d.]+%)\\s+([\\d.]+%)`
+  ).exec(block);
+  if (!match?.[1] || !match[2] || !match[3]) {
+    throw new Error(`Missing --${name} in globals.css`);
+  }
+  return `${match[1]} ${match[2]} ${match[3]}`;
+}
+
 it("recomputes documented contrast pairs from globals.css", () => {
   const css = readFileSync(globalsPath, "utf8");
-  expect(globalsCssSource).toBe(css);
+  const light = extractBlock(css, /(^|\n)\s*:root\s*\{/);
+  const dark = extractBlock(css, /(^|\n)\s*\.dark\s*\{/);
+  const names = Object.keys(colorChannels.light).sort();
 
-  const light = css.slice(css.indexOf(":root {"), css.indexOf(".dark {"));
-  const dark = css.slice(css.indexOf(".dark {"));
-  const rows = documentedContrast(css);
+  expect(Object.keys(colorChannels.dark).sort()).toEqual(names);
+  const needed = [
+    ...new Set(
+      contrastPairs.flatMap((pair) => [pair.foreground, pair.background])
+    ),
+  ].sort();
+  expect(names).toEqual(needed);
 
-  expect(rows).toHaveLength(contrastPairs.length);
+  for (const name of names) {
+    expect(colorChannels.light[name as keyof typeof colorChannels.light]).toBe(
+      channelString(light, name)
+    );
+    expect(colorChannels.dark[name as keyof typeof colorChannels.dark]).toBe(
+      channelString(dark, name)
+    );
+  }
+
+  expect(contrastRows).toEqual(contrastRowsFromChannels(colorChannels));
+  expect(contrastRows).toHaveLength(contrastPairs.length);
+
   const listed = new Set(
     colorGroups.flatMap((group) => group.tokens.map((token) => token.name))
   );
@@ -106,7 +135,7 @@ it("recomputes documented contrast pairs from globals.css", () => {
       `bg-${pair.background} text-${pair.foreground}`
     );
 
-    const row = rows[index];
+    const row = contrastRows[index];
     if (!row) throw new Error(`Missing row ${index}`);
     expect(row.foreground).toBe(pair.foreground);
     expect(row.background).toBe(pair.background);
@@ -137,7 +166,9 @@ it("does not hard-code contrast ratios in the color specimen", () => {
     ),
     "utf8"
   );
-  expect(source).toContain("documentedContrast(globalsCssSource)");
+  expect(source).toContain("contrastRows");
   expect(source).toContain("formatRatio(");
+  expect(source).not.toContain("readFileSync");
+  expect(source).not.toContain("globalsCssSource");
   expect(source).not.toMatch(/\d+\.\d{2}:1/);
 });

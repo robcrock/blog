@@ -33,7 +33,7 @@ export const Default = meta.story({
       canvas.getByRole("heading", { level: 3, name: "Usage" })
     ).toBeVisible();
     await expect(
-      canvas.getByText(/focus-within/, { selector: "li" })
+      canvas.getByText(/primary ring when the link/, { selector: "p" })
     ).toBeVisible();
   },
 });

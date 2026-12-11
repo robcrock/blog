@@ -1,0 +1,44 @@
+/**
+ * HSL channels for the contrast pairs. Values match `:root` and `.dark`
+ * in globals.css. contrast.test.ts fails if they drift.
+ */
+export const colorChannels = {
+  light: {
+    background: "0 0% 98%",
+    foreground: "0 0% 10%",
+    card: "0 0% 100%",
+    "card-foreground": "0 0% 10%",
+    popover: "0 0% 100%",
+    "popover-foreground": "0 0% 10%",
+    primary: "7 57% 50%",
+    "primary-foreground": "0 0% 100%",
+    secondary: "0 0% 96%",
+    "secondary-foreground": "0 0% 10%",
+    muted: "0 0% 96%",
+    "muted-foreground": "0 0% 45%",
+    accent: "7 57% 53%",
+    "accent-foreground": "0 0% 100%",
+    destructive: "0 72% 51%",
+    "destructive-foreground": "0 0% 100%",
+  },
+  dark: {
+    background: "0 0% 8%",
+    foreground: "0 0% 95%",
+    card: "0 0% 12%",
+    "card-foreground": "0 0% 95%",
+    popover: "0 0% 12%",
+    "popover-foreground": "0 0% 95%",
+    primary: "6 80% 60%",
+    "primary-foreground": "0 0% 100%",
+    secondary: "0 0% 18%",
+    "secondary-foreground": "0 0% 95%",
+    muted: "0 0% 18%",
+    "muted-foreground": "0 0% 60%",
+    accent: "6 80% 60%",
+    "accent-foreground": "0 0% 100%",
+    destructive: "0 75% 55%",
+    "destructive-foreground": "0 0% 100%",
+  },
+} as const;
+
+export type ColorChannelName = keyof (typeof colorChannels)["light"];

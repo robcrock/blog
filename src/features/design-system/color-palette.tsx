@@ -3,12 +3,11 @@ import { cn } from "@/shared/lib/utils";
 import {
   aaLargeMinimum,
   aaNormalMinimum,
-  documentedContrast,
+  contrastRows,
   formatRatio,
   meetsAaLarge,
   meetsAaNormal,
 } from "./contrast";
-import { globalsCssSource } from "./globals-css";
 import { colorGroups } from "./tokens";
 import { colorUsage, UsageNotes } from "./usage-notes";
 
@@ -35,7 +34,7 @@ function Ratio({ ratio }: { ratio: number }) {
 }
 
 export function ColorPalette() {
-  const rows = documentedContrast(globalsCssSource);
+  const rows = contrastRows;
 
   return (
     <div className="flex flex-col gap-8">
@@ -43,10 +42,9 @@ export function ColorPalette() {
       <div>
         <h3 className="text-muted-foreground font-mono text-xs">Contrast</h3>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-pretty">
-          These are the foreground and background pairs the site paints
-          together. The ratio is computed from the HSL channels in globals.css.
-          Normal text passes AA at {aaNormalMinimum}. Large text passes at{" "}
-          {aaLargeMinimum}.
+          These are the text and surface pairs in use. The ratio is computed
+          from the token channels. Normal text passes AA at {aaNormalMinimum}.
+          Large text passes at {aaLargeMinimum}.
         </p>
         <ul className="divide-border mt-4 divide-y">
           {rows.map((row) => (

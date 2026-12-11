@@ -1,4 +1,4 @@
-import { extractBlock } from "./extract-block";
+import { colorChannels, type ColorChannelName } from "./color-channels";
 
 /**
  * Foreground on background pairs the site paints together.
@@ -110,33 +110,34 @@ export function formatRatio(ratio: number): string {
   return `${ratio.toFixed(2)}:1`;
 }
 
-function channelValue(block: string, name: string): string {
-  const match = new RegExp(
-    `--${name}:\\s*([\\d.]+)\\s+([\\d.]+%)\\s+([\\d.]+%)`
-  ).exec(block);
-  if (!match?.[1] || !match[2] || !match[3]) {
-    throw new Error(`Missing --${name} in globals.css`);
-  }
-  return `${match[1]} ${match[2]} ${match[3]}`;
+function readChannel(
+  theme: Readonly<Record<ColorChannelName, string>>,
+  name: string
+): string {
+  if (!(name in theme)) throw new Error(`Missing color channel ${name}`);
+  return theme[name as ColorChannelName];
 }
 
-export function documentedContrast(css: string): ContrastRow[] {
-  const light = extractBlock(css, /(^|\n)\s*:root\s*\{/);
-  const dark = extractBlock(css, /(^|\n)\s*\.dark\s*\{/);
+export function contrastRowsFromChannels(channels: {
+  light: (typeof colorChannels)["light"];
+  dark: (typeof colorChannels)["dark"];
+}): ContrastRow[] {
   return contrastPairs.map((pair) => ({
     foreground: pair.foreground,
     background: pair.background,
     sampleClass: pair.sampleClass,
     light: contrastRatio(
-      parseHslChannels(channelValue(light, pair.foreground)),
-      parseHslChannels(channelValue(light, pair.background))
+      parseHslChannels(readChannel(channels.light, pair.foreground)),
+      parseHslChannels(readChannel(channels.light, pair.background))
     ),
     dark: contrastRatio(
-      parseHslChannels(channelValue(dark, pair.foreground)),
-      parseHslChannels(channelValue(dark, pair.background))
+      parseHslChannels(readChannel(channels.dark, pair.foreground)),
+      parseHslChannels(readChannel(channels.dark, pair.background))
     ),
   }));
 }
+
+export const contrastRows = contrastRowsFromChannels(colorChannels);
 
 function relativeLuminance({ h, s, l }: Hsl): number {
   const [red, green, blue] = hslToSrgb(h, s / 100, l / 100);

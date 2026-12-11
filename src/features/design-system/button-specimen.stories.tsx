@@ -35,7 +35,7 @@ export const Default = meta.story({
       canvas.getByRole("heading", { level: 3, name: "Usage" })
     ).toBeVisible();
     await expect(
-      canvas.getByText(/pointer-events-none/, { selector: "li" })
+      canvas.getByText(/not focusable/, { selector: "p" })
     ).toBeVisible();
   },
 });

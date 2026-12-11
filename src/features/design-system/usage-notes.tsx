@@ -1,40 +1,36 @@
 export const colorUsage = [
-  "background and foreground are the page. body sets both. card and card-foreground are the Card surface. popover and popover-foreground are the craft popover.",
-  "muted-foreground is secondary text on the page and inside cards: intros, dates, and descriptions. muted is the fill for project tags, craft media wells, and the posts-index hover.",
-  "primary and primary-foreground are the red fill on the default Button, the arrow badges, and playground primary controls. secondary and secondary-foreground are craft tags. accent and accent-foreground are the ghost and outline hover, not a resting surface.",
-  "destructive and destructive-foreground belong to the destructive Button, and no page renders that variant. border and input are edges. ring is the keyboard focus ring on focus-visible:ring-2.",
+  "Use the page background with default text for body copy, and muted text for secondary lines such as dates and descriptions.",
+  "Use the red fill for a primary action, the gray fill for tags, and a card or popover surface for those components.",
+  "For small text, avoid muted text on the muted fill in light mode, white on the accent, and white on the red in dark mode, because those pairs miss AA for normal text.",
 ] as const;
 
 export const typographyUsage = [
-  "Page titles are font-bold tracking-tighter. Indexes, posts, and craft run from text-4xl to text-6xl. Lab and project details run from text-3xl to sm:text-4xl. The header wordmark runs from text-2xl to lg:text-4xl.",
-  "The home name is font-bold tracking-tighter, from text-5xl to text-display. text-display is that name at xl only. MDX headings are font-bold tracking-tight, and the article h1 runs from text-3xl to lg:text-5xl.",
-  "Card titles and post-row titles are font-semibold at text-base or text-lg, often tracking-tight. Secondary copy is text-sm or text-lg in muted-foreground. The hero bio is the only font-light.",
-  "Geist Sans is the UI. Geist Mono is meta, tags, and code. text-xs is the minimum. Reading text starts at text-sm. Buttons, nav, and labels are font-medium.",
+  "Use bold, tightly tracked type for page titles, and the display size only for the home name on a large screen.",
+  "Use semibold for card and list titles, and muted text for descriptions.",
+  "Keep the smallest size for labels and tags, and start reading text at the next size up.",
 ] as const;
 
 export const buttonUsage = [
-  "Header, footer, and hero social links, the theme switch, and the MDX copy control use ghost at icon size. An icon link passes render with next/link.",
-  "The motion replay control uses outline at sm. Pages use icon and sm. default, secondary, destructive, and link have no page call site.",
-  "A text navigation link is next/link. Playground actions use ButtonControl, with primary and secondary.",
-  "Focus is focus-visible:ring-2 with ring-primary, or ring-destructive on the destructive variant. disabled is 50% opacity and pointer-events-none.",
+  "Use ghost icon buttons for header, footer, and other icon controls, and outline for a secondary action such as replay.",
+  "Don't use a button for navigation; use a link.",
+  "Focus shows as a primary ring, and a disabled button is 50% opacity and not focusable.",
 ] as const;
 
 export const cardUsage = [
-  "Craft cards on the home section and the craft index use hover. Project cards use hoverShadow and pass group/card. Pages pass hover or hoverShadow. none is the default and draws no ring.",
-  "Pages pass a title and description as children. Titles are font-semibold. Descriptions are text-sm text-muted-foreground. Project tags sit on muted. Craft tags sit on secondary. CardHeader, CardTitle, CardDescription, CardContent, and CardFooter are unused outside Storybook.",
-  "hover and hoverShadow draw ring-primary on hover and on focus-within. The link uses focus-visible:outline-hidden, so that ring is the focus indicator.",
-  "Post rows are bordered links. A project image is aspect-video with next/image.",
+  "Use hover for a craft card and hoverShadow for a project card.",
+  "Don't use a card for a post row or for the project image.",
+  "Focus shows as a primary ring when the link inside the card is focused.",
 ] as const;
 
 export function UsageNotes({ notes }: { notes: readonly string[] }) {
   return (
     <div>
       <h3 className="text-muted-foreground font-mono text-xs">Usage</h3>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-pretty">
+      <div className="mt-4 max-w-2xl space-y-2 text-sm leading-relaxed text-pretty">
         {notes.map((note) => (
-          <li key={note}>{note}</li>
+          <p key={note}>{note}</p>
         ))}
-      </ul>
+      </div>
     </div>
   );
 }

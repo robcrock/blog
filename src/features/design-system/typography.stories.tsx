@@ -16,7 +16,9 @@ export const Default = meta.story({
       canvas.getByRole("heading", { level: 3, name: "Usage" })
     ).toBeVisible();
     await expect(
-      canvas.getByText(/text-display is that name/, { selector: "li" })
+      canvas.getByText(/display size only for the home name/, {
+        selector: "p",
+      })
     ).toBeVisible();
     await expect(
       canvas.getByRole("heading", { level: 3, name: "Family" })

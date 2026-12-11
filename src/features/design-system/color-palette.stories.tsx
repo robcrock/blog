@@ -3,12 +3,11 @@ import { expect } from "storybook/test";
 import preview from "../../../.storybook/preview";
 import { ColorPalette } from "./color-palette";
 import {
-  documentedContrast,
+  contrastRows,
   formatRatio,
   meetsAaLarge,
   meetsAaNormal,
 } from "./contrast";
-import { globalsCssSource } from "./globals-css";
 
 const meta = preview.meta({
   component: ColorPalette,
@@ -17,7 +16,7 @@ const meta = preview.meta({
   },
 });
 
-const rows = documentedContrast(globalsCssSource);
+const rows = contrastRows;
 
 function grade(passes: boolean) {
   return passes ? "Pass" : "Fail";
