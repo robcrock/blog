@@ -31,5 +31,11 @@ export const Default = meta.story({
     await expect(
       canvas.getByRole("heading", { level: 3, name: "Variant" })
     ).toBeVisible();
+    await expect(
+      canvas.getByRole("heading", { level: 3, name: "Usage" })
+    ).toBeVisible();
+    await expect(
+      canvas.getByText(/not focusable/, { selector: "p" })
+    ).toBeVisible();
   },
 });

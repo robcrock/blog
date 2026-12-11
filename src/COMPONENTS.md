@@ -93,11 +93,11 @@ Playground colors are `--color-playground-*` on `html` in `src/app/globals.css`.
 `/design-system` is About. `/design-system/foundations`, `/design-system/components`, and `/design-system/patterns` render the sections below.
 
 - LogoSpecimen: the site mark with a mono label. Use `Logo` for the mark itself. `@/features/design-system/logo-specimen`
-- ColorPalette: one swatch per semantic color token. Each swatch uses that token's color. `@/features/design-system/color-palette`
-- Typography: Geist Sans, Geist Mono, the size scale, tracking, and the weights this site uses. `@/features/design-system/typography`
+- ColorPalette: one swatch per semantic color token, usage guidance, and the WCAG 2.x contrast of the foreground and background pairs the site paints. Each swatch uses that token's color. Ratios are computed from committed token channels. A test checks those channels against `globals.css`. `@/features/design-system/color-palette`
+- Typography: Geist Sans, Geist Mono, the size scale, tracking, the weights this site uses, and guidance for which size and weight each role uses. `@/features/design-system/typography`
 - SpacingAndLayout: the spacing scale, content and container widths, breakpoints, page gutters, and header spacer heights. Each spacing step is a bar of that step. `@/features/design-system/spacing-and-layout`
 - RadiusAndShadow: one tile per radius token and per shadow token. Each tile uses that token. The shadow tile is `bg-popover`, the surface `shadow-subtle` is used on. `@/features/design-system/radius-and-shadow`
 - Motion: `--ease-out-quart` and the fade-in-up animation. Each has a replay control. `@/features/design-system/motion`
-- ButtonSpecimen: every Button variant and size, and a disabled Button, with a mono label. Use Button in the product. `@/features/design-system/button-specimen`
-- CardSpecimen: each Card interaction, with a mono label. Card specimens use short title and description copy. Use Card in the product. `@/features/design-system/card-specimen`
+- ButtonSpecimen: every Button variant and size, and a disabled Button, with a mono label and guidance for which variant to use. Use Button in the product. `@/features/design-system/button-specimen`
+- CardSpecimen: each Card interaction, with a mono label and guidance for which interaction to use. Card specimens use short title and description copy. Use Card in the product. `@/features/design-system/card-specimen`
 - Content: article text as posts render it. Headings, the paragraph, lists, the blockquote, and inline code use the map in `src/mdx-components.tsx`. The code block is the compiled `content/design-system/code-sample.mdx` sample, rendered with the same `getMDXComponent` runtime posts use. `@/features/design-system/content`

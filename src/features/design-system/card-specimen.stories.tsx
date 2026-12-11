@@ -29,5 +29,11 @@ export const Default = meta.story({
     await expect(
       canvas.getByRole("heading", { level: 3, name: "Notes" })
     ).toBeVisible();
+    await expect(
+      canvas.getByRole("heading", { level: 3, name: "Usage" })
+    ).toBeVisible();
+    await expect(
+      canvas.getByText(/primary ring when the link/, { selector: "p" })
+    ).toBeVisible();
   },
 });
