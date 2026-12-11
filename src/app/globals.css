@@ -167,10 +167,10 @@ code {
 
     /* Muted - For disabled states and subtle backgrounds */
     --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 45%;
+    --muted-foreground: 0 0% 43.5%;
 
     /* Accent - Using the primary red for emphasis */
-    --accent: 7 57% 53%;
+    --accent: 7 57% 50.9%;
     --accent-foreground: 0 0% 100%;
 
     /* Destructive - Slightly different red for warnings */
@@ -202,8 +202,8 @@ code {
     --popover: 0 0% 12%;
     --popover-foreground: 0 0% 95%;
 
-    /* Primary - Slightly brighter red for dark mode #E85545 */
-    --primary: 6 80% 60%;
+    /* Primary - Same red hue. Lightness is set so white text clears AA. */
+    --primary: 6 80% 48.8%;
     --primary-foreground: 0 0% 100%;
 
     /* Secondary - Darker gray for subtle actions */
@@ -215,18 +215,18 @@ code {
     --muted-foreground: 0 0% 60%;
 
     /* Accent - Matching primary red */
-    --accent: 6 80% 60%;
+    --accent: 6 80% 48.8%;
     --accent-foreground: 0 0% 100%;
 
     /* Destructive - Adjusted for dark mode */
-    --destructive: 0 75% 55%;
+    --destructive: 0 75% 52.4%;
     --destructive-foreground: 0 0% 100%;
 
     /* Borders & Inputs - Subtle in dark mode */
     --border: 0 0% 20%;
     --input: 0 0% 20%;
 
-    /* Ring - Matches primary */
+    /* Ring - Focus stroke. Brighter than primary, so it stays clear on dark surfaces. */
     --ring: 6 80% 60%;
   }
 }

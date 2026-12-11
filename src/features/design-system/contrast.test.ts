@@ -150,6 +150,8 @@ it("recomputes documented contrast pairs from globals.css", () => {
     );
     expect(row.light).toBeCloseTo(lightRatio, 8);
     expect(row.dark).toBeCloseTo(darkRatio, 8);
+    expect(lightRatio).toBeGreaterThanOrEqual(aaNormalMinimum);
+    expect(darkRatio).toBeGreaterThanOrEqual(aaNormalMinimum);
     expect(meetsAaNormal(row.light)).toBe(lightRatio >= aaNormalMinimum);
     expect(meetsAaLarge(row.light)).toBe(lightRatio >= aaLargeMinimum);
     expect(meetsAaNormal(row.dark)).toBe(darkRatio >= aaNormalMinimum);
