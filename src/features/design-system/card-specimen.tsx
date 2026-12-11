@@ -1,6 +1,7 @@
 import { Card } from "@/shared/components/card";
 
 import { cardInteractions } from "./tokens";
+import { cardUsage, UsageNotes } from "./usage-notes";
 
 const cardSamples = {
   none: {
@@ -26,25 +27,28 @@ function Label({ name }: { name: string }) {
 
 export function CardSpecimen() {
   return (
-    <ul className="flex flex-col gap-6">
-      {cardInteractions.map((interaction) => {
-        const sample = cardSamples[interaction];
-        return (
-          <li key={interaction} className="min-w-0">
-            <Card interaction={interaction} className="w-full">
-              <div className="space-y-1.5 p-4">
-                <h3 className="text-foreground text-base font-semibold tracking-tight">
-                  {sample.title}
-                </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  {sample.description}
-                </p>
-              </div>
-            </Card>
-            <Label name={interaction} />
-          </li>
-        );
-      })}
-    </ul>
+    <div className="flex flex-col gap-8">
+      <UsageNotes notes={cardUsage} />
+      <ul className="flex flex-col gap-6">
+        {cardInteractions.map((interaction) => {
+          const sample = cardSamples[interaction];
+          return (
+            <li key={interaction} className="min-w-0">
+              <Card interaction={interaction} className="w-full">
+                <div className="space-y-1.5 p-4">
+                  <h3 className="text-foreground text-base font-semibold tracking-tight">
+                    {sample.title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    {sample.description}
+                  </p>
+                </div>
+              </Card>
+              <Label name={interaction} />
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }

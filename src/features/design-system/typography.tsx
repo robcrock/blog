@@ -1,12 +1,14 @@
 import { cn } from "@/shared/lib/utils";
 
 import { fontFamilies, fontWeights, textSizes, trackingSteps } from "./tokens";
+import { typographyUsage, UsageNotes } from "./usage-notes";
 
 const sentence = "The quick brown fox";
 
 export function Typography() {
   return (
     <div className="flex flex-col gap-8">
+      <UsageNotes notes={typographyUsage} />
       <div>
         <h3 className="text-muted-foreground font-mono text-xs">Family</h3>
         <ul className="mt-4 flex flex-col gap-6">

@@ -2,6 +2,7 @@ import { Button } from "@/shared/components/button";
 import { ArrowUpRight } from "lucide-react";
 
 import { buttonSizeNames, buttonVariantNames } from "./tokens";
+import { buttonUsage, UsageNotes } from "./usage-notes";
 
 function Label({ name }: { name: string }) {
   return <p className="text-muted-foreground mt-2 font-mono text-xs">{name}</p>;
@@ -10,6 +11,7 @@ function Label({ name }: { name: string }) {
 export function ButtonSpecimen() {
   return (
     <div className="flex flex-col gap-8">
+      <UsageNotes notes={buttonUsage} />
       <div>
         <h3 className="text-muted-foreground font-mono text-xs">Variant</h3>
         <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-6">
