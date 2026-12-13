@@ -83,6 +83,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         className={`${GeistSans.variable} ${GeistMono.variable}`}
       >
         <head>
+          <link rel="describedby" href="/llms.txt" type="text/plain" />
           {process.env.NODE_ENV === "development" && (
             <>
               <Script
