@@ -257,6 +257,23 @@ code {
 }
 
 /* Code block styling for rehype-pretty-code */
+@property --code-overflow-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* Scroll-linked. Inactive when the block does not overflow, so the fade stays off. */
+@keyframes code-overflow-fade {
+  0%,
+  80% {
+    --code-overflow-fade: calc(var(--spacing) * 12);
+  }
+  100% {
+    --code-overflow-fade: 0px;
+  }
+}
+
 [data-rehype-pretty-code-figure] {
   margin: 2rem 0;
 }
@@ -267,6 +284,24 @@ code {
   border-radius: 0.25rem;
   background-color: #f6f8fa;
   color: #24292f;
+  --code-overflow-fade: 0px;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    hsl(var(--foreground)) calc(100% - var(--code-overflow-fade)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    hsl(var(--foreground)) calc(100% - var(--code-overflow-fade)),
+    transparent
+  );
+}
+
+@supports (animation-timeline: scroll()) {
+  [data-rehype-pretty-code-figure] pre {
+    animation: code-overflow-fade linear;
+    animation-timeline: scroll(self inline);
+  }
 }
 
 .dark [data-rehype-pretty-code-figure] pre {
