@@ -84,7 +84,7 @@ const mdxComponents = {
   ),
   a: ({ children, ...props }: AnchorProps) => (
     <a
-      className="text-primary underline underline-offset-4 wrap-anywhere hover:decoration-2"
+      className="text-link underline underline-offset-4 wrap-anywhere hover:decoration-2"
       {...props}
     >
       {children}

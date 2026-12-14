@@ -1,6 +1,7 @@
 export const colorUsage = [
   "Use the page background with default text for body copy, and muted text for secondary lines such as dates and descriptions.",
   "Use the red fill for a primary action, the gray fill for tags, and a card or popover surface for those components.",
+  "Use the link color for inline text links.",
   "Muted text on the muted fill, white on the accent, and white on the red meet AA for normal text in both modes.",
 ] as const;
 

@@ -9,7 +9,7 @@ export default function Footer() {
       <div className="flex items-center justify-between">
         <Link
           href="/design-system"
-          className="rounded text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
+          className="rounded text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-link focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
         >
           Design system
         </Link>

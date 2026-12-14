@@ -25,7 +25,7 @@ export default function CraftSection() {
         <div className="flex-1 h-px bg-border" />
         <Link
           href="/craft"
-          className="flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+          className="flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-link"
         >
           See all
           <ArrowRight className="size-4" />
@@ -101,7 +101,7 @@ export default function CraftSection() {
               {/* Content */}
               <div className="p-4">
                 <div className="flex justify-between items-center mb-2">
-                  <h3 className="font-semibold transition-colors group-hover:text-primary">
+                  <h3 className="font-semibold transition-colors group-hover:text-link">
                     {craft.title}
                   </h3>
                   <time

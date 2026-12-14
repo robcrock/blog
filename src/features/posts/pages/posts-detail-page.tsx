@@ -14,7 +14,7 @@ export function PostsDetailPage({ post }: PostsDetailPageProps) {
       {/* Back Navigation - matches Container from posts page */}
       <Link
         href="/posts"
-        className="inline-flex gap-2 items-center text-sm font-medium transition-colors text-muted-foreground hover:text-primary"
+        className="inline-flex gap-2 items-center text-sm font-medium transition-colors text-muted-foreground hover:text-link"
       >
         ← All posts
       </Link>
@@ -46,7 +46,7 @@ export function PostsDetailPage({ post }: PostsDetailPageProps) {
         <footer className="col-span-3 md:col-start-2 md:col-span-1 pt-8 mt-16 border-t border-border">
           <Link
             href="/posts"
-            className="inline-flex gap-2 items-center text-sm font-medium transition-colors text-muted-foreground hover:text-primary"
+            className="inline-flex gap-2 items-center text-sm font-medium transition-colors text-muted-foreground hover:text-link"
           >
             ← Back to all posts
           </Link>

@@ -11,6 +11,11 @@ export const contrastPairs = [
     sampleClass: "bg-background text-foreground",
   },
   {
+    foreground: "link",
+    background: "background",
+    sampleClass: "bg-background text-link",
+  },
+  {
     foreground: "muted-foreground",
     background: "background",
     sampleClass: "bg-background text-muted-foreground",
