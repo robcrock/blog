@@ -26,5 +26,6 @@ Preconditions:
 ## Gotchas
 
 - `SandpackEditor` is registered for MDX, and no file under `content/` uses it. The Storybook story `Content/SandpackEditor` is not the site.
-- Lab pages load static sandbox HTML. That is a different reader path. Do not count a lab specimen as this embed.
+- Lab pages render a React exhibit or a static HTML frame. Do not count either one as this embed.
+- `SandpackEditor` always uses the dark Sandpack theme. A light site theme does not change the editor.
 - Do not invent a temporary MDX file to make the snapshot pass. The missing page is the result.

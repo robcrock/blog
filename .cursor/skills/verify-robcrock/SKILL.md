@@ -67,7 +67,7 @@ node .cursor/skills/verify-robcrock/verify-robcrock.mjs check-links
 node .cursor/skills/verify-robcrock/verify-robcrock.mjs perf / --out .cursor/skills/verify-robcrock/artifacts/home/perf.json
 ```
 
-`check-links` fetches same-origin links from the sitemap pages, every sitemap URL, the feed paths, and the home page `og:image` path. It rewrites `https://robcrock.com` to the local origin. It does not fetch LinkedIn, GitHub, X, or other external hosts. `/rss.xml` and `/rss` serve the RSS document. The command exits non-zero when any of links, sitemap, RSS, or metadata fails. Read each field. A missing feed does not mean the sitemap failed.
+`check-links` fetches same-origin links from the sitemap pages, every sitemap URL, the feed paths, and the home page `og:image` path. It rewrites `https://robcrock.com` page and image URLs to the local origin. It requests the feed URL from the home page head before the local feed paths. That advertised URL is `https://robcrock.com/rss.xml`. A failed request for that public URL does not fail the command when a local feed succeeds. It does not fetch LinkedIn, GitHub, X, or `mailto` links. `/rss.xml` and `/rss` serve the RSS document. The command exits non-zero when any of links, sitemap, RSS, or metadata fails. Read each field. A missing feed does not mean the sitemap failed.
 
 `perf` writes one Playwright trace zip and one navigation timing sample. The sample is a single dev-server navigation with no spread. Use it only as evidence that the command recorded a navigation.
 

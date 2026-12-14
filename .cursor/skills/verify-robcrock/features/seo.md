@@ -29,7 +29,7 @@ Preconditions:
 ## Gotchas
 
 - The command exits 1 when any of links, sitemap, RSS, or metadata fails. Read the fields. A failed feed does not mean the sitemap failed.
-- The page head links the feed as `https://robcrock.com/rss.xml`, because `metadataBase` is the production host. `check-links` requests that advertised URL on the public host before it tries the local paths. When `rss.resolved` is the public URL, read the local `/rss.xml` and `/rss` entries in `rss.tried` for the local result.
+- The page head links the feed as `https://robcrock.com/rss.xml`, because `metadataBase` is the production host. `check-links` requests that advertised URL on the public host before it tries the local paths. When `rss.resolved` is the public URL, read the local `/rss.xml` and `/rss` entries in `rss.tried` for the local result. A failed public request does not fail the command when a local feed succeeds.
 - `metadataBase` is `https://robcrock.com`, so `og:image` is declared on that host. The CLI requests the same path on the local server. A failure of the public host is not the local check.
-- `check-links` also requests every sitemap URL and same-origin link on those pages. External social links are counted and not fetched.
+- `check-links` also requests every sitemap URL and same-origin link on those pages. It rewrites those `https://robcrock.com` URLs to the local origin. Links to other `http` and `https` hosts are counted and not fetched. `mailto` links are skipped.
 - `/robots.txt` points crawlers at the production sitemap. This recipe checks `/sitemap.xml` on the local server.
