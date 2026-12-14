@@ -1,3 +1,13 @@
+## Where the design system lives
+
+Source of truth. Edit only here. `src/app/globals.css` holds the tokens. `src/shared/components` holds the primitives the app imports. `src/features/design-system` is the `/design-system` docs app: specimens, token modules, usage notes, drift tests, and `export.ts`. That feature documents the system. Primitives do not live there.
+
+Storybook is the private workbench for building and testing components in isolation: stories, `@storybook/addon-vitest`, `@storybook/addon-a11y`, and `@storybook/addon-mcp`.
+
+Lint in CI is call-site enforcement over `src/`. `pnpm lint` runs the outtrue rules on every PR from `.github/workflows/ci.yml`.
+
+The public home is read-only views generated from that source: `/design-system`, `/design-system/tokens.json`, and `/llms.txt`. Drift tests keep them honest.
+
 ## Design system
 
 UI that the app renders lives in `src/shared` and `src/features`.
@@ -27,3 +37,25 @@ For every change to how the UI looks (you create, change, or delete a component,
 4. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
 
 <!-- END:storybook-skills -->
+
+## Motion
+
+Prefer custom easing over built-in CSS easings. Use ease-out when an element enters, exits, or responds to the user. Use ease-in-out when an element moves within the screen. Avoid ease-in. It makes the UI feel slow.
+
+The theme defines one easing custom property: `--ease-out-quart` on `:root` in `src/app/globals.css` (`cubic-bezier(0.165, 0.84, 0.44, 1)`). Use it as `ease-(--ease-out-quart)`. The enter animation is `--animate-fade-in-up` in the `@theme` block of that same file. The other named curves from the old notes (quad, cubic, quint, expo, circ, and the ease-in and ease-in-out sets) are not custom properties in `globals.css` or the Tailwind theme.
+
+Hover transitions for `color`, `background-color`, and `opacity` use `transition: property 200ms ease`.
+
+Prefer spring animations in Motion and Framer Motion. Avoid a bouncy spring unless the gesture is a drag. Keep motion fast. No animation longer than 1s unless it is illustrative.
+
+Animate from the trigger. Set `transform-origin` accordingly, so a dropdown grows from its button.
+
+Drive Motion with `transform` instead of `x` or `y`, for hardware acceleration:
+
+```tsx
+<motion.div style={{ transform: "translateX(100px)" }} />
+```
+
+Animate `opacity` and `transform`. Avoid animating `top`, `left`, `width`, and `height`; use `transform`. Keep blur at or under 20px. Use `will-change` sparingly, and only for `transform`, `opacity`, `clipPath`, and `filter`. Never animate a drag gesture with CSS variables.
+
+Radix enter and exit: render the content `asChild` on a `motion` element, from `opacity: 0` and `scale: 0.95` to `opacity: 1` and `scale: 1`. For exit and layout animations, hoist the open state and mount that content with `forceMount` inside `AnimatePresence`.
