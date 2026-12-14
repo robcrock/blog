@@ -21,14 +21,18 @@ export function PostsDetailPage({ post }: PostsDetailPageProps) {
       <article className="grid grid-cols-[1fr_min(700px,100%)_1fr] w-full max-w-215 mx-auto">
         {/* Post Header */}
         <header className="col-span-3 md:col-start-2 md:col-span-1 mb-12">
-          <div className="flex gap-4 items-center mb-4 text-sm font-medium text-muted-foreground">
-            <span className="tracking-wide uppercase">{post.topic}</span>
-            <span>•</span>
-            <time dateTime={post.date}>
+          <div className="mb-4 flex flex-col gap-1 text-sm font-medium text-muted-foreground md:flex-row md:items-center md:gap-4">
+            <span className="tracking-wide uppercase max-md:whitespace-nowrap">
+              {post.topic}
+            </span>
+            <span className="max-md:hidden">•</span>
+            <time dateTime={post.date} className="max-md:whitespace-nowrap">
               {format(new Date(post.date), "MMMM d, yyyy")}
             </time>
-            <span>•</span>
-            <span>{post.readingTime} min read</span>
+            <span className="max-md:hidden">•</span>
+            <span className="max-md:whitespace-nowrap">
+              {post.readingTime} min read
+            </span>
           </div>
           <h1 className="text-4xl font-bold tracking-tighter md:text-5xl lg:text-6xl">
             {post.title}
