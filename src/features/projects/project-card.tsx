@@ -34,7 +34,7 @@ export function ProjectCard({ project, headingLevel, id }: ProjectCardProps) {
               viewTransitionName: `projects-canvas-${project.slug}`,
             }}
           />
-          <span className="absolute right-3 top-3 rounded-full bg-primary p-1.5 text-primary-foreground shadow-sm backdrop-blur-xs">
+          <span className="bg-primary text-primary-foreground absolute top-3 right-3 rounded-full p-1.5 opacity-0 shadow-sm backdrop-blur-xs transition-opacity duration-200 ease-(--ease-out-quart) group-hover/project:opacity-100 group-focus-visible/project:opacity-100 motion-reduce:transition-none">
             <ArrowRight aria-hidden className="size-4" />
           </span>
         </div>
