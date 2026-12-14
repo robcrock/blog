@@ -4,7 +4,7 @@ Source of truth. Edit only here. `src/app/globals.css` holds the tokens. `src/sh
 
 Storybook is the private workbench for building and testing components in isolation: stories, `@storybook/addon-vitest`, `@storybook/addon-a11y`, and `@storybook/addon-mcp`.
 
-Lint in CI is call-site enforcement over `src/`. `pnpm lint` runs the outtrue rules on every PR from `.github/workflows/ci.yml`.
+Lint in CI is call-site enforcement over `src/`. `pnpm lint` runs the outtrue rules on every PR from `.github/workflows/ci.yml`. `pnpm lint:systomic` is a report-only dry run of systomic and is not in CI.
 
 The public home is read-only views generated from that source: `/design-system`, `/design-system/tokens.json`, and `/llms.txt`. Drift tests keep them honest.
 

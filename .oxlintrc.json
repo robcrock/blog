@@ -1,0 +1,64 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [],
+  "categories": {
+    "correctness": "off",
+    "suspicious": "off",
+    "pedantic": "off",
+    "perf": "off",
+    "style": "off",
+    "restriction": "off",
+    "nursery": "off"
+  },
+  "ignorePatterns": ["src/features/lab/generated/**"],
+  "jsPlugins": ["./node_modules/systomic/lib/index.js"],
+  "settings": {
+    "systomic": {
+      "alias": { "@/": "src/" },
+      "packages": [],
+      "stylesheets": ["src/app/globals.css"]
+    }
+  },
+  "rules": {
+    "systomic/component-icons": "warn",
+    "systomic/component-overrides": "warn",
+    "systomic/focus-visible": "warn",
+    "systomic/no-conditional-overlay": "warn",
+    "systomic/origin-aware-scale": "warn",
+    "systomic/required-parent": "warn",
+    "systomic/required-parts": "warn",
+    "systomic/animated-icon-swap": "warn",
+    "systomic/animation-duration": "warn",
+    "systomic/concentric-radius": "warn",
+    "systomic/dropdown-scroll-padding": "warn",
+    "systomic/enforce-skeleton": "warn",
+    "systomic/hit-slop": "warn",
+    "systomic/input-font-size": "warn",
+    "systomic/letter-spacing": "warn",
+    "systomic/no-conditional-exit-content": "warn",
+    "systomic/no-hardcoded-values": "warn",
+    "systomic/no-native-scrollbar": "warn",
+    "systomic/tabular-nums": "warn",
+    "systomic/animated-text-swap": "warn",
+    "systomic/max-blur": "warn",
+    "systomic/prefer-dvh": "warn",
+    "systomic/prefer-transition": "warn",
+    // Dates stay on Date and date-fns. Temporal is not a migration target.
+    "systomic/prefer-temporal": "off",
+    // date-fns is the chosen date library (format, compareDesc).
+    "systomic/prefer-temporal-over-libraries": "off",
+    // globals.css already sets cursor:pointer on button and [role=button]. This rule only sees classes.
+    "systomic/interactive-cursor": "off",
+    // The design system does not require select-none on controls.
+    "systomic/interactive-select-none": "off"
+  },
+  "overrides": [
+    {
+      "files": ["src/features/lab/exhibits/**"],
+      "rules": {
+        // Lab exhibits recreate another product. Those raw values are that design, same as design-system/no-raw-values.
+        "systomic/no-hardcoded-values": "off"
+      }
+    }
+  ]
+}
