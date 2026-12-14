@@ -3,20 +3,23 @@ import * as React from "react";
 import { cn } from "@/shared/lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 
-const cardVariants = cva("rounded shadow-sm bg-card text-card-foreground", {
-  variants: {
-    interaction: {
-      none: "",
-      hover:
-        "overflow-hidden ring-2 ring-transparent ring-offset-1 transition-all duration-200 focus-within:ring-primary hover:ring-primary",
-      hoverShadow:
-        "overflow-hidden ring-2 ring-transparent ring-offset-1 transition-shadow duration-200 ease-(--ease-out-quart) focus-within:ring-primary hover:ring-primary",
+const cardVariants = cva(
+  "rounded border border-border bg-card text-card-foreground shadow-sm",
+  {
+    variants: {
+      interaction: {
+        none: "",
+        hover:
+          "overflow-hidden ring-2 ring-transparent transition-all duration-200 focus-within:ring-primary hover:ring-primary",
+        hoverShadow:
+          "overflow-hidden ring-2 ring-transparent transition-shadow duration-200 ease-(--ease-out-quart) focus-within:ring-primary hover:ring-primary",
+      },
     },
-  },
-  defaultVariants: {
-    interaction: "none",
-  },
-});
+    defaultVariants: {
+      interaction: "none",
+    },
+  }
+);
 
 const Card = React.forwardRef<
   HTMLDivElement,
