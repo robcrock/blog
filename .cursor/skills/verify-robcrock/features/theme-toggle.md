@@ -24,7 +24,7 @@ Preconditions:
 - **Record light.** Run `node .cursor/skills/verify-robcrock/verify-robcrock.mjs screenshot / --theme light --out .cursor/skills/verify-robcrock/artifacts/theme/light.png`. The JSON `theme.theme` is `light` and `theme.via` is `already`. The PNG is the light page.
 - **Switch to dark.** Run `node .cursor/skills/verify-robcrock/verify-robcrock.mjs toggle-theme --route /`. The JSON `before` and `after` values differ, and `after` is `dark`.
 - **Capture dark.** Run `node .cursor/skills/verify-robcrock/verify-robcrock.mjs screenshot / --theme dark --out .cursor/skills/verify-robcrock/artifacts/theme/dark.png`. The JSON `theme.theme` is `dark` and `theme.via` is `toggle`.
-- **Unmet precondition.** The button is not on the page. `toggle-theme` and `screenshot --theme dark` exit 1 and name the missing button. That failure is the result. Do not mark the feature passed.
+- **Unmet precondition.** The button is not on the page. `toggle-theme`, `screenshot --theme dark`, and `snapshot --theme dark` exit 1 and name the missing button. That failure is the result. Do not mark the feature passed.
 
 ## Gotchas
 
@@ -34,3 +34,4 @@ Preconditions:
 - Dark CSS under the `.dark` class is present in `src/app/globals.css`. Adding that class from the browser console is not the reader path. The CLI refuses to do it.
 - `screenshot --theme light` passes because the page is already light. That does not prove the toggle.
 - `screenshot --theme dark` clicks Toggle theme and then captures the page. The pointer can remain on the button, so the button shows its accent hover. The page theme is still the proof.
+- `theme-return` is a second click on the same page. Each CLI command opens a new browser, so these steps do not show the return to light.

@@ -43,9 +43,9 @@ Name a source file only to explain why a command fails.
 
 ## Features
 
-- [Home](./home.md) covers the hero, lab link, craft links, work link, and the header posts link.
+- [Home](./home.md) covers the hero, the lab link, craft links, the work link, and the footer link to the design system.
 - [Posts index](./posts-index.md) covers the published post list.
 - [MDX post](./mdx-post.md) covers a post with highlighted code and the copy button.
 - [Sandpack embed](./sandpack.md) covers the in-post Sandpack editor. No published page renders it.
-- [Theme toggle](./theme-toggle.md) covers light and dark. The toggle is not mounted.
+- [Theme toggle](./theme-toggle.md) covers light and dark. The button named Toggle theme is mounted.
 - [SEO](./seo.md) covers the sitemap, metadata, Open Graph image, and RSS feed.

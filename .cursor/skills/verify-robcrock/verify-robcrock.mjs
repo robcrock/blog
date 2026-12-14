@@ -86,8 +86,9 @@ const commands = {
     usage: "check-links",
     details: [
       "Fetches every URL in sitemap.xml and same-origin links found on those pages.",
-      "Rewrites https://robcrock.com to the local server.",
-      "Does not fetch external hosts.",
+      "Rewrites https://robcrock.com page and image URLs to the local server.",
+      "Requests the advertised feed URL before the local feed paths. That URL can be https://robcrock.com/rss.xml.",
+      "Does not fetch LinkedIn, GitHub, X, or mailto links.",
       "Tries an advertised RSS or Atom link, then /rss.xml, /feed.xml, /atom.xml, /feed, and /rss.",
       "Reads og:title and og:image from GET /. The image path is fetched on the local server.",
     ],

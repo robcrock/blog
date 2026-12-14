@@ -27,5 +27,5 @@ Preconditions:
 ## Gotchas
 
 - The CLI does not click Copy code. The proof that the control exists is the button in the accessibility tree. Do not claim the clipboard changed unless you watched it outside this CLI.
-- The code fence uses the `copy` directive in the MDX. The reader-facing name of the button is Copy code, then Copied! after a successful click.
+- Every highlighted fence gets a button named Copy code, then Copied! after a successful click. The word `copy` on a fence does not mount that button.
 - This post is the code-block sample. Other posts can omit a fence. Do not point this recipe at a different slug and call the same check passed.
