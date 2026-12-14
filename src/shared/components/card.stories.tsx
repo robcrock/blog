@@ -66,7 +66,7 @@ export const WithImage = meta.story({
       <CardFooter>
         <a
           href="#"
-          className="text-primary text-sm font-medium hover:underline"
+          className="text-link text-sm font-medium hover:underline"
         >
           View Project →
         </a>

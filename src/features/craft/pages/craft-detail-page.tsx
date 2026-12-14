@@ -20,7 +20,7 @@ export function CraftDetailPage({
       {/* Back Navigation */}
       <Link
         href="/craft"
-        className="inline-flex gap-2 items-center text-sm font-medium transition-colors text-muted-foreground hover:text-primary"
+        className="inline-flex gap-2 items-center text-sm font-medium transition-colors text-muted-foreground hover:text-link"
       >
         ← All craft
       </Link>
@@ -74,7 +74,7 @@ export function CraftDetailPage({
                   <span className="text-sm text-muted-foreground">
                     ← Previous
                   </span>
-                  <span className="block mt-1 font-medium transition-colors group-hover:text-primary">
+                  <span className="block mt-1 font-medium transition-colors group-hover:text-link">
                     {prevCraft.title}
                   </span>
                 </Link>
@@ -91,7 +91,7 @@ export function CraftDetailPage({
                   className="block p-4 -m-4 rounded-lg transition-colors group hover:bg-muted/50"
                 >
                   <span className="text-sm text-muted-foreground">Next →</span>
-                  <span className="block mt-1 font-medium transition-colors group-hover:text-primary">
+                  <span className="block mt-1 font-medium transition-colors group-hover:text-link">
                     {nextCraft.title}
                   </span>
                 </Link>

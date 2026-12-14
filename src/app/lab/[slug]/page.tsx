@@ -48,7 +48,7 @@ export default async function ExhibitPage({ params }: PageProps) {
       <header className="mb-8">
         <Link
           href="/lab"
-          className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+          className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-link"
         >
           ← Back to the lab
         </Link>
@@ -110,7 +110,7 @@ export default async function ExhibitPage({ params }: PageProps) {
           This study grew into a long-form write-up —{" "}
           <Link
             href={exhibit.essayHref}
-            className="inline-flex items-center gap-0.5 font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
+            className="inline-flex items-center gap-0.5 font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-link hover:decoration-link"
           >
             read the essay
             <ArrowUpRight aria-hidden className="size-3.5" />
@@ -127,7 +127,7 @@ export default async function ExhibitPage({ params }: PageProps) {
         {prev ? (
           <Link
             href={`/lab/${prev.slug}`}
-            className="group min-w-0 text-left transition-colors hover:text-primary"
+            className="group min-w-0 text-left transition-colors hover:text-link"
           >
             <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
               ← {prev.number}
@@ -142,7 +142,7 @@ export default async function ExhibitPage({ params }: PageProps) {
         {next ? (
           <Link
             href={`/lab/${next.slug}`}
-            className="group min-w-0 text-right transition-colors hover:text-primary"
+            className="group min-w-0 text-right transition-colors hover:text-link"
           >
             <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
               {next.number} →

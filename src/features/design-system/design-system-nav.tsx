@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { designSystemPages } from "./catalog";
 
 const linkClass =
-  "rounded text-sm font-medium transition-colors duration-200 hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary";
+  "rounded text-sm font-medium transition-colors duration-200 hover:text-link focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary";
 
 export function DesignSystemNav() {
   const pathname = usePathname();
@@ -27,7 +27,7 @@ export function DesignSystemNav() {
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   linkClass,
-                  active ? "text-primary" : "text-muted-foreground"
+                  active ? "text-link" : "text-muted-foreground"
                 )}
               >
                 {page.title}

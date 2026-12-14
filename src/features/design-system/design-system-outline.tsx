@@ -11,7 +11,7 @@ import { designSystemPages } from "./catalog";
 const ACTIVATION_LINE = 112;
 
 const linkClass =
-  "block rounded text-sm transition-colors duration-200 hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary";
+  "block rounded text-sm transition-colors duration-200 hover:text-link focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary";
 
 function activeSection(ids: readonly string[]) {
   const atBottom =
@@ -87,7 +87,7 @@ export function DesignSystemOutline() {
                 aria-current={active ? "location" : undefined}
                 className={cn(
                   linkClass,
-                  active ? "text-primary" : "text-muted-foreground"
+                  active ? "text-link" : "text-muted-foreground"
                 )}
               >
                 {section.title}

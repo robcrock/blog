@@ -17,7 +17,7 @@ export function CraftListPage({ crafts }: CraftListPageProps) {
       <header className="mb-8">
         <Link
           href="/#craft"
-          className="inline-flex gap-2 items-center mb-6 text-sm font-medium transition-colors text-muted-foreground hover:text-primary"
+          className="inline-flex gap-2 items-center mb-6 text-sm font-medium transition-colors text-muted-foreground hover:text-link"
         >
           ← Back to home
         </Link>
@@ -93,7 +93,7 @@ export function CraftListPage({ crafts }: CraftListPageProps) {
               {/* Content */}
               <div className="p-4">
                 <div className="flex justify-between items-center mb-2">
-                  <h2 className="text-lg font-semibold transition-colors group-hover:text-primary">
+                  <h2 className="text-lg font-semibold transition-colors group-hover:text-link">
                     {craft.title}
                   </h2>
                   <time

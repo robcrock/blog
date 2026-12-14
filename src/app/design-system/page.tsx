@@ -5,7 +5,7 @@ import Link from "next/link";
 export const metadata = designSystemMetadata("/design-system");
 
 const linkClass =
-  "text-primary underline underline-offset-4 wrap-anywhere hover:decoration-2";
+  "text-link underline underline-offset-4 wrap-anywhere hover:decoration-2";
 
 export default function DesignSystemAboutPage() {
   return (

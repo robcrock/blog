@@ -17,7 +17,7 @@ export default function LabSection() {
         <div className="h-px flex-1 bg-border" />
         <Link
           href="/lab"
-          className="flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+          className="flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-link"
         >
           All {EXHIBITS.length} specimens
           <ArrowRight className="size-4" />

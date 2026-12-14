@@ -27,7 +27,7 @@ export default function ProjectsSection() {
         {projectsNavItem.page && (
           <Link
             href={projectsNavItem.page}
-            className="text-sm font-medium whitespace-nowrap transition-colors text-muted-foreground hover:text-primary"
+            className="text-sm font-medium whitespace-nowrap transition-colors text-muted-foreground hover:text-link"
           >
             See all
           </Link>

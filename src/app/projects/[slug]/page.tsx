@@ -42,7 +42,7 @@ export default async function ProjectPage({ params }: PageProps) {
       <header className="mb-8">
         <Link
           href="/#projects"
-          className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+          className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-link"
         >
           ← Back to work
         </Link>
@@ -89,7 +89,7 @@ export default async function ProjectPage({ params }: PageProps) {
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-sm font-medium text-foreground transition-colors hover:text-primary"
+            className="inline-flex items-center gap-1 text-sm font-medium text-foreground transition-colors hover:text-link"
           >
             Open full site
             <ArrowUpRight aria-hidden className="size-3.5" />
@@ -104,7 +104,7 @@ export default async function ProjectPage({ params }: PageProps) {
             href={project.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
+            className="inline-flex items-center gap-1.5 font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-link hover:decoration-link"
           >
             <Github aria-hidden className="size-3.5" />
             View source on GitHub
@@ -120,7 +120,7 @@ export default async function ProjectPage({ params }: PageProps) {
         {prev ? (
           <Link
             href={`/projects/${prev.slug}`}
-            className="group min-w-0 text-left transition-colors hover:text-primary"
+            className="group min-w-0 text-left transition-colors hover:text-link"
           >
             <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
               ← Previous
@@ -135,7 +135,7 @@ export default async function ProjectPage({ params }: PageProps) {
         {next ? (
           <Link
             href={`/projects/${next.slug}`}
-            className="group min-w-0 text-right transition-colors hover:text-primary"
+            className="group min-w-0 text-right transition-colors hover:text-link"
           >
             <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
               Next →
