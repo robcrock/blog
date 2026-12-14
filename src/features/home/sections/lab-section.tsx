@@ -26,8 +26,7 @@ export default function LabSection() {
 
       {/* Section Description */}
       <p className="mb-6 text-sm text-muted-foreground">
-        A working collection of animation and interaction studies. Every tile
-        is live — try them.
+        Quick, live studies of animation and interaction you can play with.
       </p>
 
       {/* Featured exhibits — single column until lg so hairline rows stay full */}
