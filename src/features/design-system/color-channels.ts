@@ -1,6 +1,6 @@
 /**
  * HSL channels for the contrast pairs. Values match `:root` and `.dark`
- * in globals.css. contrast.test.ts fails if they drift.
+ * in src/design-system/tokens.css. contrast.test.ts fails if they drift.
  */
 export const colorChannels = {
   light: {

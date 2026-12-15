@@ -21,10 +21,18 @@ import {
 import { extractBlock } from "./extract-block";
 import { colorGroups } from "./tokens";
 
-const globalsPath = path.join(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "../../app/globals.css"
-);
+const here = path.dirname(fileURLToPath(import.meta.url));
+const tokensPath = path.join(here, "../../design-system/tokens.css");
+const globalsPath = path.join(here, "../../app/globals.css");
+
+function expectGlobalsImportsTokens() {
+  const globals = readFileSync(globalsPath, "utf8");
+  expect(globals).toContain('@import "../design-system/tokens.css"');
+  expect(globals).not.toMatch(/@theme inline\s*\{/);
+  expect(globals).not.toMatch(/@theme(?!\s+inline)\s*\{/);
+  expect(globals).not.toMatch(/(^|\n)\s*:root\s*\{/);
+  expect(globals).not.toMatch(/(^|\n)\s*\.dark\s*\{/);
+}
 
 function referenceLinearize(channel: number): number {
   return channel <= 0.04045
@@ -93,13 +101,17 @@ function channelString(block: string, name: string): string {
     `--${name}:\\s*([\\d.]+)\\s+([\\d.]+%)\\s+([\\d.]+%)`
   ).exec(block);
   if (!match?.[1] || !match[2] || !match[3]) {
-    throw new Error(`Missing --${name} in globals.css`);
+    throw new Error(`Missing --${name} in tokens.css`);
   }
   return `${match[1]} ${match[2]} ${match[3]}`;
 }
 
-it("recomputes documented contrast pairs from globals.css", () => {
-  const css = readFileSync(globalsPath, "utf8");
+it("imports tokens from src/design-system/tokens.css", () => {
+  expectGlobalsImportsTokens();
+});
+
+it("recomputes documented contrast pairs from tokens.css", () => {
+  const css = readFileSync(tokensPath, "utf8");
   const light = extractBlock(css, /(^|\n)\s*:root\s*\{/);
   const dark = extractBlock(css, /(^|\n)\s*\.dark\s*\{/);
   const names = Object.keys(colorChannels.light).sort();

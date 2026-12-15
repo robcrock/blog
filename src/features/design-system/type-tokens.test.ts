@@ -7,29 +7,41 @@ import { expect, it } from "vitest";
 import { extractBlock } from "./extract-block";
 import { fontFamilies, textSizes, trackingSteps } from "./tokens";
 
-const globalsPath = path.join(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "../../app/globals.css"
-);
+const here = path.dirname(fileURLToPath(import.meta.url));
+const tokensPath = path.join(here, "../../design-system/tokens.css");
+const globalsPath = path.join(here, "../../app/globals.css");
+
+function expectGlobalsImportsTokens() {
+  const globals = readFileSync(globalsPath, "utf8");
+  expect(globals).toContain('@import "../design-system/tokens.css"');
+  expect(globals).not.toMatch(/@theme inline\s*\{/);
+  expect(globals).not.toMatch(/@theme(?!\s+inline)\s*\{/);
+  expect(globals).not.toMatch(/(^|\n)\s*:root\s*\{/);
+  expect(globals).not.toMatch(/(^|\n)\s*\.dark\s*\{/);
+}
 
 function declaration(block: string, name: string): string {
   const match = new RegExp(`--${name}:\\s*([^;]+);`).exec(block);
   const value = match?.[1]?.trim();
-  if (!value) throw new Error(`Missing --${name} in globals.css`);
+  if (!value) throw new Error(`Missing --${name} in tokens.css`);
   return value;
 }
 
 const theme = extractBlock(
-  readFileSync(globalsPath, "utf8"),
+  readFileSync(tokensPath, "utf8"),
   /@theme(?!\s+inline)\s*\{/
 );
 
-it("matches the display size in globals.css", () => {
+it("imports tokens from src/design-system/tokens.css", () => {
+  expectGlobalsImportsTokens();
+});
+
+it("matches the display size in tokens.css", () => {
   const shown = textSizes.find((step) => step.name === "text-display");
   expect(shown?.size).toBe(declaration(theme, "text-display"));
 });
 
-it("matches the tracking tokens in globals.css", () => {
+it("matches the tracking tokens in tokens.css", () => {
   const fromCss: { name: string; value: string }[] = [];
   for (const match of theme.matchAll(/--tracking-([a-z0-9-]+):\s*([^;]+);/g)) {
     const name = match[1];
@@ -41,7 +53,7 @@ it("matches the tracking tokens in globals.css", () => {
   expect([...trackingSteps]).toEqual(fromCss);
 });
 
-it("uses the Geist families from globals.css", () => {
+it("uses the Geist families from tokens.css", () => {
   expect(declaration(theme, "font-sans")).toBe(
     "var(--font-geist-sans), sans-serif"
   );

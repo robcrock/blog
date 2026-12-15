@@ -32,7 +32,7 @@ Component files are kebab-case. Exports are PascalCase.
 
 `className` is merged with `cn` from `@/design-system/cn`. On `Button`, color, height, padding, and shadow come from `variant` and `size`. Call sites also pass `className` for placement. `TransformerCopyButton` passes `absolute top-3 right-4 group`. `Card` `interaction` is `none`, `hover`, or `hoverShadow`. Craft cards use `hover`. Project cards use `hoverShadow` and pass `group/card` for placement.
 
-Color tokens are HSL channels on `:root` and `.dark` in `src/app/globals.css`. `@theme inline` maps them to Tailwind colors `background`, `foreground`, `primary`, `primary-foreground`, `link`, `secondary`, `secondary-foreground`, `destructive`, `destructive-foreground`, `muted`, `muted-foreground`, `accent`, `accent-foreground`, `popover`, `popover-foreground`, `card`, `card-foreground`, `border`, `input`, and `ring`. `--radius` is `0.25rem`. `--radius-lg`, `--radius-md`, and `--radius-sm` derive from it. `src/app/layout.tsx` sets `GeistSans` and `GeistMono` on `<html>`, which expose `--font-geist-sans` and `--font-geist-mono`. This file does not define a numbered gray scale. Spacing uses Tailwind's default scale. Type uses Tailwind's default scale. `text-xs` (12px) is the minimum. `--text-display` is `84px` with line-height `1` in the `@theme` block, for the home hero name at `xl` only.
+Color tokens are HSL channels on `:root` and `.dark` in `src/design-system/tokens.css`. `@theme inline` maps them to Tailwind colors `background`, `foreground`, `primary`, `primary-foreground`, `link`, `secondary`, `secondary-foreground`, `destructive`, `destructive-foreground`, `muted`, `muted-foreground`, `accent`, `accent-foreground`, `popover`, `popover-foreground`, `card`, `card-foreground`, `border`, `input`, and `ring`. `--radius` is `0.25rem`. `--radius-lg`, `--radius-md`, and `--radius-sm` derive from it. `src/app/layout.tsx` sets `GeistSans` and `GeistMono` on `<html>`, which expose `--font-geist-sans` and `--font-geist-mono`. This file does not define a numbered gray scale. Spacing uses Tailwind's default scale. Type uses Tailwind's default scale. `text-xs` (12px) is the minimum. `--text-display` is `84px` with line-height `1` in the `@theme` block, for the home hero name at `xl` only.
 
 `Card` exports `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, and `CardFooter` from `src/shared/components/card.tsx`. Pages import `Card` and pass children. `src/shared/components/card.stories.tsx` assembles every part. The story footer uses two raw `<button>` elements. A new action uses `Button`.
 
@@ -102,7 +102,7 @@ MDX tags are the keys of the object in `src/mdx-components.tsx`. `MDXContent` pa
 - Not arbitrary `text-[Npx]`. Use the type scale (`text-xs` minimum, `text-display` for the hero).
 - Not a second button for the header, footer, hero, theme switch, or MDX copy control. Use `Button`. Exception: `ButtonControl` and the lab exhibits render their own `<button>`.
 - Not a text navigation link built as `Button`. Use `next/link`. An icon link that should look like `Button` passes `render={<Link href="..." />}` from `next/link`. `ProjectCard` and `ExhibitTile` use `Link` from `next-view-transitions`.
-- Not a hex color or a `text-gray-*` class on a component in `src/shared`. Use a color from the `@theme inline` list in `src/app/globals.css`, such as `bg-primary` or `text-muted-foreground`. Exception: `src/mdx-components.tsx`, `src/features/craft/playground/playground-code.tsx`, and the rehype and Shiki rules in `src/app/globals.css` use gray palette classes and hex.
+- Not a hex color or a `text-gray-*` class on a component in `src/shared`. Use a color from the `@theme inline` list in `src/design-system/tokens.css`, such as `bg-primary` or `text-muted-foreground`. Exception: `src/mdx-components.tsx`, `src/features/craft/playground/playground-code.tsx`, and the rehype and Shiki rules in `src/app/globals.css` use gray palette classes and hex.
 - Not `text-primary` for inline text. Use `text-link`. `primary` stays the fill for buttons and other primary surfaces.
 - Not a raw color in a craft playground. Use a `--color-playground-*` token from `src/app/globals.css`. Those tokens are for craft playgrounds only.
 - Not string concatenation for class names. Use `cn` from `@/design-system/cn`.
@@ -122,7 +122,7 @@ MDX tags are the keys of the object in `src/mdx-components.tsx`. `MDXContent` pa
 ## Where things live
 
 - Index: `src/COMPONENTS.md`
-- Tokens and theme variables: `src/app/globals.css`
+- Tokens and theme variables: `src/design-system/tokens.css`
 - Playground palette: `--color-playground-*` on `html` in `src/app/globals.css`. Craft playgrounds only. Not in `@theme`.
 - Class joiner: `cn` in `src/design-system/cn.ts`
 - Lint: `eslint.config.mjs` runs `pnpm lint`. `outtrue` registers as `design-system` with primitives `src/shared/components`. Enforced: `design-system/one-way-imports` (error), `design-system/layout-only-classname` (error), `design-system/no-raw-values` (error). That block ignores `**/*.stories.tsx` and `src/features/lab/generated/**`. `no-raw-values` is off for `src/features/lab/exhibits/**`. `pnpm lint:systomic` is a report-only systomic dry run (`.oxlintrc.json` and `stylelint.config.mjs`) and is not in CI. `biome.json` sets no lint rules.

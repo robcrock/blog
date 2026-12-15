@@ -1,6 +1,6 @@
 ## Where the design system lives
 
-Source of truth. Edit only here. `src/app/globals.css` holds the tokens. `src/shared/components` holds the primitives the app imports. `src/features/design-system` is the `/design-system` docs app: specimens, token modules, usage notes, drift tests, and `export.ts`. That feature documents the system. Primitives do not live there.
+Source of truth. Edit only here. `src/design-system/tokens.css` holds the tokens. `src/shared/components` holds the primitives the app imports. `src/features/design-system` is the `/design-system` docs app: specimens, token modules, usage notes, drift tests, and `export.ts`. That feature documents the system. Primitives do not live there.
 
 Storybook is the private workbench for building and testing components in isolation: stories, `@storybook/addon-vitest`, `@storybook/addon-a11y`, and `@storybook/addon-mcp`.
 
@@ -16,7 +16,7 @@ Read `src/COMPONENTS.md` before building or choosing a component.
 Read the `design-system` skill before building any UI.
 
 - Not a shared look pasted onto `Button` `className`. Add the `variant` in `src/shared/components/button.tsx`.
-- Not a hex color in `src/shared`. Use a color from `src/app/globals.css`.
+- Not a hex color in `src/shared`. Use a color from `src/design-system/tokens.css`.
 - A file in `src/shared` does not import `src/features`.
 - `pnpm lint` enforces `design-system/one-way-imports`, `design-system/layout-only-classname`, and `design-system/no-raw-values` as errors. Primitives are `src/shared/components`.
 
@@ -42,7 +42,7 @@ For every change to how the UI looks (you create, change, or delete a component,
 
 Prefer custom easing over built-in CSS easings. Use ease-out when an element enters, exits, or responds to the user. Use ease-in-out when an element moves within the screen. Avoid ease-in. It makes the UI feel slow.
 
-The theme defines one easing custom property: `--ease-out-quart` on `:root` in `src/app/globals.css` (`cubic-bezier(0.165, 0.84, 0.44, 1)`). Use it as `ease-(--ease-out-quart)`. The enter animation is `--animate-fade-in-up` in the `@theme` block of that same file. The other named curves from the old notes (quad, cubic, quint, expo, circ, and the ease-in and ease-in-out sets) are not custom properties in `globals.css` or the Tailwind theme.
+The theme defines one easing custom property: `--ease-out-quart` on `:root` in `src/design-system/tokens.css` (`cubic-bezier(0.165, 0.84, 0.44, 1)`). Use it as `ease-(--ease-out-quart)`. The enter animation is `--animate-fade-in-up` in the `@theme` block of that same file. The other named curves from the old notes (quad, cubic, quint, expo, circ, and the ease-in and ease-in-out sets) are not custom properties in `tokens.css` or the Tailwind theme.
 
 Hover transitions for `color`, `background-color`, and `opacity` use `transition: property 200ms ease`.
 

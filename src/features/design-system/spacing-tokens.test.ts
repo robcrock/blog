@@ -66,18 +66,19 @@ const tailwindTheme = extractBlock(
   readFileSync(require.resolve("tailwindcss/theme.css"), "utf8"),
   /@theme default\s*\{/
 );
+const tokens = read("src/design-system/tokens.css");
 const globals = read("src/app/globals.css");
-const globalsTheme = extractBlock(globals, /@theme(?!\s+inline)\s*\{/);
-const globalsRoot = extractBlock(globals, /(^|\n)\s*:root\s*\{/);
-const globalsDark = extractBlock(globals, /(^|\n)\s*\.dark\s*\{/);
+const tokensTheme = extractBlock(tokens, /@theme(?!\s+inline)\s*\{/);
+const tokensRoot = extractBlock(tokens, /(^|\n)\s*:root\s*\{/);
+const tokensDark = extractBlock(tokens, /(^|\n)\s*\.dark\s*\{/);
 
 function props(prefix: string) {
   const map = new Map<string, string>();
   for (const layer of [
     customProps(tailwindTheme, prefix),
-    customProps(globalsTheme, prefix),
-    customProps(globalsRoot, prefix),
-    customProps(globalsDark, prefix),
+    customProps(tokensTheme, prefix),
+    customProps(tokensRoot, prefix),
+    customProps(tokensDark, prefix),
   ]) {
     for (const item of layer) map.set(item.name, item.value);
   }
@@ -85,6 +86,14 @@ function props(prefix: string) {
     .map(([name, value]) => ({ name, value }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
+
+it("imports tokens from src/design-system/tokens.css", () => {
+  expect(globals).toContain('@import "../design-system/tokens.css"');
+  expect(globals).not.toMatch(/@theme inline\s*\{/);
+  expect(globals).not.toMatch(/@theme(?!\s+inline)\s*\{/);
+  expect(globals).not.toMatch(/(^|\n)\s*:root\s*\{/);
+  expect(globals).not.toMatch(/(^|\n)\s*\.dark\s*\{/);
+});
 
 const spacingProps = props("spacing");
 const unit = spacingProps.find((item) => item.name === "--spacing")?.value;

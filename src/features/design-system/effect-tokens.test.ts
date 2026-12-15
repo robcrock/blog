@@ -7,10 +7,18 @@ import { expect, it } from "vitest";
 import { extractBlock } from "./extract-block";
 import { motionTokens, radiusTokens, shadowTokens } from "./tokens";
 
-const globalsPath = path.join(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "../../app/globals.css"
-);
+const here = path.dirname(fileURLToPath(import.meta.url));
+const tokensPath = path.join(here, "../../design-system/tokens.css");
+const globalsPath = path.join(here, "../../app/globals.css");
+
+function expectGlobalsImportsTokens() {
+  const globals = readFileSync(globalsPath, "utf8");
+  expect(globals).toContain('@import "../design-system/tokens.css"');
+  expect(globals).not.toMatch(/@theme inline\s*\{/);
+  expect(globals).not.toMatch(/@theme(?!\s+inline)\s*\{/);
+  expect(globals).not.toMatch(/(^|\n)\s*:root\s*\{/);
+  expect(globals).not.toMatch(/(^|\n)\s*\.dark\s*\{/);
+}
 
 function customProps(block: string, prefix: string) {
   const found: { name: string; value: string }[] = [];
@@ -32,12 +40,16 @@ const sorted = (tokens: readonly { name: string; value: string }[]) =>
     .map(({ name, value }) => ({ name, value }))
     .sort((a, b) => a.name.localeCompare(b.name));
 
-const css = readFileSync(globalsPath, "utf8");
+const css = readFileSync(tokensPath, "utf8");
 const theme = extractBlock(css, /@theme(?!\s+inline)\s*\{/);
 const root = extractBlock(css, /(^|\n)\s*:root\s*\{/);
 const dark = extractBlock(css, /(^|\n)\s*\.dark\s*\{/);
 
-it("matches the radius tokens in globals.css", () => {
+it("imports tokens from src/design-system/tokens.css", () => {
+  expectGlobalsImportsTokens();
+});
+
+it("matches the radius tokens in tokens.css", () => {
   const fromCss = [
     ...customProps(root, "radius"),
     ...customProps(theme, "radius"),
@@ -54,7 +66,7 @@ it("matches the radius tokens in globals.css", () => {
   }
 });
 
-it("matches the shadow tokens in globals.css", () => {
+it("matches the shadow tokens in tokens.css", () => {
   const fromCss = [
     ...customProps(root, "shadow"),
     ...customProps(theme, "shadow"),
@@ -67,7 +79,7 @@ it("matches the shadow tokens in globals.css", () => {
   }
 });
 
-it("matches the easing and animation tokens in globals.css", () => {
+it("matches the easing and animation tokens in tokens.css", () => {
   const fromCss = [
     ...customProps(root, "ease"),
     ...customProps(theme, "ease"),
