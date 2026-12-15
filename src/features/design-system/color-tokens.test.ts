@@ -7,10 +7,18 @@ import { expect, it } from "vitest";
 import { extractBlock } from "./extract-block";
 import { colorGroups } from "./tokens";
 
-const globalsPath = path.join(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "../../app/globals.css"
-);
+const here = path.dirname(fileURLToPath(import.meta.url));
+const tokensPath = path.join(here, "../../design-system/tokens.css");
+const globalsPath = path.join(here, "../../app/globals.css");
+
+function expectGlobalsImportsTokens() {
+  const globals = readFileSync(globalsPath, "utf8");
+  expect(globals).toContain('@import "../design-system/tokens.css"');
+  expect(globals).not.toMatch(/@theme inline\s*\{/);
+  expect(globals).not.toMatch(/@theme(?!\s+inline)\s*\{/);
+  expect(globals).not.toMatch(/(^|\n)\s*:root\s*\{/);
+  expect(globals).not.toMatch(/(^|\n)\s*\.dark\s*\{/);
+}
 
 function channelNames(block: string): string[] {
   const names: string[] = [];
@@ -41,8 +49,12 @@ function themeColorNames(block: string): string[] {
 
 const sorted = (names: readonly string[]) => [...names].sort();
 
-it("matches the semantic color tokens in globals.css", () => {
-  const css = readFileSync(globalsPath, "utf8");
+it("imports tokens from src/design-system/tokens.css", () => {
+  expectGlobalsImportsTokens();
+});
+
+it("matches the semantic color tokens in tokens.css", () => {
+  const css = readFileSync(tokensPath, "utf8");
   const fromRoot = sorted(
     channelNames(extractBlock(css, /(^|\n)\s*:root\s*\{/))
   );

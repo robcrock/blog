@@ -16,7 +16,7 @@
     "systomic": {
       "alias": { "@/": "src/" },
       "packages": [],
-      "stylesheets": ["src/app/globals.css"]
+      "stylesheets": ["src/app/globals.css", "src/design-system/tokens.css"]
     }
   },
   "rules": {

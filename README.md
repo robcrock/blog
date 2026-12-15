@@ -7,7 +7,7 @@ Robert Crocker's personal site and blog. The same Next.js app also has lab, craf
 - Next.js 16.0.10. `pnpm dev` runs `contentlayer2 build` and then `next dev --turbopack`. `pnpm build` runs `contentlayer2 build` and then `next build`.
 - React 19.2.3.
 - contentlayer2 `^0.5.8` compiles MDX from `content/`.
-- Tailwind CSS `^4.3.5`, CSS-first. `src/app/globals.css` starts with `@import "tailwindcss"` and defines tokens with `@theme`. `postcss.config.js` uses `@tailwindcss/postcss`. There is no `tailwind.config` file.
+- Tailwind CSS `^4.3.5`, CSS-first. `src/app/globals.css` starts with `@import "tailwindcss"` and imports `src/design-system/tokens.css`, which defines tokens with `@theme`. `postcss.config.js` uses `@tailwindcss/postcss`. There is no `tailwind.config` file.
 - Storybook 11.0.1. Stories use Component Story Format factories. `.storybook/preview.tsx` calls `definePreview`. Story files call `preview.meta` and `meta.story`. `vitest.config.ts` runs those stories in headless Chromium with Vitest and Playwright.
 - vite-plus 1.8.0. `pnpm check` runs `vp check`. `vite.config.ts` sets `check.fmt` and `check.lint` to false, so that command typechecks.
 - pnpm 9.13.2, pinned by the `packageManager` field in `package.json`.
