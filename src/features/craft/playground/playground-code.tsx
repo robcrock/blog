@@ -19,7 +19,7 @@ export function PlaygroundCode({
         className
       )}
     >
-      <pre className="overflow-x-auto p-4 text-sm md:text-base">
+      <pre className="overflow-x-auto scrollbar-thin scrollbar-thumb-muted-foreground scrollbar-track-transparent p-4 text-sm md:text-base">
         <code className={`language-${language}`}>{code}</code>
       </pre>
     </div>

@@ -18,7 +18,7 @@ export function SpacingAndLayout() {
         <p className="text-muted-foreground mt-4 font-mono text-xs">
           {`${spacingUnit.name} ${spacingUnit.label}`}
         </p>
-        <ul className="mt-4 flex flex-col gap-3 overflow-x-auto">
+        <ul className="mt-4 flex flex-col gap-3 overflow-x-auto scrollbar-thin scrollbar-thumb-muted-foreground scrollbar-track-transparent [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-muted-foreground">
           {spacingScale.map((step) => (
             <li key={step.name} className="flex items-center gap-3">
               <div

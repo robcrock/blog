@@ -72,6 +72,24 @@ html {
 pre {
   overflow-x: auto;
   border-radius: 0.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted-foreground)) transparent;
+}
+
+pre::-webkit-scrollbar,
+[data-rehype-pretty-code-figure] pre::-webkit-scrollbar,
+.lab-code pre.shiki::-webkit-scrollbar,
+.lab-code::-webkit-scrollbar {
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+pre::-webkit-scrollbar-thumb,
+[data-rehype-pretty-code-figure] pre::-webkit-scrollbar-thumb,
+.lab-code pre.shiki::-webkit-scrollbar-thumb,
+.lab-code::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--muted-foreground));
+  border-radius: 999px;
 }
 
 code {
@@ -136,6 +154,8 @@ code {
 
 [data-rehype-pretty-code-figure] pre {
   overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted-foreground)) transparent;
   border: 1px solid #e0e0e0;
   border-radius: 0.25rem;
   background-color: #f6f8fa;
@@ -222,6 +242,8 @@ code {
   margin: 0;
   padding: 1rem 1.25rem;
   overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted-foreground)) transparent;
   border-radius: 0;
   font-size: 0.8125rem;
   line-height: 1.7;
