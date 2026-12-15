@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 
+import { cn } from "@/design-system/cn";
 import { Button } from "@/shared/components/button";
-import { cn } from "@/shared/lib/utils";
 
 import { easeOutQuart, fadeInUp } from "./tokens";
 

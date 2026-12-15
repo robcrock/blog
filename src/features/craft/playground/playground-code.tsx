@@ -1,7 +1,7 @@
 // src/components/playground/PlaygroundCode.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundCodeProps } from "./types";
 

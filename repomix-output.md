@@ -1582,7 +1582,7 @@ import type { Metadata } from "next";
 import { Inter as FontSans } from "next/font/google"
 import "./globals.css";
 
-import { cn } from "@/shared/lib/utils"
+import { cn } from "@/design-system/cn"
 
 const fontSans = FontSans({
   subsets: ["latin"],
@@ -5280,7 +5280,7 @@ export function CraftListPage({ crafts }: CraftListPageProps) {
 // src/components/playground/controls/ButtonControl.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { ButtonControlProps } from "../types";
 
@@ -5319,7 +5319,7 @@ export function ButtonControl({
 // src/components/playground/controls/dual-range-control.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { DualRangeControlProps } from "../types";
 
@@ -5442,7 +5442,7 @@ export { SelectControl } from "./select-control";
 // src/components/playground/controls/RangeControl.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { RangeControlProps } from "../types";
 
@@ -5503,7 +5503,7 @@ export function RangeControl({
 // src/components/playground/controls/SelectControl.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { SelectControlProps } from "../types";
 
@@ -5633,7 +5633,7 @@ export * from "./controls";
 // src/components/playground/PlaygroundCanvas.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundCanvasProps } from "./types";
 
@@ -5667,7 +5667,7 @@ export function PlaygroundCanvas({
 // src/components/playground/PlaygroundCode.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundCodeProps } from "./types";
 
@@ -5697,7 +5697,7 @@ export function PlaygroundCode({
 ``````typescript
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundControlsProps } from "./types";
 
@@ -5714,7 +5714,7 @@ export function PlaygroundControls({
 // src/components/playground/Playground.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundProps } from "./types";
 
@@ -6684,7 +6684,7 @@ import {
   PlaygroundControls,
   SelectControl,
 } from "../playground";
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 type TransformOrigin =
   | "top left"
@@ -7453,7 +7453,7 @@ import {
   RangeControl,
   SelectControl,
 } from "../playground";
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { motion } from "framer-motion";
 
 type TransformOrigin = "center" | "left" | "right" | "top" | "bottom";
@@ -7644,7 +7644,7 @@ export default Logo;
 
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 interface AspectRatioProps extends React.HTMLAttributes<HTMLDivElement> {
   ratio?: number;
@@ -7715,7 +7715,7 @@ export const Large: Story = {
 
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
 
 const Avatar = React.forwardRef<
@@ -7873,7 +7873,7 @@ export const Disabled: Story = {
 ``````typescript
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { cva, type VariantProps } from "class-variance-authority";
 
 const buttonVariants = cva(
@@ -8088,7 +8088,7 @@ export const WithoutFooter: Story = {
 ``````typescript
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 const Card = React.forwardRef<
   HTMLDivElement,
@@ -8173,7 +8173,7 @@ export {
 
 ## File: .claude/worktrees/peaceful-benz/src/shared/components/skeleton.tsx
 ``````typescript
-import { cn } from "@/shared/lib/utils"
+import { cn } from "@/design-system/cn"
 
 function Skeleton({
   className,
@@ -8196,7 +8196,7 @@ export { Skeleton }
 
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 
 interface TooltipProps {
@@ -8312,7 +8312,7 @@ export default SkoolIcon;
 
 ## File: .claude/worktrees/peaceful-benz/src/shared/layout/container.tsx
 ``````typescript
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 interface ContainerProps extends React.ComponentProps<"div"> {
   className?: string;
@@ -8465,7 +8465,7 @@ export default function Header() {
 
 ## File: .claude/worktrees/peaceful-benz/src/shared/layout/section.tsx
 ``````typescript
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 interface SectionProps extends React.ComponentProps<"div"> {
   backgroundColor?: string;
@@ -11531,7 +11531,7 @@ import type { Metadata } from "next";
 import { Inter as FontSans } from "next/font/google"
 import "./globals.css";
 
-import { cn } from "@/shared/lib/utils"
+import { cn } from "@/design-system/cn"
 
 const fontSans = FontSans({
   subsets: ["latin"],
@@ -15229,7 +15229,7 @@ export function CraftListPage({ crafts }: CraftListPageProps) {
 // src/components/playground/controls/ButtonControl.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { ButtonControlProps } from "../types";
 
@@ -15268,7 +15268,7 @@ export function ButtonControl({
 // src/components/playground/controls/dual-range-control.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { DualRangeControlProps } from "../types";
 
@@ -15391,7 +15391,7 @@ export { SelectControl } from "./select-control";
 // src/components/playground/controls/RangeControl.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { RangeControlProps } from "../types";
 
@@ -15452,7 +15452,7 @@ export function RangeControl({
 // src/components/playground/controls/SelectControl.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { SelectControlProps } from "../types";
 
@@ -15582,7 +15582,7 @@ export * from "./controls";
 // src/components/playground/PlaygroundCanvas.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundCanvasProps } from "./types";
 
@@ -15616,7 +15616,7 @@ export function PlaygroundCanvas({
 // src/components/playground/PlaygroundCode.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundCodeProps } from "./types";
 
@@ -15646,7 +15646,7 @@ export function PlaygroundCode({
 `````typescript
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundControlsProps } from "./types";
 
@@ -15663,7 +15663,7 @@ export function PlaygroundControls({
 // src/components/playground/Playground.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundProps } from "./types";
 
@@ -16681,7 +16681,7 @@ import {
   PlaygroundControls,
   SelectControl,
 } from "../playground";
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 type TransformOrigin =
   | "top left"
@@ -17450,7 +17450,7 @@ import {
   RangeControl,
   SelectControl,
 } from "../playground";
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { motion } from "framer-motion";
 
 type TransformOrigin = "center" | "left" | "right" | "top" | "bottom";
@@ -17641,7 +17641,7 @@ export default Logo;
 
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 interface AspectRatioProps extends React.HTMLAttributes<HTMLDivElement> {
   ratio?: number;
@@ -17712,7 +17712,7 @@ export const Large: Story = {
 
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
 
 const Avatar = React.forwardRef<
@@ -17870,7 +17870,7 @@ export const Disabled: Story = {
 `````typescript
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { cva, type VariantProps } from "class-variance-authority";
 
 const buttonVariants = cva(
@@ -18085,7 +18085,7 @@ export const WithoutFooter: Story = {
 `````typescript
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 const Card = React.forwardRef<
   HTMLDivElement,
@@ -18170,7 +18170,7 @@ export {
 
 ## File: .claude/worktrees/tender-tharp/src/shared/components/skeleton.tsx
 `````typescript
-import { cn } from "@/shared/lib/utils"
+import { cn } from "@/design-system/cn"
 
 function Skeleton({
   className,
@@ -18193,7 +18193,7 @@ export { Skeleton }
 
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 
 interface TooltipProps {
@@ -18309,7 +18309,7 @@ export default SkoolIcon;
 
 ## File: .claude/worktrees/tender-tharp/src/shared/layout/container.tsx
 `````typescript
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 interface ContainerProps extends React.ComponentProps<"div"> {
   className?: string;
@@ -18462,7 +18462,7 @@ export default function Header() {
 
 ## File: .claude/worktrees/tender-tharp/src/shared/layout/section.tsx
 `````typescript
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 interface SectionProps extends React.ComponentProps<"div"> {
   backgroundColor?: string;
@@ -31629,7 +31629,7 @@ export function CraftListPage({ crafts }: CraftListPageProps) {
 // src/components/playground/controls/ButtonControl.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { ButtonControlProps } from "../types";
 
@@ -31668,7 +31668,7 @@ export function ButtonControl({
 // src/components/playground/controls/dual-range-control.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { DualRangeControlProps } from "../types";
 
@@ -31791,7 +31791,7 @@ export { SelectControl } from "./select-control";
 // src/components/playground/controls/RangeControl.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { RangeControlProps } from "../types";
 
@@ -31852,7 +31852,7 @@ export function RangeControl({
 // src/components/playground/controls/SelectControl.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { SelectControlProps } from "../types";
 
@@ -31982,7 +31982,7 @@ export * from "./controls";
 // src/components/playground/PlaygroundCanvas.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundCanvasProps } from "./types";
 
@@ -32016,7 +32016,7 @@ export function PlaygroundCanvas({
 // src/components/playground/PlaygroundCode.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundCodeProps } from "./types";
 
@@ -32046,7 +32046,7 @@ export function PlaygroundCode({
 `````typescript
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundControlsProps } from "./types";
 
@@ -32063,7 +32063,7 @@ export function PlaygroundControls({
 // src/components/playground/Playground.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundProps } from "./types";
 
@@ -33081,7 +33081,7 @@ import {
   PlaygroundControls,
   SelectControl,
 } from "../playground";
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 type TransformOrigin =
   | "top left"
@@ -33850,7 +33850,7 @@ import {
   RangeControl,
   SelectControl,
 } from "../playground";
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { motion } from "framer-motion";
 
 type TransformOrigin = "center" | "left" | "right" | "top" | "bottom";
@@ -34041,7 +34041,7 @@ export default Logo;
 
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 interface AspectRatioProps extends React.HTMLAttributes<HTMLDivElement> {
   ratio?: number;
@@ -34112,7 +34112,7 @@ export const Large: Story = {
 
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
 
 const Avatar = React.forwardRef<
@@ -34270,7 +34270,7 @@ export const Disabled: Story = {
 `````typescript
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { cva, type VariantProps } from "class-variance-authority";
 
 const buttonVariants = cva(
@@ -34485,7 +34485,7 @@ export const WithoutFooter: Story = {
 `````typescript
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 const Card = React.forwardRef<
   HTMLDivElement,
@@ -34570,7 +34570,7 @@ export {
 
 ## File: src/shared/components/skeleton.tsx
 `````typescript
-import { cn } from "@/shared/lib/utils"
+import { cn } from "@/design-system/cn"
 
 function Skeleton({
   className,
@@ -34593,7 +34593,7 @@ export { Skeleton }
 
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 
 interface TooltipProps {
@@ -34709,7 +34709,7 @@ export default SkoolIcon;
 
 ## File: src/shared/layout/container.tsx
 `````typescript
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 interface ContainerProps extends React.ComponentProps<"div"> {
   className?: string;
@@ -34862,7 +34862,7 @@ export default function Header() {
 
 ## File: src/shared/layout/section.tsx
 `````typescript
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 interface SectionProps extends React.ComponentProps<"div"> {
   backgroundColor?: string;
@@ -36001,7 +36001,7 @@ import type { Metadata } from "next";
 import { Inter as FontSans } from "next/font/google"
 import "./globals.css";
 
-import { cn } from "@/shared/lib/utils"
+import { cn } from "@/design-system/cn"
 
 const fontSans = FontSans({
   subsets: ["latin"],
@@ -40466,7 +40466,7 @@ import type { Metadata } from "next";
 import { Inter as FontSans } from "next/font/google"
 import "./globals.css";
 
-import { cn } from "@/shared/lib/utils"
+import { cn } from "@/design-system/cn"
 
 const fontSans = FontSans({
   subsets: ["latin"],
@@ -42936,7 +42936,7 @@ export function CraftListPage({ crafts }: CraftListPageProps) {
 // src/components/playground/controls/ButtonControl.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { ButtonControlProps } from "../types";
 
@@ -42975,7 +42975,7 @@ export function ButtonControl({
 // src/components/playground/controls/dual-range-control.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { DualRangeControlProps } from "../types";
 
@@ -43098,7 +43098,7 @@ export { SelectControl } from "./select-control";
 // src/components/playground/controls/RangeControl.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { RangeControlProps } from "../types";
 
@@ -43159,7 +43159,7 @@ export function RangeControl({
 // src/components/playground/controls/SelectControl.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { SelectControlProps } from "../types";
 
@@ -43289,7 +43289,7 @@ export * from "./controls";
 // src/components/playground/PlaygroundCanvas.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundCanvasProps } from "./types";
 
@@ -43323,7 +43323,7 @@ export function PlaygroundCanvas({
 // src/components/playground/PlaygroundCode.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundCodeProps } from "./types";
 
@@ -43353,7 +43353,7 @@ export function PlaygroundCode({
 ``````typescript
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundControlsProps } from "./types";
 
@@ -43370,7 +43370,7 @@ export function PlaygroundControls({
 // src/components/playground/Playground.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundProps } from "./types";
 
@@ -44388,7 +44388,7 @@ import {
   PlaygroundControls,
   SelectControl,
 } from "../playground";
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 type TransformOrigin =
   | "top left"
@@ -45157,7 +45157,7 @@ import {
   RangeControl,
   SelectControl,
 } from "../playground";
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { motion } from "framer-motion";
 
 type TransformOrigin = "center" | "left" | "right" | "top" | "bottom";
@@ -46307,7 +46307,7 @@ export default Logo;
 
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 interface AspectRatioProps extends React.HTMLAttributes<HTMLDivElement> {
   ratio?: number;
@@ -46378,7 +46378,7 @@ export const Large: Story = {
 
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
 
 const Avatar = React.forwardRef<
@@ -46536,7 +46536,7 @@ export const Disabled: Story = {
 ``````typescript
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { cva, type VariantProps } from "class-variance-authority";
 
 const buttonVariants = cva(
@@ -46751,7 +46751,7 @@ export const WithoutFooter: Story = {
 ``````typescript
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 const Card = React.forwardRef<
   HTMLDivElement,
@@ -46836,7 +46836,7 @@ export {
 
 ## File: .claude/worktrees/vigilant-cartwright/src/shared/components/skeleton.tsx
 ``````typescript
-import { cn } from "@/shared/lib/utils"
+import { cn } from "@/design-system/cn"
 
 function Skeleton({
   className,
@@ -46859,7 +46859,7 @@ export { Skeleton }
 
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 
 interface TooltipProps {
@@ -46975,7 +46975,7 @@ export default SkoolIcon;
 
 ## File: .claude/worktrees/vigilant-cartwright/src/shared/layout/container.tsx
 ``````typescript
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 interface ContainerProps extends React.ComponentProps<"div"> {
   className?: string;
@@ -47128,7 +47128,7 @@ export default function Header() {
 
 ## File: .claude/worktrees/vigilant-cartwright/src/shared/layout/section.tsx
 ``````typescript
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 interface SectionProps extends React.ComponentProps<"div"> {
   backgroundColor?: string;
@@ -50189,7 +50189,7 @@ import type { Metadata } from "next";
 import { Inter as FontSans } from "next/font/google"
 import "./globals.css";
 
-import { cn } from "@/shared/lib/utils"
+import { cn } from "@/design-system/cn"
 
 const fontSans = FontSans({
   subsets: ["latin"],
@@ -53887,7 +53887,7 @@ export function CraftListPage({ crafts }: CraftListPageProps) {
 // src/components/playground/controls/ButtonControl.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { ButtonControlProps } from "../types";
 
@@ -53926,7 +53926,7 @@ export function ButtonControl({
 // src/components/playground/controls/dual-range-control.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { DualRangeControlProps } from "../types";
 
@@ -54049,7 +54049,7 @@ export { SelectControl } from "./select-control";
 // src/components/playground/controls/RangeControl.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { RangeControlProps } from "../types";
 
@@ -54110,7 +54110,7 @@ export function RangeControl({
 // src/components/playground/controls/SelectControl.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { SelectControlProps } from "../types";
 
@@ -54240,7 +54240,7 @@ export * from "./controls";
 // src/components/playground/PlaygroundCanvas.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundCanvasProps } from "./types";
 
@@ -54274,7 +54274,7 @@ export function PlaygroundCanvas({
 // src/components/playground/PlaygroundCode.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundCodeProps } from "./types";
 
@@ -54304,7 +54304,7 @@ export function PlaygroundCode({
 `````typescript
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundControlsProps } from "./types";
 
@@ -54321,7 +54321,7 @@ export function PlaygroundControls({
 // src/components/playground/Playground.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundProps } from "./types";
 
@@ -55339,7 +55339,7 @@ import {
   PlaygroundControls,
   SelectControl,
 } from "../playground";
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 type TransformOrigin =
   | "top left"
@@ -56108,7 +56108,7 @@ import {
   RangeControl,
   SelectControl,
 } from "../playground";
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { motion } from "framer-motion";
 
 type TransformOrigin = "center" | "left" | "right" | "top" | "bottom";
@@ -56299,7 +56299,7 @@ export default Logo;
 
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 interface AspectRatioProps extends React.HTMLAttributes<HTMLDivElement> {
   ratio?: number;
@@ -56370,7 +56370,7 @@ export const Large: Story = {
 
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
 
 const Avatar = React.forwardRef<
@@ -56528,7 +56528,7 @@ export const Disabled: Story = {
 `````typescript
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { cva, type VariantProps } from "class-variance-authority";
 
 const buttonVariants = cva(
@@ -56743,7 +56743,7 @@ export const WithoutFooter: Story = {
 `````typescript
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 const Card = React.forwardRef<
   HTMLDivElement,
@@ -56828,7 +56828,7 @@ export {
 
 ## File: .claude/worktrees/tender-tharp/src/shared/components/skeleton.tsx
 `````typescript
-import { cn } from "@/shared/lib/utils"
+import { cn } from "@/design-system/cn"
 
 function Skeleton({
   className,
@@ -56851,7 +56851,7 @@ export { Skeleton }
 
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 
 interface TooltipProps {
@@ -56967,7 +56967,7 @@ export default SkoolIcon;
 
 ## File: .claude/worktrees/tender-tharp/src/shared/layout/container.tsx
 `````typescript
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 interface ContainerProps extends React.ComponentProps<"div"> {
   className?: string;
@@ -57120,7 +57120,7 @@ export default function Header() {
 
 ## File: .claude/worktrees/tender-tharp/src/shared/layout/section.tsx
 `````typescript
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 interface SectionProps extends React.ComponentProps<"div"> {
   backgroundColor?: string;
@@ -70287,7 +70287,7 @@ export function CraftListPage({ crafts }: CraftListPageProps) {
 // src/components/playground/controls/ButtonControl.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { ButtonControlProps } from "../types";
 
@@ -70326,7 +70326,7 @@ export function ButtonControl({
 // src/components/playground/controls/dual-range-control.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { DualRangeControlProps } from "../types";
 
@@ -70449,7 +70449,7 @@ export { SelectControl } from "./select-control";
 // src/components/playground/controls/RangeControl.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { RangeControlProps } from "../types";
 
@@ -70510,7 +70510,7 @@ export function RangeControl({
 // src/components/playground/controls/SelectControl.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { SelectControlProps } from "../types";
 
@@ -70640,7 +70640,7 @@ export * from "./controls";
 // src/components/playground/PlaygroundCanvas.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundCanvasProps } from "./types";
 
@@ -70674,7 +70674,7 @@ export function PlaygroundCanvas({
 // src/components/playground/PlaygroundCode.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundCodeProps } from "./types";
 
@@ -70704,7 +70704,7 @@ export function PlaygroundCode({
 `````typescript
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundControlsProps } from "./types";
 
@@ -70721,7 +70721,7 @@ export function PlaygroundControls({
 // src/components/playground/Playground.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundProps } from "./types";
 
@@ -71739,7 +71739,7 @@ import {
   PlaygroundControls,
   SelectControl,
 } from "../playground";
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 type TransformOrigin =
   | "top left"
@@ -72508,7 +72508,7 @@ import {
   RangeControl,
   SelectControl,
 } from "../playground";
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { motion } from "framer-motion";
 
 type TransformOrigin = "center" | "left" | "right" | "top" | "bottom";
@@ -72699,7 +72699,7 @@ export default Logo;
 
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 interface AspectRatioProps extends React.HTMLAttributes<HTMLDivElement> {
   ratio?: number;
@@ -72770,7 +72770,7 @@ export const Large: Story = {
 
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
 
 const Avatar = React.forwardRef<
@@ -72928,7 +72928,7 @@ export const Disabled: Story = {
 `````typescript
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { cva, type VariantProps } from "class-variance-authority";
 
 const buttonVariants = cva(
@@ -73143,7 +73143,7 @@ export const WithoutFooter: Story = {
 `````typescript
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 const Card = React.forwardRef<
   HTMLDivElement,
@@ -73228,7 +73228,7 @@ export {
 
 ## File: src/shared/components/skeleton.tsx
 `````typescript
-import { cn } from "@/shared/lib/utils"
+import { cn } from "@/design-system/cn"
 
 function Skeleton({
   className,
@@ -73251,7 +73251,7 @@ export { Skeleton }
 
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 
 interface TooltipProps {
@@ -73367,7 +73367,7 @@ export default SkoolIcon;
 
 ## File: src/shared/layout/container.tsx
 `````typescript
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 interface ContainerProps extends React.ComponentProps<"div"> {
   className?: string;
@@ -73520,7 +73520,7 @@ export default function Header() {
 
 ## File: src/shared/layout/section.tsx
 `````typescript
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 interface SectionProps extends React.ComponentProps<"div"> {
   backgroundColor?: string;
@@ -74659,7 +74659,7 @@ import type { Metadata } from "next";
 import { Inter as FontSans } from "next/font/google"
 import "./globals.css";
 
-import { cn } from "@/shared/lib/utils"
+import { cn } from "@/design-system/cn"
 
 const fontSans = FontSans({
   subsets: ["latin"],
@@ -79950,7 +79950,7 @@ export function CraftListPage({ crafts }: CraftListPageProps) {
 // src/components/playground/controls/ButtonControl.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { ButtonControlProps } from "../types";
 
@@ -79989,7 +79989,7 @@ export function ButtonControl({
 // src/components/playground/controls/dual-range-control.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { DualRangeControlProps } from "../types";
 
@@ -80112,7 +80112,7 @@ export { SelectControl } from "./select-control";
 // src/components/playground/controls/RangeControl.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { RangeControlProps } from "../types";
 
@@ -80173,7 +80173,7 @@ export function RangeControl({
 // src/components/playground/controls/SelectControl.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { SelectControlProps } from "../types";
 
@@ -80303,7 +80303,7 @@ export * from "./controls";
 // src/components/playground/PlaygroundCanvas.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundCanvasProps } from "./types";
 
@@ -80337,7 +80337,7 @@ export function PlaygroundCanvas({
 // src/components/playground/PlaygroundCode.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundCodeProps } from "./types";
 
@@ -80367,7 +80367,7 @@ export function PlaygroundCode({
 ``````typescript
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundControlsProps } from "./types";
 
@@ -80384,7 +80384,7 @@ export function PlaygroundControls({
 // src/components/playground/Playground.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundProps } from "./types";
 
@@ -81402,7 +81402,7 @@ import {
   PlaygroundControls,
   SelectControl,
 } from "../playground";
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 type TransformOrigin =
   | "top left"
@@ -82171,7 +82171,7 @@ import {
   RangeControl,
   SelectControl,
 } from "../playground";
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { motion } from "framer-motion";
 
 type TransformOrigin = "center" | "left" | "right" | "top" | "bottom";
@@ -83069,7 +83069,7 @@ export default Logo;
 
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 interface AspectRatioProps extends React.HTMLAttributes<HTMLDivElement> {
   ratio?: number;
@@ -83140,7 +83140,7 @@ export const Large: Story = {
 
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
 
 const Avatar = React.forwardRef<
@@ -83298,7 +83298,7 @@ export const Disabled: Story = {
 ``````typescript
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { cva, type VariantProps } from "class-variance-authority";
 
 const buttonVariants = cva(
@@ -83513,7 +83513,7 @@ export const WithoutFooter: Story = {
 ``````typescript
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 const Card = React.forwardRef<
   HTMLDivElement,
@@ -83598,7 +83598,7 @@ export {
 
 ## File: src/shared/components/skeleton.tsx
 ``````typescript
-import { cn } from "@/shared/lib/utils"
+import { cn } from "@/design-system/cn"
 
 function Skeleton({
   className,
@@ -83621,7 +83621,7 @@ export { Skeleton }
 
 import * as React from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 
 interface TooltipProps {
@@ -83737,7 +83737,7 @@ export default SkoolIcon;
 
 ## File: src/shared/layout/container.tsx
 ``````typescript
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 interface ContainerProps extends React.ComponentProps<"div"> {
   className?: string;
@@ -83754,7 +83754,7 @@ export default Container;
 
 ## File: src/shared/layout/section.tsx
 ``````typescript
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 interface SectionProps extends React.ComponentProps<"div"> {
   backgroundColor?: string;
@@ -85462,7 +85462,7 @@ import type { Metadata } from "next";
 import { Inter as FontSans } from "next/font/google"
 import "./globals.css";
 
-import { cn } from "@/shared/lib/utils"
+import { cn } from "@/design-system/cn"
 
 const fontSans = FontSans({
   subsets: ["latin"],

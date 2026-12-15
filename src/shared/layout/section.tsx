@@ -1,4 +1,4 @@
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 interface SectionProps extends React.ComponentProps<"div"> {
   backgroundColor?: string;

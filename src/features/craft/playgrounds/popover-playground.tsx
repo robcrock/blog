@@ -11,7 +11,7 @@ import {
   PlaygroundControls,
   SelectControl,
 } from "../playground";
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 type TransformOrigin =
   | "top left"

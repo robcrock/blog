@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 

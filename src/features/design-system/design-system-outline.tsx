@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { usePathname } from "next/navigation";
 
 import { designSystemPages } from "./catalog";
