@@ -1,7 +1,7 @@
 // src/components/playground/PlaygroundCanvas.tsx
 "use client";
 
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { PlaygroundCanvasProps } from "./types";
 

@@ -1,4 +1,4 @@
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 
 import { fontFamilies, fontWeights, textSizes, trackingSteps } from "./tokens";
 import { typographyUsage, UsageNotes } from "./usage-notes";

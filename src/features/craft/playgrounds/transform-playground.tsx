@@ -11,7 +11,7 @@ import {
   RangeControl,
   SelectControl,
 } from "../playground";
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/design-system/cn";
 import { motion, useMotionValue } from "framer-motion";
 
 type TransformOrigin = "center" | "left" | "right" | "top" | "bottom";
