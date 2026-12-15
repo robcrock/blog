@@ -1,4 +1,4 @@
-import { Card } from "@/shared/components/card";
+import { Card } from "@/design-system/components/card";
 import type { Project } from "@/shared/lib/constants";
 import { ArrowRight } from "lucide-react";
 import { Link } from "next-view-transitions";

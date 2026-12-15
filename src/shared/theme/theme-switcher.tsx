@@ -3,7 +3,7 @@
 import { LucideMoon, LucideSun } from "lucide-react";
 import { useTheme } from "next-themes";
 
-import { Button } from "@/shared/components/button";
+import { Button } from "@/design-system/components/button";
 
 const ThemeSwitcher = () => {
   const { resolvedTheme, setTheme } = useTheme();

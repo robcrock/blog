@@ -1,4 +1,4 @@
-import { Card } from "@/shared/components/card";
+import { Card } from "@/design-system/components/card";
 
 import { cardInteractions } from "./tokens";
 import { cardUsage, UsageNotes } from "./usage-notes";

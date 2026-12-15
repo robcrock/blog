@@ -1,6 +1,6 @@
 "use client";
 
-import { AspectRatio } from "@/shared/components/aspect-ratio";
+import { AspectRatio } from "@/design-system/components/aspect-ratio";
 import Image from "next/image";
 
 interface PostImageProps {

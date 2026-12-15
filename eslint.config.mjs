@@ -21,12 +21,23 @@ const eslintConfig = defineConfig([
     plugins: { "design-system": outtrue },
     settings: {
       "design-system": {
-        primitives: "src/shared/components",
+        primitives: "src/design-system/components",
       },
     },
     rules: {
       ...outtrue.configs.base.rules,
       "design-system/no-raw-values": "error",
+      "design-system/one-way-imports": [
+        "error",
+        {
+          layers: [
+            "src/design-system",
+            "src/shared",
+            "src/features",
+            "src/app",
+          ],
+        },
+      ],
     },
   },
   {
