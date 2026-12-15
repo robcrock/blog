@@ -9,7 +9,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import Logo from "@/shared/brand/logo";
-import { Button } from "@/shared/components/button";
+import { Button } from "@/design-system/components/button";
 import { ThemeSwitcher } from "@/shared/theme/theme-switcher";
 
 export default function Header() {

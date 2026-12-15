@@ -1,6 +1,6 @@
 ## Where the design system lives
 
-Source of truth. Edit only here. `src/design-system/tokens.css` holds the tokens. `src/shared/components` holds the primitives the app imports. `src/features/design-system` is the `/design-system` docs app: specimens, token modules, usage notes, drift tests, and `export.ts`. That feature documents the system. Primitives do not live there.
+Source of truth. Edit only here. `src/design-system/tokens.css` holds the tokens. `src/design-system/components` holds the primitives the app imports. `src/features/design-system` is the `/design-system` docs app: specimens, token modules, usage notes, drift tests, and `export.ts`. That feature documents the system. Primitives do not live there.
 
 Storybook is the private workbench for building and testing components in isolation: stories, `@storybook/addon-vitest`, `@storybook/addon-a11y`, and `@storybook/addon-mcp`.
 
@@ -10,15 +10,15 @@ The public home is read-only views generated from that source: `/design-system`,
 
 ## Design system
 
-UI that the app renders lives in `src/shared` and `src/features`.
+UI that the app renders lives in `src/design-system`, `src/shared`, and `src/features`.
 
 Read `src/COMPONENTS.md` before building or choosing a component.
 Read the `design-system` skill before building any UI.
 
-- Not a shared look pasted onto `Button` `className`. Add the `variant` in `src/shared/components/button.tsx`.
+- Not a shared look pasted onto `Button` `className`. Add the `variant` in `src/design-system/components/button.tsx`.
 - Not a hex color in `src/shared`. Use a color from `src/design-system/tokens.css`.
-- A file in `src/shared` does not import `src/features`.
-- `pnpm lint` enforces `design-system/one-way-imports`, `design-system/layout-only-classname`, and `design-system/no-raw-values` as errors. Primitives are `src/shared/components`.
+- Layers, lowest first, are `src/design-system`, `src/shared`, `src/features`, and `src/app`. A file imports only from its own layer or a lower one.
+- `pnpm lint` enforces `design-system/one-way-imports`, `design-system/layout-only-classname`, and `design-system/no-raw-values` as errors. Primitives are `src/design-system/components`.
 
 <!-- BEGIN:storybook-skills -->
 <!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->

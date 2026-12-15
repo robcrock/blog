@@ -1,5 +1,5 @@
 import Container from "@/shared/layout/container";
-import { Card } from "@/shared/components/card";
+import { Card } from "@/design-system/components/card";
 import type { Craft } from "contentlayer/generated";
 import { format } from "date-fns";
 import { ArrowUpRight } from "lucide-react";

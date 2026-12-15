@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { cn } from "@/design-system/cn";
-import { Button } from "@/shared/components/button";
+import { Button } from "@/design-system/components/button";
 
 import { easeOutQuart, fadeInUp } from "./tokens";
 

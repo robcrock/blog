@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 
-import { Button } from "@/shared/components/button";
+import { Button } from "@/design-system/components/button";
 import { Check, Copy } from "lucide-react";
 
 const TransformerCopyButton = () => {

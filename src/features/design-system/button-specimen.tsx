@@ -1,4 +1,4 @@
-import { Button } from "@/shared/components/button";
+import { Button } from "@/design-system/components/button";
 import { ArrowUpRight } from "lucide-react";
 
 import { buttonSizeNames, buttonVariantNames } from "./tokens";

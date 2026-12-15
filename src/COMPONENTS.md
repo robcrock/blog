@@ -13,15 +13,15 @@ React components the Next.js app imports. Storybook-only files are not in this l
 
 ## Actions
 
-- Button: header, footer, and hero icon links, the theme toggle, and the MDX copy control. `variant` is `default`, `destructive`, `outline`, `secondary`, `ghost`, or `link`. `size` is `default`, `sm`, `lg`, or `icon`. Use `next/link` for a text navigation link. Use `ButtonControl` inside a craft playground. Pass `render={<Link href="..." />}` from `next/link` for an icon link. `@/shared/components/button`
+- Button: header, footer, and hero icon links, the theme toggle, and the MDX copy control. `variant` is `default`, `destructive`, `outline`, `secondary`, `ghost`, or `link`. `size` is `default`, `sm`, `lg`, or `icon`. Use `next/link` for a text navigation link. Use `ButtonControl` inside a craft playground. Pass `render={<Link href="..." />}` from `next/link` for an icon link. `@/design-system/components/button`
 - ButtonControl: a labeled `<button>` in a playground. `variant` is `primary` or `secondary`. Use `Button` outside a playground. `@/features/craft/playground`
 - TransformerCopyButton: copies the nearest `pre` in an MDX code block. `src/mdx-components.tsx` renders it from `pre`. `@/features/posts/transformer-copy-button`
 
 ## Layout
 
 - Container: `mx-auto max-w-7xl` around posts, craft, lab, and projects pages. `src/app/layout.tsx` sets `max-w-6xl` on `<body>`, and `Header` uses its own `max-w-6xl` bar. Use `Container` for a new page of that kind. `@/shared/layout/container`
-- Card: rounded `bg-card` surface. `interaction` is `none`, `hover`, or `hoverShadow`. Craft cards use `hover`. `ProjectCard` uses `hoverShadow`. Both pass children. The file also exports `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, and `CardFooter`. No page imports those parts. Use `ProjectCard` for a project. Use the posts-index `next/link` row for a post. `@/shared/components/card`
-- AspectRatio: a `relative w-full` div with an `aspectRatio` style. Default `ratio` is `16 / 9`. `PostImage` sets `ratio={16 / 9}`. Use `aspect-video` on `ProjectCard`, which does not use this component. `@/shared/components/aspect-ratio`
+- Card: rounded `bg-card` surface. `interaction` is `none`, `hover`, or `hoverShadow`. Craft cards use `hover`. `ProjectCard` uses `hoverShadow`. Both pass children. The file also exports `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, and `CardFooter`. No page imports those parts. Use `ProjectCard` for a project. Use the posts-index `next/link` row for a post. `@/design-system/components/card`
+- AspectRatio: a `relative w-full` div with an `aspectRatio` style. Default `ratio` is `16 / 9`. `PostImage` sets `ratio={16 / 9}`. Use `aspect-video` on `ProjectCard`, which does not use this component. `@/design-system/components/aspect-ratio`
 - ProjectCard: a project image, title, description, and tags inside `Card`. The image frame is `aspect-video` with `next/image` `fill`. The link is `Link` from `next-view-transitions`. Use `Card` for a craft card. Use `PostImage` for an MDX image. `@/features/projects/project-card`
 
 ## Home

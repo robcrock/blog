@@ -31,7 +31,7 @@ function cvaKeys(source: string, group: string): string[] {
 
 it("matches the button variants and sizes in button.tsx", () => {
   const source = readFileSync(
-    path.join(here, "../../shared/components/button.tsx"),
+    path.join(here, "../../design-system/components/button.tsx"),
     "utf8"
   );
 
@@ -41,7 +41,7 @@ it("matches the button variants and sizes in button.tsx", () => {
 
 it("matches the card interactions in card.tsx", () => {
   const source = readFileSync(
-    path.join(here, "../../shared/components/card.tsx"),
+    path.join(here, "../../design-system/components/card.tsx"),
     "utf8"
   );
 

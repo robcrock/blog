@@ -9,17 +9,17 @@ Read `src/COMPONENTS.md` before you add a component or decide one does not exist
 
 ## Structure
 
-Route files in `src/app` render modules from `src/features/home`, `src/features/posts`, `src/features/craft`, `src/features/lab`, and `src/features/projects`. Shared UI is in `src/shared/components`, `src/shared/layout`, `src/shared/brand`, and `src/shared/theme`.
+Route files in `src/app` render modules from `src/features/home`, `src/features/posts`, `src/features/craft`, `src/features/lab`, and `src/features/projects`. Primitives live in `src/design-system/components`. Site chrome is in `src/shared/layout`, `src/shared/brand`, and `src/shared/theme`.
 
-Imports go from `src/app` and `src/features` into `src/shared`. A file in `src/shared` does not import `src/features` or `src/app`.
+A file imports only from its own layer or a lower one. Layers, lowest first: `src/design-system`, `src/shared`, `src/features`, `src/app`.
 
 `SandboxFrame` stays in `src/features/lab`. `src/app/projects/[slug]/page.tsx` imports it. `MDXContent` stays in `src/features/posts`. `src/features/craft/pages/craft-detail-page.tsx` imports it.
 
-These shared files have no importer in `src/app` or `src/features`.
+These files have no importer in `src/app` or `src/features`.
 
-- `src/shared/components/avatar.tsx` is imported by `src/shared/components/avatar.stories.tsx` only.
-- `src/shared/components/skeleton.tsx` has no importer.
-- `src/shared/components/tooltip.tsx` has no importer.
+- `src/design-system/components/avatar.tsx` is imported by `src/design-system/components/avatar.stories.tsx` only.
+- `src/design-system/components/skeleton.tsx` has no importer.
+- `src/design-system/components/tooltip.tsx` has no importer.
 - `src/shared/layout/section.tsx` has no importer.
 
 ## Conventions
@@ -28,13 +28,13 @@ Component files are kebab-case. Exports are PascalCase.
 
 `Container`, `Header`, `Footer`, `Logo`, `PostImage`, and `TransformerCopyButton` are default exports. `Button`, `Card`, `AspectRatio`, `ThemeProvider`, and `ThemeSwitcher` are named exports. `src/features/home/index.ts` exports `HeroSection`, `LabSection`, `CraftSection`, and `ProjectSection`. The function in `src/features/home/sections/project-section.tsx` is named `ProjectsSection`.
 
-`Button` in `src/shared/components/button.tsx` types `variant` and `size` with `cva`. `variant` is `default`, `destructive`, `outline`, `secondary`, `ghost`, or `link`. `size` is `default`, `sm`, `lg`, or `icon`. Add a variant in that file.
+`Button` in `src/design-system/components/button.tsx` types `variant` and `size` with `cva`. `variant` is `default`, `destructive`, `outline`, `secondary`, `ghost`, or `link`. `size` is `default`, `sm`, `lg`, or `icon`. Add a variant in that file.
 
 `className` is merged with `cn` from `@/design-system/cn`. On `Button`, color, height, padding, and shadow come from `variant` and `size`. Call sites also pass `className` for placement. `TransformerCopyButton` passes `absolute top-3 right-4 group`. `Card` `interaction` is `none`, `hover`, or `hoverShadow`. Craft cards use `hover`. Project cards use `hoverShadow` and pass `group/card` for placement.
 
 Color tokens are HSL channels on `:root` and `.dark` in `src/design-system/tokens.css`. `@theme inline` maps them to Tailwind colors `background`, `foreground`, `primary`, `primary-foreground`, `link`, `secondary`, `secondary-foreground`, `destructive`, `destructive-foreground`, `muted`, `muted-foreground`, `accent`, `accent-foreground`, `popover`, `popover-foreground`, `card`, `card-foreground`, `border`, `input`, and `ring`. `--radius` is `0.25rem`. `--radius-lg`, `--radius-md`, and `--radius-sm` derive from it. `src/app/layout.tsx` sets `GeistSans` and `GeistMono` on `<html>`, which expose `--font-geist-sans` and `--font-geist-mono`. This file does not define a numbered gray scale. Spacing uses Tailwind's default scale. Type uses Tailwind's default scale. `text-xs` (12px) is the minimum. `--text-display` is `84px` with line-height `1` in the `@theme` block, for the home hero name at `xl` only.
 
-`Card` exports `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, and `CardFooter` from `src/shared/components/card.tsx`. Pages import `Card` and pass children. `src/shared/components/card.stories.tsx` assembles every part. The story footer uses two raw `<button>` elements. A new action uses `Button`.
+`Card` exports `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, and `CardFooter` from `src/design-system/components/card.tsx`. Pages import `Card` and pass children. `src/design-system/components/card.stories.tsx` assembles every part. The story footer uses two raw `<button>` elements. A new action uses `Button`.
 
 ```tsx
 <Card className="w-[380px]">
@@ -102,7 +102,7 @@ MDX tags are the keys of the object in `src/mdx-components.tsx`. `MDXContent` pa
 - Not arbitrary `text-[Npx]`. Use the type scale (`text-xs` minimum, `text-display` for the hero).
 - Not a second button for the header, footer, hero, theme switch, or MDX copy control. Use `Button`. Exception: `ButtonControl` and the lab exhibits render their own `<button>`.
 - Not a text navigation link built as `Button`. Use `next/link`. An icon link that should look like `Button` passes `render={<Link href="..." />}` from `next/link`. `ProjectCard` and `ExhibitTile` use `Link` from `next-view-transitions`.
-- Not a hex color or a `text-gray-*` class on a component in `src/shared`. Use a color from the `@theme inline` list in `src/design-system/tokens.css`, such as `bg-primary` or `text-muted-foreground`. Exception: `src/mdx-components.tsx`, `src/features/craft/playground/playground-code.tsx`, and the rehype and Shiki rules in `src/app/globals.css` use gray palette classes and hex.
+- Not a hex color or a `text-gray-*` class on a component in `src/design-system/components`. Use a color from the `@theme inline` list in `src/design-system/tokens.css`, such as `bg-primary` or `text-muted-foreground`. Exception: `src/mdx-components.tsx`, `src/features/craft/playground/playground-code.tsx`, and the rehype and Shiki rules in `src/app/globals.css` use gray palette classes and hex.
 - Not `text-primary` for inline text. Use `text-link`. `primary` stays the fill for buttons and other primary surfaces.
 - Not a raw color in a craft playground. Use a `--color-playground-*` token from `src/app/globals.css`. Those tokens are for craft playgrounds only.
 - Not string concatenation for class names. Use `cn` from `@/design-system/cn`.
@@ -125,5 +125,5 @@ MDX tags are the keys of the object in `src/mdx-components.tsx`. `MDXContent` pa
 - Tokens and theme variables: `src/design-system/tokens.css`
 - Playground palette: `--color-playground-*` on `html` in `src/app/globals.css`. Craft playgrounds only. Not in `@theme`.
 - Class joiner: `cn` in `src/design-system/cn.ts`
-- Lint: `eslint.config.mjs` runs `pnpm lint`. `outtrue` registers as `design-system` with primitives `src/shared/components`. Enforced: `design-system/one-way-imports` (error), `design-system/layout-only-classname` (error), `design-system/no-raw-values` (error). That block ignores `**/*.stories.tsx` and `src/features/lab/generated/**`. `no-raw-values` is off for `src/features/lab/exhibits/**`. `pnpm lint:systomic` is a report-only systomic dry run (`.oxlintrc.json` and `stylelint.config.mjs`) and is not in CI. `biome.json` sets no lint rules.
+- Lint: `eslint.config.mjs` runs `pnpm lint`. `outtrue` registers as `design-system` with primitives `src/design-system/components`. `design-system/one-way-imports` layers, lowest first, are `src/design-system`, `src/shared`, `src/features`, and `src/app`. Enforced: `design-system/one-way-imports` (error), `design-system/layout-only-classname` (error), `design-system/no-raw-values` (error). That block ignores `**/*.stories.tsx` and `src/features/lab/generated/**`. `no-raw-values` is off for `src/features/lab/exhibits/**`. `pnpm lint:systomic` is a report-only systomic dry run (`.oxlintrc.json` and `stylelint.config.mjs`) and is not in CI. `biome.json` sets no lint rules.
 - This skill is copied at `.agents/skills/design-system/SKILL.md` and `.claude/skills/design-system/SKILL.md`. Edit both.
