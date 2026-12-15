@@ -101,18 +101,18 @@ export function ClampedNormalizePlayground() {
 
             {/* ── Left column: MAX INPUT (top) ── */}
             <text x={LX} y={46} textAnchor="middle" fill={dim} fontSize={9} fontFamily="monospace" letterSpacing={2}>MAX INPUT</text>
-            <text x={LX} y={72} textAnchor="middle" fill={val} fontSize={18} fontFamily="monospace" fontWeight="bold">{maxInput}</text>
+            <text x={LX} y={72} textAnchor="middle" fill={val} fontSize={18} fontFamily="monospace" fontWeight="bold" className="tabular-nums">{maxInput}</text>
 
             {/* ── Left column: MIN INPUT (bottom) ── */}
-            <text x={LX} y={BY + 26} textAnchor="middle" fill={val} fontSize={18} fontFamily="monospace" fontWeight="bold">{minInput}</text>
+            <text x={LX} y={BY + 26} textAnchor="middle" fill={val} fontSize={18} fontFamily="monospace" fontWeight="bold" className="tabular-nums">{minInput}</text>
             <text x={LX} y={BY + 46} textAnchor="middle" fill={dim} fontSize={9} fontFamily="monospace" letterSpacing={2}>MIN INPUT</text>
 
             {/* ── Right column: MAX OUTPUT (top) ── */}
             <text x={RX} y={46} textAnchor="middle" fill={dim} fontSize={9} fontFamily="monospace" letterSpacing={2}>MAX OUTPUT</text>
-            <text x={RX} y={72} textAnchor="middle" fill={val} fontSize={18} fontFamily="monospace" fontWeight="bold">{maxOutput.toFixed(1)}</text>
+            <text x={RX} y={72} textAnchor="middle" fill={val} fontSize={18} fontFamily="monospace" fontWeight="bold" className="tabular-nums">{maxOutput.toFixed(1)}</text>
 
             {/* ── Right column: MIN OUTPUT (bottom) ── */}
-            <text x={RX} y={BY + 26} textAnchor="middle" fill={val} fontSize={18} fontFamily="monospace" fontWeight="bold">{minOutput.toFixed(1)}</text>
+            <text x={RX} y={BY + 26} textAnchor="middle" fill={val} fontSize={18} fontFamily="monospace" fontWeight="bold" className="tabular-nums">{minOutput.toFixed(1)}</text>
             <text x={RX} y={BY + 46} textAnchor="middle" fill={dim} fontSize={9} fontFamily="monospace" letterSpacing={2}>MIN OUTPUT</text>
 
             {/* ── Boundary mapping lines (dashed, crossing) ── */}
@@ -135,7 +135,7 @@ export function ClampedNormalizePlayground() {
             {/* ── Current input dot + label ── */}
             <circle cx={LX} cy={curLY} r={6} fill={active} />
             {showInputLabel && (
-              <text x={LX - 14} y={curLY + 4} textAnchor="end" fill={active} fontSize={11} fontFamily="monospace" fontWeight="bold">
+              <text x={LX - 14} y={curLY + 4} textAnchor="end" fill={active} fontSize={11} fontFamily="monospace" fontWeight="bold" className="tabular-nums">
                 {safeInput}
               </text>
             )}
@@ -143,7 +143,7 @@ export function ClampedNormalizePlayground() {
             {/* ── Current output dot + label ── */}
             <circle cx={RX} cy={curRY} r={6} fill={active} />
             {showOutputLabel && (
-              <text x={RX + 14} y={curRY + 4} textAnchor="start" fill={active} fontSize={11} fontFamily="monospace" fontWeight="bold">
+              <text x={RX + 14} y={curRY + 4} textAnchor="start" fill={active} fontSize={11} fontFamily="monospace" fontWeight="bold" className="tabular-nums">
                 {output.toFixed(1)}
               </text>
             )}

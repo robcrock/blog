@@ -125,7 +125,7 @@ const mdxComponents = {
     return (
       <div className="overflow-hidden relative w-full rounded-lg">
         <pre
-          className="overflow-x-auto p-4 text-sm md:text-base"
+          className="overflow-x-auto scrollbar-thin scrollbar-thumb-muted-foreground scrollbar-track-transparent p-4 text-sm md:text-base"
           data-raw-code={typeof rawCode === "string" ? rawCode : ""}
           {...props}
         >

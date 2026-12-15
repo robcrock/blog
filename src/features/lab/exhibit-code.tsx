@@ -94,7 +94,7 @@ export function ExhibitCode({ files }: ExhibitCodeProps) {
       {/* Highlighted source (build-time Shiki output) */}
       <div
         role="tabpanel"
-        className="lab-code max-h-128 overflow-auto"
+        className="lab-code max-h-128 overflow-auto scrollbar-thin scrollbar-thumb-muted-foreground scrollbar-track-transparent"
         // Shiki output is generated at build time from repo-owned sources
         dangerouslySetInnerHTML={{ __html: file.html }}
       />

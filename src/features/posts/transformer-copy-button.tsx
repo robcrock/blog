@@ -4,10 +4,21 @@ import { useRef, useState } from "react";
 
 import { Button } from "@/design-system/components/button";
 import { Check, Copy } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+
+/** Matches `--ease-out-quart` in `src/design-system/tokens.css`. */
+const EASE_OUT_QUART = [0.165, 0.84, 0.44, 1] as const;
 
 const TransformerCopyButton = () => {
   const [copied, setCopied] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const reduceMotion = useReducedMotion();
+  const iconTransition = reduceMotion
+    ? { duration: 0 }
+    : { duration: 0.2, ease: EASE_OUT_QUART };
+  const iconHidden = reduceMotion
+    ? { opacity: 1, scale: 1 }
+    : { opacity: 0, scale: 0.95 };
 
   const copy = async () => {
     if (!buttonRef.current) return;
@@ -51,11 +62,33 @@ const TransformerCopyButton = () => {
       className="absolute top-3 right-4 group"
       aria-label={copied ? "Copied!" : "Copy code"}
     >
-      {copied ? (
-        <Check className="w-4 h-4 text-white" />
-      ) : (
-        <Copy className="w-4 h-4 transition-colors text-primary group-hover:text-white" />
-      )}
+      <span className="relative inline-flex h-4 w-4">
+        <AnimatePresence initial={false}>
+          {copied ? (
+            <motion.span
+              key="check"
+              className="absolute inset-0 inline-flex"
+              initial={iconHidden}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={iconHidden}
+              transition={iconTransition}
+            >
+              <Check className="w-4 h-4 text-white" />
+            </motion.span>
+          ) : (
+            <motion.span
+              key="copy"
+              className="absolute inset-0 inline-flex"
+              initial={iconHidden}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={iconHidden}
+              transition={iconTransition}
+            >
+              <Copy className="w-4 h-4 transition-colors text-primary group-hover:text-white" />
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </span>
     </Button>
   );
 };

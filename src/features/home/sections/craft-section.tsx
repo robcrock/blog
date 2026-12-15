@@ -58,7 +58,7 @@ export default function CraftSection() {
                         src={craft.poster}
                         alt=""
                         aria-hidden="true"
-                        className="object-cover absolute inset-0 w-full h-full blur-xl scale-110"
+                        className="object-cover absolute inset-0 w-full h-full blur-lg scale-110"
                       />
                     )}
                     {/* Actual video with dual-format sources */}
