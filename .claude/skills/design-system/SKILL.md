@@ -104,7 +104,7 @@ MDX tags are the keys of the object in `src/mdx-components.tsx`. `MDXContent` pa
 - Not a text navigation link built as `Button`. Use `next/link`. An icon link that should look like `Button` passes `render={<Link href="..." />}` from `next/link`. `ProjectCard` and `ExhibitTile` use `Link` from `next-view-transitions`.
 - Not a hex color or a `text-gray-*` class on a component in `src/design-system/components`. Use a color from the `@theme inline` list in `src/design-system/tokens.css`, such as `bg-primary` or `text-muted-foreground`. Exception: `src/mdx-components.tsx`, `src/features/craft/playground/playground-code.tsx`, and the rehype and Shiki rules in `src/app/globals.css` use gray palette classes and hex.
 - Not `text-primary` for inline text. Use `text-link`. `primary` stays the fill for buttons and other primary surfaces.
-- Not a raw color in a craft playground. Use a `--color-playground-*` token from `src/app/globals.css`. Those tokens are for craft playgrounds only.
+- Not a raw color in a craft playground. Use a `--color-playground-*` token from `src/features/craft/playground-tokens.css`. Those tokens are for craft playgrounds only.
 - Not string concatenation for class names. Use `cn` from `@/design-system/cn`.
 - Not `Section` from `@/shared/layout/section` for a page section. Home sections are a `<section>` in `src/features/home/sections`. `Section` has no importer. Its `backgroundColor` values `blue`, `blue-dark`, and `purple` use `bg-brand-blue-medium`, `bg-brand-blue-dark`, and `bg-brand-purple`, which `src/app/globals.css` does not define.
 - Not a new page-width wrapper. Use `Container` from `@/shared/layout/container` (`mx-auto max-w-7xl`). Exception: `src/app/layout.tsx` sets `max-w-6xl` on `<body>`, and `Header` uses its own `max-w-6xl` bar.
@@ -123,7 +123,7 @@ MDX tags are the keys of the object in `src/mdx-components.tsx`. `MDXContent` pa
 
 - Index: `src/COMPONENTS.md`
 - Tokens and theme variables: `src/design-system/tokens.css`
-- Playground palette: `--color-playground-*` on `html` in `src/app/globals.css`. Craft playgrounds only. Not in `@theme`.
+- Playground palette: `--color-playground-*` on `html` in `src/features/craft/playground-tokens.css`. Craft playgrounds only. Not in `@theme`. `src/app/globals.css` imports that file.
 - Class joiner: `cn` in `src/design-system/cn.ts`
 - Lint: `eslint.config.mjs` runs `pnpm lint`. `outtrue` registers as `design-system` with primitives `src/design-system/components`. `design-system/one-way-imports` layers, lowest first, are `src/design-system`, `src/shared`, `src/features`, and `src/app`. Enforced: `design-system/one-way-imports` (error), `design-system/layout-only-classname` (error), `design-system/no-raw-values` (error). That block ignores `**/*.stories.tsx` and `src/features/lab/generated/**`. `no-raw-values` is off for `src/features/lab/exhibits/**`. `pnpm lint:systomic` is a report-only systomic dry run (`.oxlintrc.json` and `stylelint.config.mjs`) and is not in CI. `biome.json` sets no lint rules.
 - This skill is copied at `.agents/skills/design-system/SKILL.md` and `.claude/skills/design-system/SKILL.md`. Edit both.
