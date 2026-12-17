@@ -28,7 +28,7 @@ Component files are kebab-case. Exports are PascalCase.
 
 `Container`, `Header`, `Footer`, `Logo`, `PostImage`, and `TransformerCopyButton` are default exports. `Button`, `Card`, `AspectRatio`, `ThemeProvider`, and `ThemeSwitcher` are named exports. `src/features/home/index.ts` exports `HeroSection`, `LabSection`, `CraftSection`, and `ProjectSection`. The function in `src/features/home/sections/project-section.tsx` is named `ProjectsSection`.
 
-`Button` in `src/design-system/components/button.tsx` types `variant` and `size` with `cva`. `variant` is `default`, `destructive`, `outline`, `secondary`, `ghost`, or `link`. `size` is `default`, `sm`, `lg`, or `icon`. Add a variant in that file.
+`Button` in `src/design-system/components/button.tsx` types `variant` and `size` with `cva`. `variant` is `default`, `destructive`, `outline`, `secondary`, `ghost`, or `link`. `size` is `default`, `sm`, `lg`, `icon`, or `icon-lg`. `icon` is 36×36px with a 20px icon. `icon-lg` is 40×40px with a 24px icon. Add a variant in that file.
 
 `className` is merged with `cn` from `@/design-system/cn`. On `Button`, color, height, padding, and shadow come from `variant` and `size`. Call sites also pass `className` for placement. `TransformerCopyButton` passes `absolute top-3 right-4 group`. `Card` `interaction` is `none`, `hover`, or `hoverShadow`. Craft cards use `hover`. Project cards use `hoverShadow` and pass `group/card` for placement.
 

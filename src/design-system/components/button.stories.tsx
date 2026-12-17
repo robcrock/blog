@@ -1,3 +1,5 @@
+import { ArrowUpRight } from "lucide-react";
+
 import preview from "../../../.storybook/preview";
 import { Button } from "./button";
 
@@ -22,7 +24,7 @@ const meta = preview.meta({
     },
     size: {
       control: "select",
-      options: ["default", "sm", "lg", "icon"],
+      options: ["default", "sm", "lg", "icon", "icon-lg"],
     },
   },
 });
@@ -85,8 +87,17 @@ export const Large = meta.story({
 
 export const Icon = meta.story({
   args: {
-    children: "🚀",
+    children: <ArrowUpRight aria-hidden="true" size={20} className="size-5" />,
     size: "icon",
+    "aria-label": "Icon",
+  },
+});
+
+export const IconLarge = meta.story({
+  args: {
+    children: <ArrowUpRight aria-hidden="true" size={24} className="size-6" />,
+    size: "icon-lg",
+    "aria-label": "Icon large",
   },
 });
 

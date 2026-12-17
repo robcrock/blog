@@ -29,6 +29,9 @@ export const Default = meta.story({
     await expect(disabled).toBeDisabled();
     await expect(canvas.getByRole("button", { name: "Icon" })).toBeVisible();
     await expect(
+      canvas.getByRole("button", { name: "Icon large" })
+    ).toBeVisible();
+    await expect(
       canvas.getByRole("heading", { level: 3, name: "Variant" })
     ).toBeVisible();
     await expect(

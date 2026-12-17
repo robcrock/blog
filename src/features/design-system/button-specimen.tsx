@@ -31,17 +31,27 @@ export function ButtonSpecimen() {
         <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-6">
           {buttonSizeNames.map((size) => (
             <li key={size}>
-              <Button
-                type="button"
-                size={size}
-                aria-label={size === "icon" ? "Icon" : undefined}
-              >
-                {size === "icon" ? (
-                  <ArrowUpRight aria-hidden="true" className="size-4" />
-                ) : (
-                  "Button"
-                )}
-              </Button>
+              {size === "icon" ? (
+                <Button type="button" size="icon" aria-label="Icon">
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    size={20}
+                    className="size-5"
+                  />
+                </Button>
+              ) : size === "icon-lg" ? (
+                <Button type="button" size="icon-lg" aria-label="Icon large">
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    size={24}
+                    className="size-6"
+                  />
+                </Button>
+              ) : (
+                <Button type="button" size={size}>
+                  Button
+                </Button>
+              )}
               <Label name={size} />
             </li>
           ))}

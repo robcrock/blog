@@ -125,6 +125,12 @@ export const buttonVariantNames = [
   "link",
 ] as const;
 
-export const buttonSizeNames = ["default", "sm", "lg", "icon"] as const;
+export const buttonSizeNames = [
+  "default",
+  "sm",
+  "lg",
+  "icon",
+  "icon-lg",
+] as const;
 
 export const cardInteractions = ["none", "hover", "hoverShadow"] as const;

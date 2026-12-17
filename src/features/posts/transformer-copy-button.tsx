@@ -62,7 +62,7 @@ const TransformerCopyButton = () => {
       className="absolute top-3 right-4 group"
       aria-label={copied ? "Copied!" : "Copy code"}
     >
-      <span className="relative inline-flex h-4 w-4">
+      <span className="relative inline-flex size-5">
         <AnimatePresence initial={false}>
           {copied ? (
             <motion.span
@@ -73,7 +73,7 @@ const TransformerCopyButton = () => {
               exit={iconHidden}
               transition={iconTransition}
             >
-              <Check className="w-4 h-4 text-white" />
+              <Check size={20} className="size-5 text-white" />
             </motion.span>
           ) : (
             <motion.span
@@ -84,7 +84,10 @@ const TransformerCopyButton = () => {
               exit={iconHidden}
               transition={iconTransition}
             >
-              <Copy className="w-4 h-4 transition-colors text-primary group-hover:text-white" />
+              <Copy
+                size={20}
+                className="text-primary size-5 transition-colors group-hover:text-white"
+              />
             </motion.span>
           )}
         </AnimatePresence>
