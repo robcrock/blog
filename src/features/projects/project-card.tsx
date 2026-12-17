@@ -1,6 +1,6 @@
 import { Card } from "@/design-system/components/card";
 import type { Project } from "@/shared/lib/constants";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "next-view-transitions";
 import Image from "next/image";
 
@@ -35,7 +35,7 @@ export function ProjectCard({ project, headingLevel, id }: ProjectCardProps) {
             }}
           />
           <span className="bg-primary text-primary-foreground absolute top-3 right-3 rounded-full p-1.5 opacity-0 shadow-sm backdrop-blur-xs transition-opacity duration-200 ease-(--ease-out-quart) group-hover/project:opacity-100 group-focus-visible/project:opacity-100 motion-reduce:transition-none">
-            <ArrowRight aria-hidden className="size-4" />
+            <ArrowUpRight aria-hidden className="size-4" />
           </span>
         </div>
 
