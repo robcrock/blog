@@ -38,7 +38,7 @@ const HeroSection = () => {
             <Button
               key={href}
               variant="ghost"
-              size="icon"
+              size="icon-lg"
               render={<Link href={href} />}
             >
               {renderSocialIcon({ iconName: icon, size: 24 })}

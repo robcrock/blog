@@ -25,6 +25,7 @@ const buttonVariants = cva(
         sm: "h-8 px-3 text-xs",
         lg: "h-10 px-8 text-base",
         icon: "h-9 w-9",
+        "icon-lg": "h-10 w-10",
       },
     },
     defaultVariants: {
@@ -41,6 +42,16 @@ export interface ButtonProps
   render?: React.ReactElement;
 }
 
+/**
+ * `size="icon"` takes a 20px icon. `size="icon-lg"` takes a 24px icon.
+ * Call sites may place the button (`placement`) and mark it `group` for
+ * `group-hover` on the icon. Color, height, and padding stay on `variant` and `size`.
+ *
+ * @systomic-icons when:size=icon size=20
+ * @systomic-icons when:size=icon-lg size=24
+ * @systomic-allow className placement group
+ * @systomic-allow style none
+ */
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, render, children, tabIndex, ...props }, ref) => {
     const buttonClassName = cn(buttonVariants({ variant, size, className }));

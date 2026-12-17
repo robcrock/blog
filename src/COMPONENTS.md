@@ -13,7 +13,7 @@ React components the Next.js app imports. Storybook-only files are not in this l
 
 ## Actions
 
-- Button: header, footer, and hero icon links, the theme toggle, and the MDX copy control. `variant` is `default`, `destructive`, `outline`, `secondary`, `ghost`, or `link`. `size` is `default`, `sm`, `lg`, or `icon`. Use `next/link` for a text navigation link. Use `ButtonControl` inside a craft playground. Pass `render={<Link href="..." />}` from `next/link` for an icon link. `@/design-system/components/button`
+- Button: header, footer, and hero icon links, the theme toggle, and the MDX copy control. `variant` is `default`, `destructive`, `outline`, `secondary`, `ghost`, or `link`. `size` is `default`, `sm`, `lg`, `icon`, or `icon-lg`. `icon` is 36×36px with a 20px icon. `icon-lg` is 40×40px with a 24px icon. Use `next/link` for a text navigation link. Use `ButtonControl` inside a craft playground. Pass `render={<Link href="..." />}` from `next/link` for an icon link. `@/design-system/components/button`
 - ButtonControl: a labeled `<button>` in a playground. `variant` is `primary` or `secondary`. Use `Button` outside a playground. `@/features/craft/playground`
 - TransformerCopyButton: copies the nearest `pre` in an MDX code block. `src/mdx-components.tsx` renders it from `pre`. `@/features/posts/transformer-copy-button`
 

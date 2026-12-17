@@ -21,9 +21,9 @@ function cvaKeys(source: string, group: string): string[] {
   );
   const keys: string[] = [];
   for (const match of block.matchAll(
-    /(?:^|\n)\s*([A-Za-z_][A-Za-z0-9_]*)\s*:/g
+    /(?:^|\n)\s*(?:"([A-Za-z_][A-Za-z0-9_-]*)"|([A-Za-z_][A-Za-z0-9_]*))\s*:/g
   )) {
-    const key = match[1];
+    const key = match[1] ?? match[2];
     if (key) keys.push(key);
   }
   return keys;

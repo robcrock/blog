@@ -15,8 +15,14 @@ const ThemeSwitcher = () => {
       variant="ghost"
       aria-label="Toggle theme"
     >
-      <LucideMoon className="w-4 h-4 transition-all scale-100 rotate-0 dark:-rotate-90 dark:scale-0" />
-      <LucideSun className="absolute w-4 h-4 transition-transform scale-0 rotate-90 dark:rotate-0 dark:scale-100" />
+      <LucideMoon
+        size={20}
+        className="size-5 scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90"
+      />
+      <LucideSun
+        size={20}
+        className="absolute size-5 scale-0 rotate-90 transition-transform dark:scale-100 dark:rotate-0"
+      />
       <span className="sr-only">Toggle theme</span>
     </Button>
   );
