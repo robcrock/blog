@@ -2,6 +2,7 @@
 
 import { ProjectCard } from "@/features/projects/project-card";
 import { NAVIGATION_ITEMS, PROJECTS } from "@/shared/lib/constants";
+import { ArrowRight } from "lucide-react";
 import { Link } from "next-view-transitions";
 
 const DISPLAY_COUNT = 6;
@@ -27,9 +28,10 @@ export default function ProjectsSection() {
         {projectsNavItem.page && (
           <Link
             href={projectsNavItem.page}
-            className="text-sm font-medium whitespace-nowrap transition-colors text-muted-foreground hover:text-link"
+            className="flex items-center gap-1 whitespace-nowrap text-sm font-medium text-muted-foreground transition-colors hover:text-link"
           >
             See all
+            <ArrowRight aria-hidden className="size-4" />
           </Link>
         )}
       </div>
