@@ -50,7 +50,7 @@ Element tags `h1`, `h2`, `h3`, `p`, `a`, `ul`, `ol`, `li`, `blockquote`, `code`,
 
 Import the shell and controls from `@/features/craft/playground`. Import a finished demo from `@/features/craft/playgrounds`.
 
-Playground colors are `--color-playground-*` on `html` in `src/app/globals.css`. Craft playgrounds only. `design-system/no-raw-values` is an error. `src/features/lab/exhibits/**` is exempt, because those colors recreate another product.
+Playground colors are `--color-playground-*` on `html` in `src/features/craft/playground-tokens.css`. Craft playgrounds only. `design-system/no-raw-values` is an error. `src/features/lab/exhibits/**` is exempt, because those colors recreate another product.
 
 - Playground: bordered demo shell with `title`, `description`, and `children`. `@/features/craft/playground`
 - PlaygroundCanvas: the demo stage. `backgroundPattern` is `dots`, `grid`, or `none`. `@/features/craft/playground`
