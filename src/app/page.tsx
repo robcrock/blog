@@ -14,9 +14,9 @@ export default function Home() {
   return (
     <>
       <HeroSection />
-      <LabSection />
       <CraftSection />
       <ProjectSection />
+      <LabSection />
     </>
   );
 }
