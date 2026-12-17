@@ -31,7 +31,7 @@ export function PopoverOriginExhibit() {
       <div
         key={replayKey}
         aria-hidden
-        className="w-40 rounded border border-border bg-popover p-3 shadow-subtle animate-[popoverIn_200ms_cubic-bezier(0.165,0.84,0.44,1)] motion-reduce:animate-none"
+        className="w-40 rounded border border-border bg-popover p-3 shadow-subtle animate-[popoverIn_600ms_cubic-bezier(0.165,0.84,0.44,1)] motion-reduce:animate-none"
         style={{ transformOrigin: origin }}
       >
         <div className="mb-2.5 h-2 w-1/2 rounded-sm bg-foreground/20" />
