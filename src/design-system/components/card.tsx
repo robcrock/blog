@@ -21,6 +21,16 @@ const cardVariants = cva(
   }
 );
 
+/**
+ * Call sites may set width (`w-*`) and mark the card `group` or `group/<name>`
+ * so a descendant can use `group-hover`. Project cards pass `group/card`.
+ * The image story passes `overflow-hidden` so a full-bleed image clips to the
+ * radius; `hover` and `hoverShadow` already include that clip.
+ * Color, radius, border, and shadow stay on the component. `style` is not accepted.
+ *
+ * @systomic-allow className w-* group group/* overflow-hidden
+ * @systomic-allow style none
+ */
 const Card = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof cardVariants>
@@ -80,6 +90,13 @@ const CardContent = React.forwardRef<
 ));
 CardContent.displayName = "CardContent";
 
+/**
+ * Call sites may set `gap-*` between footer actions. Padding stays on the
+ * component. `style` is not accepted.
+ *
+ * @systomic-allow className gap-*
+ * @systomic-allow style none
+ */
 const CardFooter = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
