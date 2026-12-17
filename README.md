@@ -36,7 +36,7 @@ Create `content/posts/<slug>.mdx` with that frontmatter. Then run `pnpm dev`, `p
 
 ## Theme
 
-Dark mode follows the system setting. `ThemeProvider` in `src/shared/theme/theme-provider.tsx` sets `defaultTheme` to `system` and sets `enableSystem`. The header control `ThemeSwitcher` switches between light and dark. Its accessible name is **Toggle theme**.
+The site defaults to light mode. `ThemeProvider` in `src/shared/theme/theme-provider.tsx` sets `defaultTheme` to `light` and sets `enableSystem` to false. The header control `ThemeSwitcher` switches between light and dark and stores that choice. Its accessible name is **Toggle theme**.
 
 ## Agent skills
 

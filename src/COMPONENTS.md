@@ -7,7 +7,7 @@ React components the Next.js app imports. Storybook-only files are not in this l
 - Header: fixed site header with the logo, social icon buttons, and `ThemeSwitcher`. `@/shared/layout/header`
 - Footer: a Design system link and social icon buttons on a top border. `@/shared/layout/footer`
 - Logo: the header mark. Use this for the site mark. `@/shared/brand/logo`
-- ThemeProvider: `next-themes` with `attribute="class"`, `defaultTheme="system"`, and `enableSystem`. Mounted in `src/app/layout.tsx`. `@/shared/theme/theme-provider`
+- ThemeProvider: `next-themes` with `attribute="class"`, `defaultTheme="light"`, and `enableSystem={false}`. Mounted in `src/app/layout.tsx`. `@/shared/theme/theme-provider`
 - ThemeSwitcher: the only theme toggle. Its accessible name is `Toggle theme`. `@/shared/theme/theme-switcher`
 - renderSocialIcon: the LinkedIn, GitHub, X, and email icons for `SOCIAL_LINKS`. Use this for those four icons. `@/shared/lib/social-icons`
 
