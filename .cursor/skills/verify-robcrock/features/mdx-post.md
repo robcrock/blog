@@ -28,4 +28,4 @@ Preconditions:
 
 - The CLI does not click Copy code. The proof that the control exists is the button in the accessibility tree. Do not claim the clipboard changed unless you watched it outside this CLI.
 - Every highlighted fence gets a button named Copy code, then Copied! after a successful click. The word `copy` on a fence does not mount that button.
-- This post is the code-block sample. Other posts can omit a fence. Do not point this recipe at a different slug and call the same check passed.
+- This post is the code-block sample. The other published post also has fences and Copy code buttons. Do not point this recipe at a different slug and call the same check passed.
