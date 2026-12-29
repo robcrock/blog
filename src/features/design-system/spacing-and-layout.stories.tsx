@@ -13,7 +13,15 @@ const meta = preview.meta({
 
 export const Default = meta.story({
   play: async ({ canvas }) => {
-    for (const name of ["Scale", "Width", "Breakpoint", "Gutter", "Header"]) {
+    for (const name of [
+      "Usage",
+      "Scale",
+      "Exception",
+      "Width",
+      "Breakpoint",
+      "Gutter",
+      "Header",
+    ]) {
       await expect(
         canvas.getByRole("heading", { level: 3, name })
       ).toBeVisible();
@@ -21,5 +29,7 @@ export const Default = meta.story({
     await expect(
       canvas.getByText(`${spacingUnit.name} ${spacingUnit.label}`)
     ).toBeVisible();
+    await expect(canvas.getByText("20 5rem · 80px")).toBeVisible();
+    await expect(canvas.getByText("0 0px reset")).toBeVisible();
   },
 });

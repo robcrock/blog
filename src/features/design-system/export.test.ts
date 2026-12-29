@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { spacingExceptions } from "@/design-system/spacing";
 import { SITE_URL } from "@/shared/lib/constants";
 import { expect, it } from "vitest";
 
@@ -22,6 +23,7 @@ import {
   buttonUsage,
   cardUsage,
   colorUsage,
+  spacingUsage,
   typographyUsage,
 } from "./usage-notes";
 
@@ -82,12 +84,15 @@ it("includes every contrast pair and marks each one AA for normal text", () => {
 
 it("includes the spacing and layout fields", () => {
   expect(tokens.spacingAndLayout.spacingScale).toEqual(spacingScale);
+  expect(tokens.spacingAndLayout.spacingExceptions).toEqual(spacingExceptions);
   expect(tokens.spacingAndLayout.contentWidths).toEqual(contentWidths);
   expect(tokens.spacingAndLayout.readingMeasure).toEqual(readingMeasure);
   expect(tokens.spacingAndLayout.breakpoints).toEqual(breakpoints);
   expect(tokens.spacingAndLayout.pageGutter).toEqual(pageGutter);
   expect(tokens.spacingAndLayout.headerSpacers).toEqual(headerSpacers);
-  expect(tokens.spacingAndLayout.spacingScale.length).toBeGreaterThan(0);
+  expect(tokens.spacingAndLayout.spacingScale.map((step) => step.name)).toEqual(
+    ["0", "1", "2", "3", "4", "6", "8", "12", "16", "20"]
+  );
   expect(tokens.spacingAndLayout.contentWidths.length).toBeGreaterThan(0);
   expect(tokens.spacingAndLayout.breakpoints.length).toBeGreaterThan(0);
   expect(tokens.spacingAndLayout.headerSpacers.length).toBeGreaterThan(0);
@@ -115,11 +120,13 @@ it("includes the typography roles that exist", () => {
 it("includes the usage notes as plain text", () => {
   expect(tokens.usage.color).toEqual(colorUsage);
   expect(tokens.usage.typography).toEqual(typographyUsage);
+  expect(tokens.usage.spacing).toEqual(spacingUsage);
   expect(tokens.usage.button).toEqual(buttonUsage);
   expect(tokens.usage.card).toEqual(cardUsage);
   for (const note of [
     ...colorUsage,
     ...typographyUsage,
+    ...spacingUsage,
     ...buttonUsage,
     ...cardUsage,
   ]) {

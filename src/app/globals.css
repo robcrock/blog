@@ -206,7 +206,7 @@ code {
 
 .lab-code pre.shiki {
   margin: 0;
-  padding: 1rem 1.25rem;
+  padding: 1rem 1.5rem;
   overflow-x: auto;
   scrollbar-width: thin;
   scrollbar-color: hsl(var(--muted-foreground)) transparent;

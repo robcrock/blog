@@ -1,44 +1,18 @@
+import { spacingScaleSteps, spacingSteps } from "@/design-system/spacing";
 import defaultTheme from "tailwindcss/defaultTheme";
-
-type SpacingName = keyof typeof defaultTheme.spacing;
 
 const spacingWidthClass = {
   0: "w-0",
-  px: "w-px",
-  0.5: "w-0.5",
   1: "w-1",
-  1.5: "w-1.5",
   2: "w-2",
-  2.5: "w-2.5",
   3: "w-3",
-  3.5: "w-3.5",
   4: "w-4",
-  5: "w-5",
   6: "w-6",
-  7: "w-7",
   8: "w-8",
-  9: "w-9",
-  10: "w-10",
-  11: "w-11",
   12: "w-12",
-  14: "w-14",
   16: "w-16",
   20: "w-20",
-  24: "w-24",
-  28: "w-28",
-  32: "w-32",
-  36: "w-36",
-  40: "w-40",
-  44: "w-44",
-  48: "w-48",
-  52: "w-52",
-  56: "w-56",
-  60: "w-60",
-  64: "w-64",
-  72: "w-72",
-  80: "w-80",
-  96: "w-96",
-} as const satisfies Record<SpacingName, string>;
+} as const satisfies Record<(typeof spacingSteps)[number], string>;
 
 const spacingUnitRem = Number.parseFloat(defaultTheme.spacing[1]);
 
@@ -53,28 +27,25 @@ export function lengthForStep(step: number): string {
   return rem === 0 ? "0px" : `${rem}rem`;
 }
 
-function spacingRank(name: string): number {
-  if (name === "px") return 0.25;
-  return Number(name);
-}
-
 export const spacingUnit = {
   name: "--spacing",
   value: defaultTheme.spacing[1],
   label: withPx(defaultTheme.spacing[1]),
 } as const;
 
-export const spacingScale = (Object.keys(spacingWidthClass) as SpacingName[])
-  .sort((a, b) => spacingRank(String(a)) - spacingRank(String(b)))
-  .map((name) => {
-    const value = defaultTheme.spacing[name];
-    return {
-      name: String(name),
-      value,
-      label: withPx(value),
-      widthClass: spacingWidthClass[name],
-    };
-  });
+export const spacingScale = spacingSteps.map((step) => {
+  const name = String(step) as keyof typeof defaultTheme.spacing;
+  const value = defaultTheme.spacing[name];
+  return {
+    name: String(step),
+    value,
+    label: withPx(value),
+    widthClass: spacingWidthClass[step],
+    role: step === 0 ? "reset" : "step",
+  };
+});
+
+export { spacingScaleSteps, spacingSteps };
 
 const containerWidths = defaultTheme.maxWidth({
   theme(path) {

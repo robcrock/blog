@@ -55,7 +55,7 @@ export default async function ProjectPage({ params }: PageProps) {
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-border px-2.5 py-0.5 font-mono text-label uppercase text-muted-foreground"
+                className="rounded-full border border-border px-2 py-1 font-mono text-label uppercase text-muted-foreground"
               >
                 {tag}
               </span>
@@ -104,7 +104,7 @@ export default async function ProjectPage({ params }: PageProps) {
             href={project.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-link hover:decoration-link"
+            className="inline-flex items-center gap-2 font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-link hover:decoration-link"
           >
             <Github aria-hidden className="size-3.5" />
             View source on GitHub
@@ -125,7 +125,7 @@ export default async function ProjectPage({ params }: PageProps) {
             <span className="font-mono text-label uppercase text-muted-foreground">
               ← Previous
             </span>
-            <span className="text-ui mt-0.5 block truncate font-medium">
+            <span className="text-ui mt-1 block truncate font-medium">
               {prev.title}
             </span>
           </Link>
@@ -140,7 +140,7 @@ export default async function ProjectPage({ params }: PageProps) {
             <span className="font-mono text-label uppercase text-muted-foreground">
               Next →
             </span>
-            <span className="text-ui mt-0.5 block truncate font-medium">
+            <span className="text-ui mt-1 block truncate font-medium">
               {next.title}
             </span>
           </Link>

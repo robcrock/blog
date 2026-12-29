@@ -11,6 +11,11 @@ export const typographyUsage = [
   "Use bold for titles, medium for controls, and normal for body copy. Line height and tracking come from the role. Uppercase mono labels pick up wider tracking from the design system.",
 ] as const;
 
+export const spacingUsage = [
+  "Use 1, 2, 3, 4, 6, 8, 12, 16, or 20 for padding, margin, gap, and space. Use 0 to reset those values. Tailwind's other spacing utilities still compile.",
+  "Keep width, height, size, inset, and content widths off this list. Header spacer heights stay `h-17.5` and `md:h-21`.",
+  "Leave a documented exception when a value clears the fixed header, reserves a control's size, or belongs to a lab exhibit.",
+] as const;
 
 export const buttonUsage = [
   "Use ghost icon buttons for header, footer, and other icon controls, and outline for a secondary action such as replay.",
@@ -27,7 +32,7 @@ export const cardUsage = [
 export function UsageNotes({ notes }: { notes: readonly string[] }) {
   return (
     <div>
-      <h3 className="text-muted-foreground font-mono text-label">Usage</h3>
+      <h3 className="text-muted-foreground text-label font-mono">Usage</h3>
       <div className="text-ui mt-4 max-w-2xl space-y-2 text-pretty">
         {notes.map((note) => (
           <p key={note}>{note}</p>

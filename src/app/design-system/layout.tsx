@@ -10,7 +10,7 @@ export default function DesignSystemLayout({
   children: ReactNode;
 }) {
   return (
-    <div className="pt-8 pb-20 md:flex md:items-start md:justify-center md:gap-10">
+    <div className="pt-8 pb-20 md:flex md:items-start md:justify-center md:gap-8">
       <DesignSystemNav />
       <Container className="w-full max-w-2xl min-w-0 md:w-auto md:flex-1">
         {children}

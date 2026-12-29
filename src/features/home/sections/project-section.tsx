@@ -18,7 +18,7 @@ export default function ProjectsSection() {
   )!;
 
   return (
-    <section id={projectsNavItem.id} className="scroll-mt-18 mb-20">
+    <section id={projectsNavItem.id} className="scroll-mt-20 mb-20">
       {/* Section Header */}
       <div className="flex gap-4 items-center mb-2">
         <h2 className="text-lead whitespace-nowrap">
