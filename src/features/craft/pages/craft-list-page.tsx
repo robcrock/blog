@@ -85,7 +85,7 @@ export function CraftListPage({ crafts }: CraftListPageProps) {
                 )}
 
                 {/* Hover indicator */}
-                <div className="absolute right-3 top-3 rounded-full bg-primary p-1.5 text-primary-foreground opacity-0 shadow-sm backdrop-blur-xs transition-opacity group-hover:opacity-100">
+                <div className="absolute right-3 top-3 rounded-full bg-primary p-2 text-primary-foreground opacity-0 shadow-sm backdrop-blur-xs transition-opacity group-hover:opacity-100">
                   <ArrowUpRight className="w-4 h-4" />
                 </div>
               </div>
@@ -110,11 +110,11 @@ export function CraftListPage({ crafts }: CraftListPageProps) {
 
                 {/* Tags */}
                 {craft.tags && craft.tags.length > 0 && (
-                  <div className="mt-3 flex flex-wrap gap-1.5">
+                  <div className="mt-3 flex flex-wrap gap-2">
                     {craft.tags.slice(0, 3).map((tag) => (
                       <span
                         key={tag}
-                        className="rounded bg-muted px-2 py-0.5 text-label text-foreground"
+                        className="rounded bg-muted px-2 py-1 text-label text-foreground"
                       >
                         {tag}
                       </span>

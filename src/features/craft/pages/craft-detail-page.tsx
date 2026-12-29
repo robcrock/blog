@@ -37,11 +37,11 @@ export function CraftDetailPage({
             {craft.tags && craft.tags.length > 0 && (
               <>
                 <span>•</span>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-2">
                   {craft.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2 py-0.5 text-label rounded bg-muted text-foreground"
+                      className="px-2 py-1 text-label rounded bg-muted text-foreground"
                     >
                       {tag}
                     </span>

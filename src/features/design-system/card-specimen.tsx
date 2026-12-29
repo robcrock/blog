@@ -35,7 +35,7 @@ export function CardSpecimen() {
           return (
             <li key={interaction} className="min-w-0">
               <Card interaction={interaction} className="w-full">
-                <div className="space-y-1.5 p-4">
+                <div className="space-y-2 p-4">
                   <h3 className="text-foreground text-body font-bold">
                     {sample.title}
                   </h3>

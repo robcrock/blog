@@ -1,3 +1,4 @@
+import { spacingExceptions } from "@/design-system/spacing";
 import { SITE_URL } from "@/shared/lib/constants";
 
 import { designSystemPages } from "./catalog";
@@ -22,6 +23,7 @@ import {
   buttonUsage,
   cardUsage,
   colorUsage,
+  spacingUsage,
   typographyUsage,
 } from "./usage-notes";
 
@@ -134,6 +136,7 @@ export function buildDesignSystemTokens() {
     spacingAndLayout: {
       spacingUnit,
       spacingScale,
+      spacingExceptions,
       contentWidths,
       readingMeasure,
       breakpoints,
@@ -143,6 +146,7 @@ export function buildDesignSystemTokens() {
     usage: {
       color: colorUsage,
       typography: typographyUsage,
+      spacing: spacingUsage,
       button: buttonUsage,
       card: cardUsage,
     },

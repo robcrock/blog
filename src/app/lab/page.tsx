@@ -74,7 +74,7 @@ export default function LabPage() {
         })}
       </div>
 
-      <p className="text-ui mt-10 text-muted-foreground">
+      <p className="text-ui mt-12 text-muted-foreground">
         Several of these grew into long-form write-ups —{" "}
         <Link
           href="/craft"

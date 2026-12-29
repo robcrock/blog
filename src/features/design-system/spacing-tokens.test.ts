@@ -1,8 +1,14 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import {
+  isSpacingStep,
+  spacingExceptions,
+  spacingScaleSteps,
+  spacingSteps,
+} from "@/design-system/spacing";
 import defaultTheme from "tailwindcss/defaultTheme";
 import { expect, it } from "vitest";
 
@@ -103,20 +109,26 @@ it("matches the spacing scale to the Tailwind theme", () => {
   expect(spacingProps.filter((item) => item.name !== "--spacing")).toEqual([]);
   expect(spacingUnit.value).toBe(unit);
   expectLabel(spacingUnit.value, spacingUnit.label);
+  expect(tokens).not.toMatch(/--spacing(?:-[a-z0-9]+)?:\s*initial/);
+  expect(globals).not.toMatch(/--spacing(?:-[a-z0-9]+)?:\s*initial/);
 
-  expect(spacingScale.map((step) => step.name).sort()).toEqual(
-    Object.keys(defaultTheme.spacing).sort()
+  expect(spacingSteps).toEqual([0, 1, 2, 3, 4, 6, 8, 12, 16, 20]);
+  expect(spacingScaleSteps).toEqual([1, 2, 3, 4, 6, 8, 12, 16, 20]);
+  expect(spacingScale.map((step) => step.name)).toEqual(
+    spacingSteps.map(String)
+  );
+  expect(Object.keys(defaultTheme.spacing)).toEqual(
+    expect.arrayContaining(["0", "px", "0.5", "1.5", "5", "9", "10", "24"])
   );
 
   for (const step of spacingScale) {
     const themeValue =
       defaultTheme.spacing[step.name as keyof typeof defaultTheme.spacing];
     expect(step.value).toBe(themeValue);
-    expect(step.widthClass).toBe(
-      step.name === "px" ? "w-px" : `w-${step.name}`
-    );
-    if (step.name === "px") expect(step.value).toBe("1px");
-    else expect(step.value).toBe(expectedRem(Number(step.name), unit));
+    expect(step.widthClass).toBe(`w-${step.name}`);
+    expect(step.value).toBe(expectedRem(Number(step.name), unit));
+    expect(step.role).toBe(step.name === "0" ? "reset" : "step");
+    expect(isSpacingStep(step.name)).toBe(true);
     expectLabel(step.value, step.label);
   }
 });
@@ -239,4 +251,55 @@ it("matches page gutters and header spacers to the layout sources", () => {
     expect(item.value).toBe(expectedRem(step, unit));
     expectLabel(item.value, item.label);
   }
+});
+
+const spacingUtility =
+  /(?:^|[\s"'`])(-?(?:(?:sm|md|lg|xl|2xl):)*)((?:p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|ms|me|gap|gap-x|gap-y|space-x|space-y|scroll-m|scroll-mx|scroll-my|scroll-mt|scroll-mr|scroll-mb|scroll-ml)-(\d+(?:\.\d+)?))(?=[\s"'`]|$)/g;
+
+function walkSrc(dir: string, files: string[] = []): string[] {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const next = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkSrc(next, files);
+    else if (/\.(tsx|ts|css)$/.test(entry.name)) files.push(next);
+  }
+  return files;
+}
+
+it("keeps padding, margin, gap, and space on the documented scale", () => {
+  const allowedExceptions = new Set<string>(
+    spacingExceptions.map((exception) => exception.className)
+  );
+  const offenders: string[] = [];
+
+  for (const file of walkSrc(path.join(root, "src"))) {
+    const relative = path.relative(root, file);
+    if (relative === "src/design-system/spacing.ts") continue;
+    if (relative.startsWith("src/features/lab/exhibits/")) continue;
+    const lines = readFileSync(file, "utf8").split("\n");
+    lines.forEach((line, index) => {
+      const local = new RegExp(spacingUtility);
+      let match: RegExpExecArray | null;
+      while ((match = local.exec(line))) {
+        const className = `${match[1] ?? ""}${match[2]}`;
+        const value = match[3];
+        if (
+          !value ||
+          isSpacingStep(value) ||
+          allowedExceptions.has(className)
+        ) {
+          continue;
+        }
+        offenders.push(`${relative}:${index + 1} ${className}`);
+      }
+    });
+  }
+
+  expect(offenders).toEqual([]);
+  expect(read("src/shared/layout/header.tsx")).toContain("pr-9");
+  expect(read("src/features/home/sections/hero-section.tsx")).toContain(
+    "md:pt-44"
+  );
+  expect(
+    read("src/features/design-system/design-system-document.tsx")
+  ).toContain("scroll-mt-28");
 });

@@ -288,7 +288,7 @@ export function InteractiveDotGridPlayground() {
               <button
                 key={name}
                 onClick={() => applyPreset(name)}
-                className="rounded-full border border-border px-3 py-1.5 text-label font-medium text-muted-foreground transition-colors duration-200 hover:bg-muted hover:text-foreground"
+                className="rounded-full border border-border px-3 py-2 text-label font-medium text-muted-foreground transition-colors duration-200 hover:bg-muted hover:text-foreground"
               >
                 {name}
               </button>

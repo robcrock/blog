@@ -28,7 +28,7 @@ export function ExhibitTile({ exhibit }: ExhibitTileProps) {
       {/* Catalog plate */}
       <div className="flex grow items-start justify-between gap-4 border-t border-border p-4">
         <div className="min-w-0">
-          <div className="flex items-baseline gap-2.5">
+          <div className="flex items-baseline gap-2">
             <span className="font-mono text-label text-muted-foreground tabular-nums">
               {number}
             </span>
@@ -51,7 +51,7 @@ export function ExhibitTile({ exhibit }: ExhibitTileProps) {
         </div>
 
         {hint && (
-          <span className="shrink-0 pt-0.5 font-mono text-label uppercase text-muted-foreground">
+          <span className="shrink-0 pt-1 font-mono text-label uppercase text-muted-foreground">
             {hint}
           </span>
         )}

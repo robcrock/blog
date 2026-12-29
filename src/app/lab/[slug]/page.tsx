@@ -93,7 +93,7 @@ export default async function ExhibitPage({ params }: PageProps) {
 
       {/* Source code */}
       {files.length > 0 && (
-        <section aria-label="Source code" className="mt-10">
+        <section aria-label="Source code" className="mt-12">
           <div className="mb-4 flex items-baseline gap-4">
             <h2 className="text-lead font-medium">Source</h2>
             <div className="h-px flex-1 self-center bg-border" />
@@ -110,7 +110,7 @@ export default async function ExhibitPage({ params }: PageProps) {
           This study grew into a long-form write-up —{" "}
           <Link
             href={exhibit.essayHref}
-            className="inline-flex items-center gap-0.5 font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-link hover:decoration-link"
+            className="inline-flex items-center gap-1 font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-link hover:decoration-link"
           >
             read the essay
             <ArrowUpRight aria-hidden className="size-3.5" />
@@ -132,7 +132,7 @@ export default async function ExhibitPage({ params }: PageProps) {
             <span className="font-mono text-label uppercase text-muted-foreground">
               ← {prev.number}
             </span>
-            <span className="text-ui mt-0.5 block truncate font-medium">
+            <span className="text-ui mt-1 block truncate font-medium">
               {prev.title}
             </span>
           </Link>
@@ -147,7 +147,7 @@ export default async function ExhibitPage({ params }: PageProps) {
             <span className="font-mono text-label uppercase text-muted-foreground">
               {next.number} →
             </span>
-            <span className="text-ui mt-0.5 block truncate font-medium">
+            <span className="text-ui mt-1 block truncate font-medium">
               {next.title}
             </span>
           </Link>

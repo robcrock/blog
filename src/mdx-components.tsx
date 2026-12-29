@@ -141,7 +141,7 @@ const mdxComponents = {
     if (isInline) {
       return (
         <code
-          className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-ui dark:bg-gray-800"
+          className="rounded bg-gray-100 px-2 py-1 font-mono text-ui dark:bg-gray-800"
           {...props}
         />
       );

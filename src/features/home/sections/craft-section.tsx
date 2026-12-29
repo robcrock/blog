@@ -18,7 +18,7 @@ export default function CraftSection() {
   }
 
   return (
-    <section id="craft" className="mb-20 scroll-mt-18">
+    <section id="craft" className="mb-20 scroll-mt-20">
       {/* Section Header */}
       <div className="flex gap-4 items-center mb-2">
         <h2 className="text-lead whitespace-nowrap">CRAFT</h2>
@@ -93,7 +93,7 @@ export default function CraftSection() {
                 )}
 
                 {/* Hover indicator */}
-                <div className="absolute right-3 top-3 rounded-full bg-primary p-1.5 text-primary-foreground opacity-0 shadow-sm backdrop-blur-xs transition-opacity group-hover:opacity-100">
+                <div className="absolute right-3 top-3 rounded-full bg-primary p-2 text-primary-foreground opacity-0 shadow-sm backdrop-blur-xs transition-opacity group-hover:opacity-100">
                   <ArrowUpRight className="h-4 w-4" />
                 </div>
               </div>

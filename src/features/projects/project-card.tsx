@@ -34,13 +34,13 @@ export function ProjectCard({ project, headingLevel, id }: ProjectCardProps) {
               viewTransitionName: `projects-canvas-${project.slug}`,
             }}
           />
-          <span className="bg-primary text-primary-foreground absolute top-3 right-3 rounded-full p-1.5 opacity-0 shadow-sm backdrop-blur-xs transition-opacity duration-200 ease-(--ease-out-quart) group-hover/project:opacity-100 group-focus-visible/project:opacity-100 motion-reduce:transition-none">
+          <span className="bg-primary text-primary-foreground absolute top-3 right-3 rounded-full p-2 opacity-0 shadow-sm backdrop-blur-xs transition-opacity duration-200 ease-(--ease-out-quart) group-hover/project:opacity-100 group-focus-visible/project:opacity-100 motion-reduce:transition-none">
             <ArrowUpRight aria-hidden className="size-4" />
           </span>
         </div>
 
         <div className="space-y-3 p-4">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Heading className="text-body font-bold text-foreground">
               {project.title}
             </Heading>
@@ -49,7 +49,7 @@ export function ProjectCard({ project, headingLevel, id }: ProjectCardProps) {
             </p>
           </div>
 
-          <ul aria-label="Technologies" className="flex flex-wrap gap-1.5">
+          <ul aria-label="Technologies" className="flex flex-wrap gap-2">
             {project.tags.map((tag) => (
               <li
                 key={tag}
