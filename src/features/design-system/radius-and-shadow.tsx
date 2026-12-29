@@ -30,7 +30,7 @@ export function RadiusAndShadow() {
             <li key={token.name}>
               <div
                 aria-hidden="true"
-                className={cn("bg-popover h-16 w-40", token.className)}
+                className={cn("bg-card h-16 w-40", token.className)}
               />
               <p className="text-muted-foreground mt-2 font-mono text-xs">
                 <span className="block">{token.name}</span>

@@ -114,7 +114,7 @@ export function CraftListPage({ crafts }: CraftListPageProps) {
                     {craft.tags.slice(0, 3).map((tag) => (
                       <span
                         key={tag}
-                        className="rounded bg-secondary px-2 py-0.5 text-xs text-secondary-foreground"
+                        className="rounded bg-muted px-2 py-0.5 text-xs text-foreground"
                       >
                         {tag}
                       </span>

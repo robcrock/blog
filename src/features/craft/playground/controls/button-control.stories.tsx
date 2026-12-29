@@ -32,7 +32,7 @@ export const Secondary = meta.story({
   },
   play: async ({ canvas, userEvent }) => {
     const button = canvas.getByRole("button", { name: "Reset" });
-    await expect(button).toHaveClass("focus-visible:ring-secondary");
+    await expect(button).toHaveClass("focus-visible:ring-primary");
     await userEvent.tab();
     await expect(button).toHaveFocus();
   },

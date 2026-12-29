@@ -41,7 +41,7 @@ export function CraftDetailPage({
                   {craft.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2 py-0.5 text-xs rounded bg-secondary text-secondary-foreground"
+                      className="px-2 py-0.5 text-xs rounded bg-muted text-foreground"
                     >
                       {tag}
                     </span>
