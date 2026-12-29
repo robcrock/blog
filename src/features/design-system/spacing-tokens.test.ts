@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 
 import {
   isSpacingStep,
+  scaleGroupExemptions,
   spacingExceptions,
   spacingScaleSteps,
   spacingSteps,
@@ -131,6 +132,10 @@ it("matches the spacing scale to the Tailwind theme", () => {
     expect(isSpacingStep(step.name)).toBe(true);
     expectLabel(step.value, step.label);
   }
+
+  expect(isSpacingStep("")).toBe(false);
+  expect(isSpacingStep("0")).toBe(true);
+  expect(isSpacingStep(0)).toBe(true);
 });
 
 it("matches breakpoints to the Tailwind theme", () => {
@@ -274,7 +279,10 @@ it("keeps padding, margin, gap, and space on the documented scale", () => {
   for (const file of walkSrc(path.join(root, "src"))) {
     const relative = path.relative(root, file);
     if (relative === "src/design-system/spacing.ts") continue;
-    if (relative.startsWith("src/features/lab/exhibits/")) continue;
+    if (/\.test\.(ts|tsx)$/.test(relative)) continue;
+    if (scaleGroupExemptions.some((group) => relative.startsWith(group.path))) {
+      continue;
+    }
     const lines = readFileSync(file, "utf8").split("\n");
     lines.forEach((line, index) => {
       const local = new RegExp(spacingUtility);

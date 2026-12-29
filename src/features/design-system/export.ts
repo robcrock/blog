@@ -1,4 +1,7 @@
-import { spacingExceptions } from "@/design-system/spacing";
+import {
+  scaleGroupExemptions,
+  spacingExceptions,
+} from "@/design-system/spacing";
 import { SITE_URL } from "@/shared/lib/constants";
 
 import { designSystemPages } from "./catalog";
@@ -137,6 +140,7 @@ export function buildDesignSystemTokens() {
       spacingUnit,
       spacingScale,
       spacingExceptions,
+      scaleGroupExemptions,
       contentWidths,
       readingMeasure,
       breakpoints,

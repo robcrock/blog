@@ -7,7 +7,7 @@
     "build": "contentlayer2 build && next build",
     "start": "next start",
     "lint": "eslint .",
-    "lint:systomic": "node scripts/lint-systomic.mjs && stylelint --config stylelint.config.mjs \"src/**/*.css\"",
+    "lint:systomic": "node scripts/lint-systomic.mjs && stylelint --config stylelint.config.mjs \"src/**/*.css\" && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/lint-scale.mjs",
     "check": "vp check",
     "contentlayer": "contentlayer2 build",
     "storybook": "storybook dev -p 6006",
