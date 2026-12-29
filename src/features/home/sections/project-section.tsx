@@ -21,14 +21,14 @@ export default function ProjectsSection() {
     <section id={projectsNavItem.id} className="scroll-mt-18 mb-20">
       {/* Section Header */}
       <div className="flex gap-4 items-center mb-2">
-        <h2 className="text-lg whitespace-nowrap">
+        <h2 className="text-lead whitespace-nowrap">
           {projectsNavItem.label}
         </h2>
         <div className="flex-1 h-px bg-border" />
         {projectsNavItem.page && (
           <Link
             href={projectsNavItem.page}
-            className="flex items-center gap-1 whitespace-nowrap text-sm font-medium text-muted-foreground transition-colors hover:text-link"
+            className="flex items-center gap-1 whitespace-nowrap text-ui font-medium text-muted-foreground transition-colors hover:text-link"
           >
             See all
             <ArrowRight aria-hidden className="size-4" />
@@ -37,7 +37,7 @@ export default function ProjectsSection() {
       </div>
 
       {/* Section Description */}
-      <p className="mb-6 text-sm text-muted-foreground">
+      <p className="text-ui mb-6 text-muted-foreground">
         Pixel perfect execution of Frontend Mentor challenges.
       </p>
 

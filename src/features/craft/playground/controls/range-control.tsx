@@ -24,12 +24,12 @@ export function RangeControl({
       <div className="flex items-center justify-between">
         <label
           htmlFor={inputId}
-          className="text-sm font-medium text-foreground"
+          className="text-ui font-medium text-foreground"
         >
           {label}
         </label>
         {showValue && (
-          <span className="font-mono text-sm tabular-nums text-muted-foreground">
+          <span className="font-mono text-ui tabular-nums text-muted-foreground">
             {value}
             {unit}
           </span>

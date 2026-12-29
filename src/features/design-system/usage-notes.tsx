@@ -6,10 +6,11 @@ export const colorUsage = [
 ] as const;
 
 export const typographyUsage = [
-  "Use bold, tightly tracked type for page titles, and the display size only for the home name on a large screen.",
-  "Use semibold for card and list titles, and muted text for descriptions.",
-  "Keep the smallest size for labels and tags, and start reading text at the next size up.",
+  "Use display only for the home hero name. Use title for a page h1, and heading for section titles, the header name, and project or lab detail h1s.",
+  "Use subheading when a heading must stay smaller than a section title, such as an MDX h3. Use lead for intros and card titles, body for reading text, ui for controls, and label for tags.",
+  "Use bold for titles, medium for controls, and normal for body copy. Line height and tracking come from the role. Uppercase mono labels pick up wider tracking from the design system.",
 ] as const;
+
 
 export const buttonUsage = [
   "Use ghost icon buttons for header, footer, and other icon controls, and outline for a secondary action such as replay.",
@@ -26,8 +27,8 @@ export const cardUsage = [
 export function UsageNotes({ notes }: { notes: readonly string[] }) {
   return (
     <div>
-      <h3 className="text-muted-foreground font-mono text-xs">Usage</h3>
-      <div className="mt-4 max-w-2xl space-y-2 text-sm leading-relaxed text-pretty">
+      <h3 className="text-muted-foreground font-mono text-label">Usage</h3>
+      <div className="text-ui mt-4 max-w-2xl space-y-2 text-pretty">
         {notes.map((note) => (
           <p key={note}>{note}</p>
         ))}

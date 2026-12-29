@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { designSystemPages } from "./catalog";
 
 const linkClass =
-  "rounded text-sm font-medium transition-colors duration-200 hover:text-link focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary";
+  "rounded text-ui font-medium transition-colors duration-200 hover:text-link focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary";
 
 export function DesignSystemNav() {
   const pathname = usePathname();

@@ -17,14 +17,14 @@ export function CraftListPage({ crafts }: CraftListPageProps) {
       <header className="mb-8">
         <Link
           href="/#craft"
-          className="inline-flex gap-2 items-center mb-6 text-sm font-medium transition-colors text-muted-foreground hover:text-link"
+          className="inline-flex gap-2 items-center mb-6 text-ui font-medium transition-colors text-muted-foreground hover:text-link"
         >
           ← Back to home
         </Link>
-        <h1 className="mb-4 text-4xl font-bold tracking-tighter sm:text-5xl">
+        <h1 className="text-title mb-4 font-bold">
           Craft
         </h1>
-        <p className="max-w-2xl text-lg text-muted-foreground">
+        <p className="text-lead max-w-2xl text-muted-foreground">
           Interactive experiments exploring the invisible details that make
           interfaces feel right. Each piece includes a live demo and a deep-dive
           into the how and why.
@@ -78,7 +78,7 @@ export function CraftListPage({ crafts }: CraftListPageProps) {
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(hsl(var(--muted-foreground)/0.1)_1px,transparent_1px)] bg-size-[20px_20px]">
-                    <span className="text-4xl font-bold text-muted-foreground/20">
+                    <span className="text-title font-bold text-muted-foreground/20">
                       {craft.title.charAt(0)}
                     </span>
                   </div>
@@ -93,18 +93,18 @@ export function CraftListPage({ crafts }: CraftListPageProps) {
               {/* Content */}
               <div className="p-4">
                 <div className="flex justify-between items-center mb-2">
-                  <h2 className="text-lg font-semibold transition-colors group-hover:text-link">
+                  <h2 className="text-lead font-bold transition-colors group-hover:text-link">
                     {craft.title}
                   </h2>
                   <time
                     dateTime={craft.date}
-                    className="text-sm text-muted-foreground"
+                    className="text-ui text-muted-foreground"
                   >
                     {format(new Date(craft.date), "MMM yyyy")}
                   </time>
                 </div>
 
-                <p className="text-sm line-clamp-2 text-muted-foreground">
+                <p className="text-ui line-clamp-2 text-muted-foreground">
                   {craft.description}
                 </p>
 
@@ -114,7 +114,7 @@ export function CraftListPage({ crafts }: CraftListPageProps) {
                     {craft.tags.slice(0, 3).map((tag) => (
                       <span
                         key={tag}
-                        className="rounded bg-muted px-2 py-0.5 text-xs text-foreground"
+                        className="rounded bg-muted px-2 py-0.5 text-label text-foreground"
                       >
                         {tag}
                       </span>

@@ -69,11 +69,11 @@ export default function Header() {
             </div>
 
             <div className="flex flex-col justify-center items-start min-w-0 shrink-0">
-              <h1 className="self-start text-2xl font-bold tracking-tighter whitespace-nowrap md:text-3xl lg:text-4xl">
+              <h1 className="text-heading self-start font-bold whitespace-nowrap">
                 Robert Crocker
               </h1>
 
-              <p className="text-sm text-muted-foreground md:text-base">
+              <p className="text-ui text-muted-foreground">
                 Craft obsessed developer who designs.
               </p>
             </div>

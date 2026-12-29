@@ -21,11 +21,11 @@ export default function CraftSection() {
     <section id="craft" className="mb-20 scroll-mt-18">
       {/* Section Header */}
       <div className="flex gap-4 items-center mb-2">
-        <h2 className="text-lg whitespace-nowrap">CRAFT</h2>
+        <h2 className="text-lead whitespace-nowrap">CRAFT</h2>
         <div className="flex-1 h-px bg-border" />
         <Link
           href="/craft"
-          className="flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-link"
+          className="flex items-center gap-1 text-ui font-medium text-muted-foreground transition-colors hover:text-link"
         >
           See all
           <ArrowRight className="size-4" />
@@ -33,7 +33,7 @@ export default function CraftSection() {
       </div>
 
       {/* Section Description */}
-      <p className="mb-6 text-sm text-muted-foreground">
+      <p className="text-ui mb-6 text-muted-foreground">
         Essays on how something was built and why.
       </p>
 
@@ -86,7 +86,7 @@ export default function CraftSection() {
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(hsl(var(--muted-foreground)/0.1)_1px,transparent_1px)] bg-size-[20px_20px]">
-                    <span className="text-4xl font-bold text-muted-foreground/20">
+                    <span className="text-title font-bold text-muted-foreground/20">
                       {craft.title.charAt(0)}
                     </span>
                   </div>
@@ -101,18 +101,18 @@ export default function CraftSection() {
               {/* Content */}
               <div className="p-4">
                 <div className="flex justify-between items-center mb-2">
-                  <h3 className="font-semibold transition-colors group-hover:text-link">
+                  <h3 className="text-body font-bold transition-colors group-hover:text-link">
                     {craft.title}
                   </h3>
                   <time
                     dateTime={craft.date}
-                    className="text-sm text-muted-foreground"
+                    className="text-ui text-muted-foreground"
                   >
                     {format(new Date(craft.date), "MMM yyyy")}
                   </time>
                 </div>
 
-                <p className="text-sm line-clamp-2 text-muted-foreground">
+                <p className="text-ui line-clamp-2 text-muted-foreground">
                   {craft.description}
                 </p>
               </div>

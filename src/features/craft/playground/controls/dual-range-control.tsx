@@ -69,10 +69,10 @@ export function DualRangeControl({
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <span id={labelId} className="text-sm font-medium text-foreground">
+        <span id={labelId} className="text-ui font-medium text-foreground">
           {label}
         </span>
-        <span className="font-mono text-sm tabular-nums text-muted-foreground">
+        <span className="font-mono text-ui tabular-nums text-muted-foreground">
           {formatValue(minValue)}
           {unit} – {formatValue(maxValue)}
           {unit}

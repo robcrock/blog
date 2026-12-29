@@ -11,7 +11,7 @@ import { designSystemPages } from "./catalog";
 const ACTIVATION_LINE = 112;
 
 const linkClass =
-  "block rounded text-sm transition-colors duration-200 hover:text-link focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary";
+  "block rounded text-ui transition-colors duration-200 hover:text-link focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary";
 
 function activeSection(ids: readonly string[]) {
   const atBottom =
@@ -76,7 +76,7 @@ export function DesignSystemOutline() {
       aria-label="On this page"
       className="sticky top-24 hidden w-44 shrink-0 self-start lg:block"
     >
-      <p className="text-muted-foreground text-xs font-medium">On this page</p>
+      <p className="text-muted-foreground text-label font-medium">On this page</p>
       <ul className="mt-3 flex flex-col gap-2">
         {sections.map((section) => {
           const active = section.id === activeId;

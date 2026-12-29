@@ -22,14 +22,14 @@ export default function ProjectsPage() {
       <header className="mb-8">
         <Link
           href="/#projects"
-          className="inline-flex gap-2 items-center mb-6 text-sm font-medium transition-colors text-muted-foreground hover:text-link"
+          className="inline-flex gap-2 items-center mb-6 text-ui font-medium transition-colors text-muted-foreground hover:text-link"
         >
           ← Back to home
         </Link>
-        <h1 className="mb-4 text-4xl font-bold tracking-tighter sm:text-5xl">
+        <h1 className="text-title mb-4 font-bold">
           Work
         </h1>
-        <p className="max-w-2xl text-lg text-muted-foreground">
+        <p className="text-lead max-w-2xl text-muted-foreground">
           Pixel-perfect solutions to Frontend Mentor challenges, built with care
           and attention to detail.
         </p>

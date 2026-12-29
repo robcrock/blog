@@ -31,7 +31,7 @@ export function Motion() {
   return (
     <div className="flex flex-col gap-8">
       <div>
-        <h3 className="text-muted-foreground font-mono text-xs">Easing</h3>
+        <h3 className="text-muted-foreground font-mono text-label">Easing</h3>
         <div className="bg-muted mt-4 h-14 w-64 overflow-hidden rounded-md">
           <div
             aria-hidden="true"
@@ -53,14 +53,14 @@ export function Motion() {
         >
           Replay
         </Button>
-        <p className="text-muted-foreground mt-2 font-mono text-xs">
+        <p className="text-muted-foreground mt-2 font-mono text-label">
           <span className="block">{easeOutQuart.name}</span>
           <span className="block">{easeOutQuart.value}</span>
         </p>
       </div>
 
       <div>
-        <h3 className="text-muted-foreground font-mono text-xs">Animation</h3>
+        <h3 className="text-muted-foreground font-mono text-label">Animation</h3>
         <div className="mt-4 h-14">
           <div
             key={fadeRun}
@@ -82,7 +82,7 @@ export function Motion() {
         >
           Replay
         </Button>
-        <p className="text-muted-foreground mt-2 font-mono text-xs">
+        <p className="text-muted-foreground mt-2 font-mono text-label">
           <span className="block">{fadeInUp.name}</span>
           <span className="block">{fadeInUp.value}</span>
         </p>

@@ -4,7 +4,7 @@ export function LogoSpecimen() {
   return (
     <figure>
       <Logo />
-      <figcaption className="text-muted-foreground mt-3 font-mono text-xs">
+      <figcaption className="text-muted-foreground mt-3 font-mono text-label">
         Logo
       </figcaption>
     </figure>

@@ -22,11 +22,11 @@ function Grade({ passes }: { passes: boolean }) {
 function Ratio({ ratio }: { ratio: number }) {
   return (
     <>
-      <span className="block font-mono text-xs">{formatRatio(ratio)}</span>
-      <span className="mt-1 block text-xs">
+      <span className="block font-mono text-label">{formatRatio(ratio)}</span>
+      <span className="mt-1 block text-label">
         Normal <Grade passes={meetsAaNormal(ratio)} />
       </span>
-      <span className="block text-xs">
+      <span className="block text-label">
         Large <Grade passes={meetsAaLarge(ratio)} />
       </span>
     </>
@@ -40,8 +40,8 @@ export function ColorPalette() {
     <div className="flex flex-col gap-8">
       <UsageNotes notes={colorUsage} />
       <div>
-        <h3 className="text-muted-foreground font-mono text-xs">Contrast</h3>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-pretty">
+        <h3 className="text-muted-foreground font-mono text-label">Contrast</h3>
+        <p className="text-ui mt-4 max-w-2xl text-pretty">
           These are the text and surface pairs in use. The ratio is computed
           from the token channels. Normal text passes AA at {aaNormalMinimum}.
           Large text passes at {aaLargeMinimum}.
@@ -53,19 +53,19 @@ export function ColorPalette() {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "border-border inline-flex h-8 shrink-0 items-center rounded-md border px-2 text-sm",
+                    "border-border inline-flex h-8 shrink-0 items-center rounded-md border px-2 text-ui",
                     row.sampleClass
                   )}
                 >
                   Ag
                 </span>
-                <p className="font-mono text-xs">
+                <p className="font-mono text-label">
                   {row.foreground} on {row.background}
                 </p>
               </div>
               <dl className="mt-3 grid grid-cols-2 gap-4">
                 <div data-theme="light">
-                  <dt className="text-muted-foreground font-mono text-xs">
+                  <dt className="text-muted-foreground font-mono text-label">
                     Light
                   </dt>
                   <dd className="mt-1">
@@ -73,7 +73,7 @@ export function ColorPalette() {
                   </dd>
                 </div>
                 <div data-theme="dark">
-                  <dt className="text-muted-foreground font-mono text-xs">
+                  <dt className="text-muted-foreground font-mono text-label">
                     Dark
                   </dt>
                   <dd className="mt-1">
@@ -87,7 +87,7 @@ export function ColorPalette() {
       </div>
       {colorGroups.map((group) => (
         <div key={group.title}>
-          <h3 className="text-muted-foreground font-mono text-xs">
+          <h3 className="text-muted-foreground font-mono text-label">
             {group.title}
           </h3>
           <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3">
@@ -100,7 +100,7 @@ export function ColorPalette() {
                     token.className
                   )}
                 />
-                <p className="text-muted-foreground mt-2 font-mono text-xs">
+                <p className="text-muted-foreground mt-2 font-mono text-label">
                   {token.name}
                 </p>
               </li>

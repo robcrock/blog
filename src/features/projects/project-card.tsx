@@ -41,10 +41,10 @@ export function ProjectCard({ project, headingLevel, id }: ProjectCardProps) {
 
         <div className="space-y-3 p-4">
           <div className="space-y-1.5">
-            <Heading className="text-base font-semibold tracking-tight text-foreground">
+            <Heading className="text-body font-bold text-foreground">
               {project.title}
             </Heading>
-            <p className="text-sm leading-relaxed text-muted-foreground">
+            <p className="text-ui text-muted-foreground">
               {project.description}
             </p>
           </div>
@@ -53,7 +53,7 @@ export function ProjectCard({ project, headingLevel, id }: ProjectCardProps) {
             {project.tags.map((tag) => (
               <li
                 key={tag}
-                className="rounded-full bg-muted px-2 py-1 text-xs font-medium text-muted-foreground"
+                className="rounded-full bg-muted px-2 py-1 text-label font-medium text-muted-foreground"
               >
                 {tag}
               </li>

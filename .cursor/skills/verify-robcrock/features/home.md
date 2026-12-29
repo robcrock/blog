@@ -4,7 +4,7 @@ Home introduces Robert Crocker and links into the lab, craft, and work.
 
 ## Sub-features
 
-- `home-identity` shows the name and the tagline in the hero.
+- `home-identity` shows the name and the tagline in the hero. The name uses the display type role.
 - `home-lab` links to the lab index.
 - `home-craft` links to `/craft` and to each published craft page.
 - `home-work` links to the projects index.

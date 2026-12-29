@@ -21,7 +21,7 @@ const CodeSample = getMDXComponent(codeSample.body.code, {
 function Specimen({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="min-w-0">
-      <p className="text-muted-foreground font-mono text-xs">{label}</p>
+      <p className="text-muted-foreground font-mono text-label">{label}</p>
       <div className="mt-4 min-w-0">{children}</div>
     </div>
   );

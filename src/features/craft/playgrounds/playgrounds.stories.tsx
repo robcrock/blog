@@ -228,7 +228,7 @@ export const AllPlaygrounds = meta.story({
 export const ComponentDocumentation = meta.story({
   render: () => (
     <div className="prose dark:prose-invert max-w-none p-8">
-      <p className="text-lg">
+      <p className="text-lead">
         See the documentation above for detailed information about the
         playground component system and how to create your own interactive
         demonstrations.

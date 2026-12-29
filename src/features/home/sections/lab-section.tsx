@@ -13,11 +13,11 @@ export default function LabSection() {
     <section id="lab" className="mb-20 scroll-mt-18">
       {/* Section Header */}
       <div className="mb-2 flex items-center gap-4">
-        <h2 className="whitespace-nowrap text-lg">LAB</h2>
+        <h2 className="text-lead whitespace-nowrap">LAB</h2>
         <div className="h-px flex-1 bg-border" />
         <Link
           href="/lab"
-          className="flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-link"
+          className="flex items-center gap-1 text-ui font-medium text-muted-foreground transition-colors hover:text-link"
         >
           All {EXHIBITS.length} specimens
           <ArrowRight className="size-4" />
@@ -25,7 +25,7 @@ export default function LabSection() {
       </div>
 
       {/* Section Description */}
-      <p className="mb-6 text-sm text-muted-foreground">
+      <p className="text-ui mb-6 text-muted-foreground">
         Quick, live studies of animation and interaction you can play with.
       </p>
 

@@ -42,20 +42,20 @@ export default async function ProjectPage({ params }: PageProps) {
       <header className="mb-8">
         <Link
           href="/#projects"
-          className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-link"
+          className="mb-6 inline-flex items-center gap-2 text-ui font-medium text-muted-foreground transition-colors hover:text-link"
         >
           ← Back to work
         </Link>
 
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <h1 className="text-balance text-3xl font-bold tracking-tighter sm:text-4xl">
+          <h1 className="text-heading font-bold text-balance">
             {project.title}
           </h1>
           <div className="flex flex-wrap items-center gap-2">
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-border px-2.5 py-0.5 font-mono text-xs uppercase tracking-wide text-muted-foreground"
+                className="rounded-full border border-border px-2.5 py-0.5 font-mono text-label uppercase text-muted-foreground"
               >
                 {tag}
               </span>
@@ -63,7 +63,7 @@ export default async function ProjectPage({ params }: PageProps) {
           </div>
         </div>
 
-        <p className="mt-3 max-w-2xl text-pretty text-lg text-muted-foreground">
+        <p className="text-lead mt-3 max-w-2xl text-pretty text-muted-foreground">
           {project.description}
         </p>
       </header>
@@ -82,14 +82,14 @@ export default async function ProjectPage({ params }: PageProps) {
           />
         </div>
         <div className="flex items-center justify-between gap-4 border-t border-border px-4 py-2">
-          <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
+          <span className="font-mono text-label uppercase text-muted-foreground">
             Live preview
           </span>
           <a
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-sm font-medium text-foreground transition-colors hover:text-link"
+            className="inline-flex items-center gap-1 text-ui font-medium text-foreground transition-colors hover:text-link"
           >
             Open full site
             <ArrowUpRight aria-hidden className="size-3.5" />
@@ -99,7 +99,7 @@ export default async function ProjectPage({ params }: PageProps) {
       </div>
 
       {project.repoUrl && (
-        <p className="mt-6 text-sm text-muted-foreground">
+        <p className="text-ui mt-6 text-muted-foreground">
           <a
             href={project.repoUrl}
             target="_blank"
@@ -122,10 +122,10 @@ export default async function ProjectPage({ params }: PageProps) {
             href={`/projects/${prev.slug}`}
             className="group min-w-0 text-left transition-colors hover:text-link"
           >
-            <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
+            <span className="font-mono text-label uppercase text-muted-foreground">
               ← Previous
             </span>
-            <span className="mt-0.5 block truncate text-sm font-medium">
+            <span className="text-ui mt-0.5 block truncate font-medium">
               {prev.title}
             </span>
           </Link>
@@ -137,10 +137,10 @@ export default async function ProjectPage({ params }: PageProps) {
             href={`/projects/${next.slug}`}
             className="group min-w-0 text-right transition-colors hover:text-link"
           >
-            <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
+            <span className="font-mono text-label uppercase text-muted-foreground">
               Next →
             </span>
-            <span className="mt-0.5 block truncate text-sm font-medium">
+            <span className="text-ui mt-0.5 block truncate font-medium">
               {next.title}
             </span>
           </Link>
