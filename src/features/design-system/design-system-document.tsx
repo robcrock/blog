@@ -27,7 +27,7 @@ const specimens = {
   content: Content,
 } as const satisfies Record<DesignSystemSectionId, ComponentType>;
 
-const sectionHeadingClass = "text-xl font-medium tracking-tight";
+const sectionHeadingClass = "text-subheading font-medium";
 
 export function DesignSystemDocument({
   path,
@@ -41,7 +41,7 @@ export function DesignSystemDocument({
   return (
     <>
       <header>
-        <h1 className="text-4xl font-bold tracking-tighter text-balance sm:text-5xl">
+        <h1 className="text-title font-bold text-balance">
           {page.heading}
         </h1>
       </header>

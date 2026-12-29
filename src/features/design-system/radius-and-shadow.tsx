@@ -6,7 +6,7 @@ export function RadiusAndShadow() {
   return (
     <div className="flex flex-col gap-8">
       <div>
-        <h3 className="text-muted-foreground font-mono text-xs">Radius</h3>
+        <h3 className="text-muted-foreground font-mono text-label">Radius</h3>
         <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2">
           {radiusTokens.map((token) => (
             <li key={token.name}>
@@ -14,7 +14,7 @@ export function RadiusAndShadow() {
                 aria-hidden="true"
                 className={cn("bg-foreground size-16", token.className)}
               />
-              <p className="text-muted-foreground mt-2 font-mono text-xs">
+              <p className="text-muted-foreground mt-2 font-mono text-label">
                 <span className="block">{token.name}</span>
                 <span className="block">{token.value}</span>
               </p>
@@ -24,7 +24,7 @@ export function RadiusAndShadow() {
       </div>
 
       <div>
-        <h3 className="text-muted-foreground font-mono text-xs">Shadow</h3>
+        <h3 className="text-muted-foreground font-mono text-label">Shadow</h3>
         <ul className="mt-4 flex flex-col gap-6">
           {shadowTokens.map((token) => (
             <li key={token.name}>
@@ -32,7 +32,7 @@ export function RadiusAndShadow() {
                 aria-hidden="true"
                 className={cn("bg-card h-16 w-40", token.className)}
               />
-              <p className="text-muted-foreground mt-2 font-mono text-xs">
+              <p className="text-muted-foreground mt-2 font-mono text-label">
                 <span className="block">{token.name}</span>
                 <span className="block">{token.value}</span>
               </p>

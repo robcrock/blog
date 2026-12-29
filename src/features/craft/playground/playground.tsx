@@ -28,9 +28,9 @@ export function Playground({
     >
       {title && (
         <div className="px-6 py-4 border-b border-border">
-          <Heading className="mb-1 text-xl font-bold">{title}</Heading>
+          <Heading className="text-subheading mb-1 font-bold">{title}</Heading>
           {description && (
-            <p className="text-sm text-muted-foreground">{description}</p>
+            <p className="text-ui text-muted-foreground">{description}</p>
           )}
         </div>
       )}

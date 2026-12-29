@@ -59,7 +59,7 @@ export function PopoverPlayground() {
             <button
               onClick={() => setIsOpen(!isOpen)}
               className={cn(
-                "px-4 py-2 text-sm font-medium rounded",
+                "px-4 py-2 text-ui font-medium rounded",
                 "bg-primary text-primary-foreground",
                 "transition-colors duration-200 hover:bg-primary/90",
                 "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary"
@@ -79,8 +79,8 @@ export function PopoverPlayground() {
                   transformOrigin,
                 }}
               >
-                <h4 className="mb-2 font-semibold">Popover Content</h4>
-                <p className="text-sm text-muted-foreground">
+                <h4 className="text-body mb-2 font-bold">Popover Content</h4>
+                <p className="text-ui text-muted-foreground">
                   Notice how the animation feels different based on the
                   transform origin. The popover appears to &quot;grow&quot; from the
                   anchor point.

@@ -10,7 +10,7 @@ const linkClass =
 export default function DesignSystemAboutPage() {
   return (
     <DesignSystemDocument path="/design-system">
-      <div className="mt-6 space-y-4 text-base leading-relaxed text-pretty">
+      <div className="text-body mt-6 space-y-4 text-pretty">
         <p>
           This is the small design system behind my site, robcrock.com. It
           covers the foundations (tokens and styles), the components, and the
@@ -47,10 +47,10 @@ export default function DesignSystemAboutPage() {
           is the other credit.
         </p>
         <div>
-          <h2 className="text-muted-foreground font-mono text-xs">
+          <h2 className="text-muted-foreground font-mono text-label">
             Machine-readable
           </h2>
-          <p className="mt-4 text-sm leading-relaxed">
+          <p className="text-ui mt-4">
             <Link href="/design-system/tokens.json" className={linkClass}>
               tokens.json
             </Link>{" "}

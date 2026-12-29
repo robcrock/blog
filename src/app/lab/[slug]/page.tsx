@@ -48,24 +48,24 @@ export default async function ExhibitPage({ params }: PageProps) {
       <header className="mb-8">
         <Link
           href="/lab"
-          className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-link"
+          className="mb-6 inline-flex items-center gap-2 text-ui font-medium text-muted-foreground transition-colors hover:text-link"
         >
           ← Back to the lab
         </Link>
 
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <h1 className="flex items-baseline gap-3 text-balance text-3xl font-bold tracking-tighter sm:text-4xl">
-            <span className="font-mono text-sm font-normal text-muted-foreground tabular-nums">
+          <h1 className="text-heading flex items-baseline gap-3 font-bold text-balance">
+            <span className="font-mono text-ui font-normal text-muted-foreground tabular-nums">
               {exhibit.number}
             </span>
             {exhibit.title}
           </h1>
-          <p className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
+          <p className="font-mono text-label uppercase text-muted-foreground">
             {chapter ? `${chapter.numeral} · ${chapter.title}` : null}
           </p>
         </div>
 
-        <p className="mt-3 max-w-2xl text-pretty text-lg text-muted-foreground">
+        <p className="text-lead mt-3 max-w-2xl text-pretty text-muted-foreground">
           {exhibit.description}
         </p>
       </header>
@@ -84,7 +84,7 @@ export default async function ExhibitPage({ params }: PageProps) {
         </div>
         {exhibit.hint && (
           <div className="flex justify-end border-t border-border px-4 py-2">
-            <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
+            <span className="font-mono text-label uppercase text-muted-foreground">
               {exhibit.hint}
             </span>
           </div>
@@ -95,9 +95,9 @@ export default async function ExhibitPage({ params }: PageProps) {
       {files.length > 0 && (
         <section aria-label="Source code" className="mt-10">
           <div className="mb-4 flex items-baseline gap-4">
-            <h2 className="text-lg font-medium">Source</h2>
+            <h2 className="text-lead font-medium">Source</h2>
             <div className="h-px flex-1 self-center bg-border" />
-            <span className="font-mono text-xs text-muted-foreground tabular-nums">
+            <span className="font-mono text-label text-muted-foreground tabular-nums">
               {files.length} {files.length === 1 ? "file" : "files"}
             </span>
           </div>
@@ -106,7 +106,7 @@ export default async function ExhibitPage({ params }: PageProps) {
       )}
 
       {exhibit.essayHref && (
-        <p className="mt-8 text-sm text-muted-foreground">
+        <p className="text-ui mt-8 text-muted-foreground">
           This study grew into a long-form write-up —{" "}
           <Link
             href={exhibit.essayHref}
@@ -129,10 +129,10 @@ export default async function ExhibitPage({ params }: PageProps) {
             href={`/lab/${prev.slug}`}
             className="group min-w-0 text-left transition-colors hover:text-link"
           >
-            <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
+            <span className="font-mono text-label uppercase text-muted-foreground">
               ← {prev.number}
             </span>
-            <span className="mt-0.5 block truncate text-sm font-medium">
+            <span className="text-ui mt-0.5 block truncate font-medium">
               {prev.title}
             </span>
           </Link>
@@ -144,10 +144,10 @@ export default async function ExhibitPage({ params }: PageProps) {
             href={`/lab/${next.slug}`}
             className="group min-w-0 text-right transition-colors hover:text-link"
           >
-            <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
+            <span className="font-mono text-label uppercase text-muted-foreground">
               {next.number} →
             </span>
-            <span className="mt-0.5 block truncate text-sm font-medium">
+            <span className="text-ui mt-0.5 block truncate font-medium">
               {next.title}
             </span>
           </Link>

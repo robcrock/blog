@@ -186,7 +186,7 @@ const distance = Math.sqrt(deltaX ** 2 + deltaY ** 2);`;
                     x={deltaXLabelPos.x}
                     y={deltaXLabelPos.y + (deltaY >= 0 ? -10 : 18)}
                     textAnchor="middle"
-                    className="select-none fill-muted-foreground font-mono text-xs font-semibold"
+                    className="select-none fill-muted-foreground font-mono text-xs font-medium"
                   >
                     Δx: {Math.abs(deltaX)}
                   </text>
@@ -198,7 +198,7 @@ const distance = Math.sqrt(deltaX ** 2 + deltaY ** 2);`;
                     x={deltaYLabelPos.x + (deltaX >= 0 ? 14 : -14)}
                     y={deltaYLabelPos.y + 4}
                     textAnchor={deltaX >= 0 ? "start" : "end"}
-                    className="select-none fill-muted-foreground font-mono text-xs font-semibold"
+                    className="select-none fill-muted-foreground font-mono text-xs font-medium"
                   >
                     Δy: {Math.abs(deltaY)}
                   </text>

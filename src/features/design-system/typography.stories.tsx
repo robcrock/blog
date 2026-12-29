@@ -16,12 +16,16 @@ export const Default = meta.story({
       canvas.getByRole("heading", { level: 3, name: "Usage" })
     ).toBeVisible();
     await expect(
-      canvas.getByText(/display size only for the home name/, {
+      canvas.getByText(/display only for the home hero name/, {
         selector: "p",
       })
     ).toBeVisible();
     await expect(
       canvas.getByRole("heading", { level: 3, name: "Family" })
     ).toBeVisible();
+    await expect(
+      canvas.getByRole("heading", { level: 3, name: "Role" })
+    ).toBeVisible();
+    await expect(canvas.getByText("text-title", { exact: false })).toBeVisible();
   },
 });

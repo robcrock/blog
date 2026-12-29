@@ -14,15 +14,15 @@ export function PostsDetailPage({ post }: PostsDetailPageProps) {
       {/* Back Navigation - matches Container from posts page */}
       <Link
         href="/posts"
-        className="inline-flex gap-2 items-center text-sm font-medium transition-colors text-muted-foreground hover:text-link"
+        className="inline-flex gap-2 items-center text-ui font-medium transition-colors text-muted-foreground hover:text-link"
       >
         ← All posts
       </Link>
       <article className="grid grid-cols-[1fr_min(700px,100%)_1fr] w-full max-w-215 mx-auto">
         {/* Post Header */}
         <header className="col-span-3 md:col-start-2 md:col-span-1 mb-12">
-          <div className="mb-4 flex flex-col gap-1 text-sm font-medium text-muted-foreground md:flex-row md:items-center md:gap-4">
-            <span className="tracking-wide uppercase max-md:whitespace-nowrap">
+          <div className="mb-4 flex flex-col gap-1 text-ui font-medium text-muted-foreground md:flex-row md:items-center md:gap-4">
+            <span className="uppercase max-md:whitespace-nowrap">
               {post.topic}
             </span>
             <span className="max-md:hidden">•</span>
@@ -34,7 +34,7 @@ export function PostsDetailPage({ post }: PostsDetailPageProps) {
               {post.readingTime} min read
             </span>
           </div>
-          <h1 className="text-4xl font-bold tracking-tighter md:text-5xl lg:text-6xl">
+          <h1 className="text-title font-bold">
             {post.title}
           </h1>
         </header>
@@ -46,7 +46,7 @@ export function PostsDetailPage({ post }: PostsDetailPageProps) {
         <footer className="col-span-3 md:col-start-2 md:col-span-1 pt-8 mt-16 border-t border-border">
           <Link
             href="/posts"
-            className="inline-flex gap-2 items-center text-sm font-medium transition-colors text-muted-foreground hover:text-link"
+            className="inline-flex gap-2 items-center text-ui font-medium transition-colors text-muted-foreground hover:text-link"
           >
             ← Back to all posts
           </Link>

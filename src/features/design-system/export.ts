@@ -17,7 +17,7 @@ import {
   spacingScale,
   spacingUnit,
 } from "./spacing-tokens";
-import { fontFamilies, fontWeights, textSizes, trackingSteps } from "./tokens";
+import { fontFamilies, fontWeights, typeRoles } from "./tokens";
 import {
   buttonUsage,
   cardUsage,
@@ -128,8 +128,7 @@ export function buildDesignSystemTokens() {
     },
     typography: {
       families: fontFamilies,
-      sizes: textSizes,
-      tracking: trackingSteps,
+      roles: typeRoles,
       weights: fontWeights,
     },
     spacingAndLayout: {

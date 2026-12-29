@@ -35,32 +35,76 @@ export const fontFamilies = [
   { name: "Geist Mono", className: "font-mono" },
 ] as const;
 
-export const textSizes = [
-  { name: "text-xs", size: "12px" },
-  { name: "text-sm", size: "14px" },
-  { name: "text-base", size: "16px" },
-  { name: "text-lg", size: "18px" },
-  { name: "text-xl", size: "20px" },
-  { name: "text-2xl", size: "24px" },
-  { name: "text-3xl", size: "30px" },
-  { name: "text-4xl", size: "36px" },
-  { name: "text-5xl", size: "48px" },
-  { name: "text-6xl", size: "60px" },
-  { name: "text-7xl", size: "72px" },
-  { name: "text-display", size: "84px" },
-  { name: "text-8xl", size: "96px" },
-] as const;
-
-export const trackingSteps = [
-  { name: "tracking-tightest", value: "-0.025em" },
-  { name: "tracking-tighter", value: "-0.02em" },
+export const typeRoles = [
+  {
+    name: "text-display",
+    role: "display",
+    size: "clamp(3rem, 1.25rem + 5.5vw, 5.25rem)",
+    lineHeight: "1",
+    letterSpacing: "-0.02em",
+    use: "Home hero name only",
+  },
+  {
+    name: "text-title",
+    role: "title",
+    size: "clamp(2.25rem, 1.25rem + 3.5vw, 3.75rem)",
+    lineHeight: "1.1",
+    letterSpacing: "-0.02em",
+    use: "Page h1 on list and article pages",
+  },
+  {
+    name: "text-heading",
+    role: "heading",
+    size: "clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem)",
+    lineHeight: "1.25",
+    letterSpacing: "-0.015em",
+    use: "Section headings, post titles, header name, project and lab detail h1",
+  },
+  {
+    name: "text-subheading",
+    role: "subheading",
+    size: "1.25rem",
+    lineHeight: "1.3",
+    letterSpacing: "-0.01em",
+    use: "MDX h3, playground titles, design-system section titles",
+  },
+  {
+    name: "text-lead",
+    role: "lead",
+    size: "1.125rem",
+    lineHeight: "1.55",
+    letterSpacing: "0",
+    use: "Intro paragraphs and card titles",
+  },
+  {
+    name: "text-body",
+    role: "body",
+    size: "1rem",
+    lineHeight: "1.6",
+    letterSpacing: "0",
+    use: "Default reading text",
+  },
+  {
+    name: "text-ui",
+    role: "ui",
+    size: "0.875rem",
+    lineHeight: "1.5",
+    letterSpacing: "0",
+    use: "Buttons, navigation, descriptions",
+  },
+  {
+    name: "text-label",
+    role: "label",
+    size: "0.75rem",
+    lineHeight: "1.4",
+    letterSpacing: "0",
+    use: "Tags, captions, and mono labels",
+  },
 ] as const;
 
 export const fontWeights = [
-  { name: "font-light", value: "300" },
   { name: "font-normal", value: "400" },
   { name: "font-medium", value: "500" },
-  { name: "font-semibold", value: "600" },
   { name: "font-bold", value: "700" },
 ] as const;
 

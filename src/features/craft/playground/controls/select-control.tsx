@@ -17,7 +17,7 @@ export function SelectControl<T extends string | number>({
 
   return (
     <div className="space-y-2">
-      <label htmlFor={selectId} className="text-sm font-medium text-foreground">
+      <label htmlFor={selectId} className="text-ui font-medium text-foreground">
         {label}
       </label>
       <select
@@ -28,7 +28,7 @@ export function SelectControl<T extends string | number>({
         className={cn(
           "min-h-11 w-full rounded px-3 py-2",
           "border-border border bg-background",
-          "text-base text-foreground sm:text-sm",
+          "text-body text-foreground sm:text-ui",
           "focus:ring-ring focus:outline-hidden focus:ring-2 focus:ring-offset-2",
           "disabled:cursor-not-allowed disabled:opacity-50",
           "cursor-pointer"

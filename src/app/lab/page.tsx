@@ -21,21 +21,21 @@ export default function LabPage() {
       <header className="mb-12">
         <Link
           href="/#lab"
-          className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-link"
+          className="mb-6 inline-flex items-center gap-2 text-ui font-medium text-muted-foreground transition-colors hover:text-link"
         >
           ← Back to home
         </Link>
 
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <h1 className="text-balance text-4xl font-bold tracking-tighter sm:text-5xl">
+          <h1 className="text-title font-bold text-balance">
             Lab
           </h1>
-          <p className="font-mono text-xs uppercase tracking-wide text-muted-foreground tabular-nums">
+          <p className="font-mono text-label uppercase text-muted-foreground tabular-nums">
             {EXHIBITS.length} specimens · all live
           </p>
         </div>
 
-        <p className="mt-4 max-w-2xl text-pretty text-lg text-muted-foreground">
+        <p className="text-lead mt-4 max-w-2xl text-pretty text-muted-foreground">
           Animation and interaction studies built while figuring out how
           interfaces should feel — from cursor math to SVG drawing to particle
           systems. Nothing here is a screenshot. Go ahead and touch it.
@@ -55,16 +55,16 @@ export default function LabPage() {
             >
               {/* Chapter header */}
               <div className="mb-2 flex items-baseline gap-4">
-                <span className="font-mono text-xs text-muted-foreground">
+                <span className="font-mono text-label text-muted-foreground">
                   {chapter.numeral}
                 </span>
-                <h2 className="text-lg font-medium">{chapter.title}</h2>
+                <h2 className="text-lead font-medium">{chapter.title}</h2>
                 <div className="h-px flex-1 self-center bg-border" />
-                <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                <span className="font-mono text-label text-muted-foreground tabular-nums">
                   {exhibits[0].number}–{exhibits[exhibits.length - 1].number}
                 </span>
               </div>
-              <p className="mb-6 max-w-2xl text-pretty text-sm text-muted-foreground">
+              <p className="text-ui mb-6 max-w-2xl text-pretty text-muted-foreground">
                 {chapter.intro}
               </p>
 
@@ -74,7 +74,7 @@ export default function LabPage() {
         })}
       </div>
 
-      <p className="mt-10 text-sm text-muted-foreground">
+      <p className="text-ui mt-10 text-muted-foreground">
         Several of these grew into long-form write-ups —{" "}
         <Link
           href="/craft"

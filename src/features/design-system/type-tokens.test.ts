@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { expect, it } from "vitest";
 
 import { extractBlock } from "./extract-block";
-import { fontFamilies, textSizes, trackingSteps } from "./tokens";
+import { fontFamilies, fontWeights, typeRoles } from "./tokens";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const tokensPath = path.join(here, "../../design-system/tokens.css");
@@ -27,30 +27,35 @@ function declaration(block: string, name: string): string {
   return value;
 }
 
-const theme = extractBlock(
-  readFileSync(tokensPath, "utf8"),
-  /@theme(?!\s+inline)\s*\{/
-);
+const tokensCss = readFileSync(tokensPath, "utf8");
+const theme = extractBlock(tokensCss, /@theme(?!\s+inline)\s*\{/);
 
 it("imports tokens from src/design-system/tokens.css", () => {
   expectGlobalsImportsTokens();
 });
 
-it("matches the display size in tokens.css", () => {
-  const shown = textSizes.find((step) => step.name === "text-display");
-  expect(shown?.size).toBe(declaration(theme, "text-display"));
+it("matches every type role in tokens.css", () => {
+  for (const role of typeRoles) {
+    const token = role.name.replace(/^text-/, "text-");
+    expect(declaration(theme, token)).toBe(role.size);
+    expect(declaration(theme, `${token}--line-height`)).toBe(role.lineHeight);
+    if (role.letterSpacing !== "0") {
+      expect(declaration(theme, `${token}--letter-spacing`)).toBe(
+        role.letterSpacing
+      );
+    } else {
+      expect(theme).not.toMatch(
+        new RegExp(`--${token}--letter-spacing:\\s*[^;]+;`)
+      );
+    }
+  }
 });
 
-it("matches the tracking tokens in tokens.css", () => {
-  const fromCss: { name: string; value: string }[] = [];
-  for (const match of theme.matchAll(/--tracking-([a-z0-9-]+):\s*([^;]+);/g)) {
-    const name = match[1];
-    const value = match[2]?.trim();
-    if (!name || !value) continue;
-    fromCss.push({ name: `tracking-${name}`, value });
-  }
-
-  expect([...trackingSteps]).toEqual(fromCss);
+it("does not define unused custom tracking tokens", () => {
+  expect(theme).not.toMatch(/--tracking-tightest:/);
+  expect(theme).not.toMatch(/--tracking-tighter:/);
+  expect(tokensCss).not.toMatch(/--text-[a-z0-9-]+:\s*initial/);
+  expect(tokensCss).not.toMatch(/--font-weight-[a-z0-9-]+:\s*initial/);
 });
 
 it("uses the Geist families from tokens.css", () => {
@@ -64,4 +69,8 @@ it("uses the Geist families from tokens.css", () => {
     "font-sans",
     "font-mono",
   ]);
+});
+
+it("documents only the three weights the site uses", () => {
+  expect(fontWeights.map((step) => step.value)).toEqual(["400", "500", "700"]);
 });

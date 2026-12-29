@@ -17,7 +17,7 @@ import {
   readingMeasure,
   spacingScale,
 } from "./spacing-tokens";
-import { fontFamilies, textSizes } from "./tokens";
+import { fontFamilies, fontWeights, typeRoles } from "./tokens";
 import {
   buttonUsage,
   cardUsage,
@@ -93,12 +93,23 @@ it("includes the spacing and layout fields", () => {
   expect(tokens.spacingAndLayout.headerSpacers.length).toBeGreaterThan(0);
 });
 
-it("includes the typography tokens that exist", () => {
+it("includes the typography roles that exist", () => {
   expect(tokens.typography.families).toEqual(fontFamilies);
-  expect(tokens.typography.sizes).toEqual(textSizes);
+  expect(tokens.typography.roles).toEqual(typeRoles);
+  expect(tokens.typography.weights).toEqual(fontWeights);
   expect(
-    tokens.typography.sizes.some((step) => step.name === "text-display")
+    tokens.typography.roles.some((role) => role.name === "text-display")
   ).toBe(true);
+  expect(tokens.typography.roles.map((role) => role.role)).toEqual([
+    "display",
+    "title",
+    "heading",
+    "subheading",
+    "lead",
+    "body",
+    "ui",
+    "label",
+  ]);
 });
 
 it("includes the usage notes as plain text", () => {

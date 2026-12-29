@@ -60,25 +60,25 @@ const mdxComponents = {
   ),
   h1: (props: HeadingProps) => (
     <h1
-      className="col-span-3 mb-8 text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100 md:col-span-1 md:col-start-2 md:mb-12 md:text-4xl lg:text-5xl"
+      className="text-title col-span-3 mb-8 font-bold text-foreground md:col-span-1 md:col-start-2 md:mb-12"
       {...props}
     />
   ),
   h2: (props: HeadingProps) => (
     <h2
-      className="col-span-3 mt-4 mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100 md:col-span-1 md:col-start-2 md:text-3xl"
+      className="text-heading col-span-3 mt-4 mb-2 font-bold text-foreground md:col-span-1 md:col-start-2"
       {...props}
     />
   ),
   h3: (props: HeadingProps) => (
     <h3
-      className="col-span-3 mt-3 mb-2 text-xl font-bold tracking-tight text-gray-900 dark:text-gray-100 md:col-span-1 md:col-start-2 md:text-2xl"
+      className="text-subheading col-span-3 mt-3 mb-2 font-bold text-foreground md:col-span-1 md:col-start-2"
       {...props}
     />
   ),
   p: (props: ParagraphProps) => (
     <p
-      className="col-span-3 mb-3 text-base leading-relaxed text-gray-800 dark:text-gray-200 md:col-span-1 md:col-start-2 md:text-lg md:leading-7"
+      className="text-lead col-span-3 mb-3 text-foreground md:col-span-1 md:col-start-2"
       {...props}
     />
   ),
@@ -98,19 +98,19 @@ const mdxComponents = {
   ),
   ul: (props: ListProps) => (
     <ul
-      className="col-span-3 pl-6 mb-3 space-y-3 list-disc list-outside text-gray-800 dark:text-gray-200 md:col-span-1 md:col-start-2"
+      className="text-lead col-span-3 pl-6 mb-3 space-y-3 list-disc list-outside text-foreground md:col-span-1 md:col-start-2"
       {...props}
     />
   ),
   ol: (props: ListProps) => (
     <ol
-      className="col-span-3 pl-6 mb-3 space-y-3 list-decimal list-outside text-gray-800 dark:text-gray-200 md:col-span-1 md:col-start-2"
+      className="text-lead col-span-3 pl-6 mb-3 space-y-3 list-decimal list-outside text-foreground md:col-span-1 md:col-start-2"
       {...props}
     />
   ),
   li: (props: ListItemProps) => (
     <li
-      className="pl-2 text-base leading-relaxed marker:text-gray-500 dark:marker:text-gray-400 md:text-lg md:leading-7"
+      className="text-lead pl-2 marker:text-muted-foreground"
       {...props}
     />
   ),
@@ -125,7 +125,7 @@ const mdxComponents = {
     return (
       <div className="overflow-hidden relative w-full rounded-lg">
         <pre
-          className="overflow-x-auto scrollbar-thin scrollbar-thumb-muted-foreground scrollbar-track-transparent p-4 text-sm md:text-base"
+          className="overflow-x-auto scrollbar-thin scrollbar-thumb-muted-foreground scrollbar-track-transparent p-4 text-ui"
           data-raw-code={typeof rawCode === "string" ? rawCode : ""}
           {...props}
         >
@@ -141,7 +141,7 @@ const mdxComponents = {
     if (isInline) {
       return (
         <code
-          className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-sm dark:bg-gray-800"
+          className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-ui dark:bg-gray-800"
           {...props}
         />
       );

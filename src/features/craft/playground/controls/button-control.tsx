@@ -14,7 +14,7 @@ export function ButtonControl({
     <button
       onClick={onClick}
       className={cn(
-        "px-4 py-2 rounded font-medium text-sm",
+        "px-4 py-2 rounded font-medium text-ui",
         "transition-all duration-200",
         "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2",
         variant === "primary" && [

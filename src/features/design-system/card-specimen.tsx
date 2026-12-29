@@ -22,7 +22,7 @@ const cardSamples = {
 >;
 
 function Label({ name }: { name: string }) {
-  return <p className="text-muted-foreground mt-2 font-mono text-xs">{name}</p>;
+  return <p className="text-muted-foreground mt-2 font-mono text-label">{name}</p>;
 }
 
 export function CardSpecimen() {
@@ -36,10 +36,10 @@ export function CardSpecimen() {
             <li key={interaction} className="min-w-0">
               <Card interaction={interaction} className="w-full">
                 <div className="space-y-1.5 p-4">
-                  <h3 className="text-foreground text-base font-semibold tracking-tight">
+                  <h3 className="text-foreground text-body font-bold">
                     {sample.title}
                   </h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">
+                  <p className="text-muted-foreground text-ui">
                     {sample.description}
                   </p>
                 </div>

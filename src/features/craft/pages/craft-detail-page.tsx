@@ -20,7 +20,7 @@ export function CraftDetailPage({
       {/* Back Navigation */}
       <Link
         href="/craft"
-        className="inline-flex gap-2 items-center text-sm font-medium transition-colors text-muted-foreground hover:text-link"
+        className="inline-flex gap-2 items-center text-ui font-medium transition-colors text-muted-foreground hover:text-link"
       >
         ← All craft
       </Link>
@@ -28,7 +28,7 @@ export function CraftDetailPage({
       <article className="grid grid-cols-[1fr_min(700px,100%)_1fr] w-full max-w-215 mx-auto">
         {/* Craft Header */}
         <header className="col-span-3 mb-8 md:col-start-2 md:col-span-1">
-          <div className="flex flex-wrap gap-4 items-center mb-4 text-sm font-medium text-muted-foreground">
+          <div className="flex flex-wrap gap-4 items-center mb-4 text-ui font-medium text-muted-foreground">
             <time dateTime={craft.date}>
               {format(new Date(craft.date), "MMMM d, yyyy")}
             </time>
@@ -41,7 +41,7 @@ export function CraftDetailPage({
                   {craft.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2 py-0.5 text-xs rounded bg-muted text-foreground"
+                      className="px-2 py-0.5 text-label rounded bg-muted text-foreground"
                     >
                       {tag}
                     </span>
@@ -50,10 +50,10 @@ export function CraftDetailPage({
               </>
             )}
           </div>
-          <h1 className="text-4xl font-bold tracking-tighter md:text-5xl lg:text-6xl">
+          <h1 className="text-title font-bold">
             {craft.title}
           </h1>
-          <p className="mt-4 text-lg text-muted-foreground">
+          <p className="text-lead mt-4 text-muted-foreground">
             {craft.description}
           </p>
         </header>
@@ -71,7 +71,7 @@ export function CraftDetailPage({
                   href={prevCraft.url}
                   className="block p-4 -m-4 rounded-lg transition-colors group hover:bg-muted/50"
                 >
-                  <span className="text-sm text-muted-foreground">
+                  <span className="text-ui text-muted-foreground">
                     ← Previous
                   </span>
                   <span className="block mt-1 font-medium transition-colors group-hover:text-link">
@@ -90,7 +90,7 @@ export function CraftDetailPage({
                   href={nextCraft.url}
                   className="block p-4 -m-4 rounded-lg transition-colors group hover:bg-muted/50"
                 >
-                  <span className="text-sm text-muted-foreground">Next →</span>
+                  <span className="text-ui text-muted-foreground">Next →</span>
                   <span className="block mt-1 font-medium transition-colors group-hover:text-link">
                     {nextCraft.title}
                   </span>

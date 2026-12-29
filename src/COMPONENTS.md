@@ -28,7 +28,7 @@ React components the Next.js app imports. Storybook-only files are not in this l
 
 `src/app/page.tsx` renders these four exports from `@/features/home`.
 
-- HeroSection: name, tagline, social `Button` links, and `InteractiveDotGrid`. The name uses `text-display` at `xl`. That size is for this hero only. `@/features/home`
+- HeroSection: name, tagline, social `Button` links, and `InteractiveDotGrid`. The name uses `text-display`. That role is for this hero only. `@/features/home`
 - LabSection: three featured `ExhibitTile`s. `@/features/home`
 - CraftSection: up to six craft cards built with `Card`. `@/features/home`
 - ProjectSection: up to six `ProjectCard`s. The function in `src/features/home/sections/project-section.tsx` is named `ProjectsSection`. `@/features/home`
@@ -94,7 +94,7 @@ Playground colors are `--color-playground-*` on `html` in `src/features/craft/pl
 
 - LogoSpecimen: the site mark with a mono label. Use `Logo` for the mark itself. `@/features/design-system/logo-specimen`
 - ColorPalette: one swatch per semantic color token, usage guidance, and the WCAG 2.x contrast of the foreground and background pairs the site paints. Each swatch uses that token's color. Ratios are computed from committed token channels. A test checks those channels against `src/design-system/tokens.css`. `@/features/design-system/color-palette`
-- Typography: Geist Sans, Geist Mono, the size scale, tracking, the weights this site uses, and guidance for which size and weight each role uses. `@/features/design-system/typography`
+- Typography: Geist Sans, Geist Mono, the type roles, the three weights this site uses, and guidance for which role and weight to pick. `@/features/design-system/typography`
 - SpacingAndLayout: the spacing scale, content and container widths, breakpoints, page gutters, and header spacer heights. Each spacing step is a bar of that step. `@/features/design-system/spacing-and-layout`
 - RadiusAndShadow: one tile per radius token and per shadow token. Each tile uses that token. The shadow tile is `bg-card`, the surface `shadow-subtle` is used on. `@/features/design-system/radius-and-shadow`
 - Motion: `--ease-out-quart` and the fade-in-up animation. Each has a replay control. `@/features/design-system/motion`
