@@ -72,7 +72,7 @@ export function PopoverPlayground() {
                 className={cn(
                   "absolute top-full left-1/2 z-50 mt-2 -translate-x-1/2",
                   "p-4 w-64 rounded shadow-lg",
-                  "border bg-popover border-border text-popover-foreground",
+                  "border bg-card border-border text-foreground",
                   "animate-[popoverIn_200ms_cubic-bezier(0.165,0.84,0.44,1)]"
                 )}
                 style={{

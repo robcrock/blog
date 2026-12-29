@@ -36,29 +36,19 @@ export const contrastPairs = [
     sampleClass: "bg-primary text-primary-foreground",
   },
   {
-    foreground: "secondary-foreground",
-    background: "secondary",
-    sampleClass: "bg-secondary text-secondary-foreground",
+    foreground: "foreground",
+    background: "muted",
+    sampleClass: "bg-muted text-foreground",
   },
   {
-    foreground: "accent-foreground",
-    background: "accent",
-    sampleClass: "bg-accent text-accent-foreground",
-  },
-  {
-    foreground: "destructive-foreground",
+    foreground: "primary-foreground",
     background: "destructive",
-    sampleClass: "bg-destructive text-destructive-foreground",
+    sampleClass: "bg-destructive text-primary-foreground",
   },
   {
-    foreground: "card-foreground",
+    foreground: "foreground",
     background: "card",
-    sampleClass: "bg-card text-card-foreground",
-  },
-  {
-    foreground: "popover-foreground",
-    background: "popover",
-    sampleClass: "bg-popover text-popover-foreground",
+    sampleClass: "bg-card text-foreground",
   },
 ] as const;
 

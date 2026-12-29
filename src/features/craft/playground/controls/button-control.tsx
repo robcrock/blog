@@ -23,9 +23,9 @@ export function ButtonControl({
           "focus-visible:ring-primary",
         ],
         variant === "secondary" && [
-          "bg-secondary text-secondary-foreground",
-          "hover:bg-secondary/80",
-          "focus-visible:ring-secondary",
+          "bg-muted text-foreground",
+          "hover:bg-muted/80",
+          "focus-visible:ring-primary",
         ]
       )}
     >

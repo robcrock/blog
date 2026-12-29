@@ -34,7 +34,7 @@ export const Default = meta.story({
         <button className="bg-primary text-primary-foreground hover:bg-primary/90 rounded px-4 py-2 text-sm font-medium">
           Mark all as read
         </button>
-        <button className="border-input hover:bg-accent rounded border px-4 py-2 text-sm font-medium">
+        <button className="border-border hover:bg-primary hover:text-primary-foreground rounded border px-4 py-2 text-sm font-medium">
           Settings
         </button>
       </CardFooter>

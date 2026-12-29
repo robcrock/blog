@@ -10,19 +10,10 @@
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
   --color-link: hsl(var(--link));
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
   --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
   --color-muted: hsl(var(--muted));
   --color-muted-foreground: hsl(var(--muted-foreground));
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
   --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-  --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
 }
 
@@ -65,11 +56,8 @@
     --background: 0 0% 98%;
     --foreground: 0 0% 10%;
 
-    /* Cards & Popovers - Pure white for contrast */
+    /* Cards - Pure white for contrast */
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 10%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 10%;
 
     /* Primary - The accessible signature red #C84837 */
     --primary: 7 57% 50%;
@@ -78,25 +66,15 @@
     /* Link - Inline text. Same red as primary, so light mode does not change. */
     --link: 7 57% 50%;
 
-    /* Secondary - Subtle gray for less prominent actions */
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 10%;
-
     /* Muted - For disabled states and subtle backgrounds */
     --muted: 0 0% 96%;
     --muted-foreground: 0 0% 43.5%;
 
-    /* Accent - Using the primary red for emphasis */
-    --accent: 7 57% 50.9%;
-    --accent-foreground: 0 0% 100%;
-
     /* Destructive - Slightly different red for warnings */
     --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
 
-    /* Borders & Inputs - Light, minimal */
+    /* Borders - Light, minimal */
     --border: 0 0% 92%;
-    --input: 0 0% 92%;
 
     /* Ring - Matches primary for focus states */
     --ring: 7 57% 53%;
@@ -113,11 +91,8 @@
     --background: 0 0% 8%;
     --foreground: 0 0% 95%;
 
-    /* Cards & Popovers - Slightly elevated from background */
+    /* Cards - Slightly elevated from background */
     --card: 0 0% 12%;
-    --card-foreground: 0 0% 95%;
-    --popover: 0 0% 12%;
-    --popover-foreground: 0 0% 95%;
 
     /* Primary - Same red hue. Lightness is set so white text clears AA. */
     --primary: 6 80% 48.8%;
@@ -126,25 +101,15 @@
     /* Link - Same hue as primary, lighter so text on the page background clears AA. */
     --link: 6 80% 56.4%;
 
-    /* Secondary - Darker gray for subtle actions */
-    --secondary: 0 0% 18%;
-    --secondary-foreground: 0 0% 95%;
-
     /* Muted - For disabled states */
     --muted: 0 0% 18%;
     --muted-foreground: 0 0% 60%;
 
-    /* Accent - Matching primary red */
-    --accent: 6 80% 48.8%;
-    --accent-foreground: 0 0% 100%;
-
     /* Destructive - Adjusted for dark mode */
     --destructive: 0 75% 52.4%;
-    --destructive-foreground: 0 0% 100%;
 
-    /* Borders & Inputs - Subtle in dark mode */
+    /* Borders - Subtle in dark mode */
     --border: 0 0% 20%;
-    --input: 0 0% 20%;
 
     /* Ring - Focus stroke. Brighter than primary, so it stays clear on dark surfaces. */
     --ring: 6 80% 60%;

@@ -4,7 +4,7 @@ import { cn } from "@/design-system/cn";
 import { cva, type VariantProps } from "class-variance-authority";
 
 const cardVariants = cva(
-  "rounded border border-border bg-card text-card-foreground shadow-sm",
+  "rounded border border-border bg-card text-foreground shadow-sm",
   {
     variants: {
       interaction: {

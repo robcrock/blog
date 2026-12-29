@@ -33,5 +33,5 @@ Preconditions:
 - With no stored choice, the page loads in light mode. The CLI browser opens on light.
 - Dark CSS under the `.dark` class is present in `src/design-system/tokens.css`. Adding that class from the browser console is not the reader path. The CLI refuses to do it.
 - `screenshot --theme light` passes because the page is already light. That does not prove the toggle.
-- `screenshot --theme dark` clicks Toggle theme and then captures the page. The pointer can remain on the button, so the button shows its accent hover. The page theme is still the proof.
+- `screenshot --theme dark` clicks Toggle theme and then captures the page. The pointer can remain on the button, so the button shows its primary hover. The page theme is still the proof.
 - `theme-return` is a second click on the same page. Each CLI command opens a new browser, so these steps do not show the return to light.

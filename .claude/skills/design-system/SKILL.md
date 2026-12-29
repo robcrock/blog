@@ -32,7 +32,7 @@ Component files are kebab-case. Exports are PascalCase.
 
 `className` is merged with `cn` from `@/design-system/cn`. On `Button`, color, height, padding, and shadow come from `variant` and `size`. Call sites also pass `className` for placement. `TransformerCopyButton` passes `absolute top-3 right-4 group`. `Card` `interaction` is `none`, `hover`, or `hoverShadow`. Craft cards use `hover`. Project cards use `hoverShadow` and pass `group/card` for placement.
 
-Color tokens are HSL channels on `:root` and `.dark` in `src/design-system/tokens.css`. `@theme inline` maps them to Tailwind colors `background`, `foreground`, `primary`, `primary-foreground`, `link`, `secondary`, `secondary-foreground`, `destructive`, `destructive-foreground`, `muted`, `muted-foreground`, `accent`, `accent-foreground`, `popover`, `popover-foreground`, `card`, `card-foreground`, `border`, `input`, and `ring`. `--radius` is `0.25rem`. `--radius-lg`, `--radius-md`, and `--radius-sm` derive from it. `src/app/layout.tsx` sets `GeistSans` and `GeistMono` on `<html>`, which expose `--font-geist-sans` and `--font-geist-mono`. This file does not define a numbered gray scale. Spacing uses Tailwind's default scale. Type uses Tailwind's default scale. `text-xs` (12px) is the minimum. `--text-display` is `84px` with line-height `1` in the `@theme` block, for the home hero name at `xl` only.
+Color tokens are HSL channels on `:root` and `.dark` in `src/design-system/tokens.css`. `@theme inline` maps them to Tailwind colors `background`, `foreground`, `primary`, `primary-foreground`, `link`, `destructive`, `muted`, `muted-foreground`, `card`, `border`, and `ring`. `--radius` is `0.25rem`. `--radius-lg`, `--radius-md`, and `--radius-sm` derive from it. `src/app/layout.tsx` sets `GeistSans` and `GeistMono` on `<html>`, which expose `--font-geist-sans` and `--font-geist-mono`. This file does not define a numbered gray scale. Spacing uses Tailwind's default scale. Type uses Tailwind's default scale. `text-xs` (12px) is the minimum. `--text-display` is `84px` with line-height `1` in the `@theme` block, for the home hero name at `xl` only.
 
 `Card` exports `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, and `CardFooter` from `src/design-system/components/card.tsx`. Pages import `Card` and pass children. `src/design-system/components/card.stories.tsx` assembles every part. The story footer uses two raw `<button>` elements. A new action uses `Button`.
 
@@ -52,7 +52,7 @@ Color tokens are HSL channels on `:root` and `.dark` in `src/design-system/token
     <button className="bg-primary text-primary-foreground hover:bg-primary/90 rounded px-4 py-2 text-sm font-medium">
       Mark all as read
     </button>
-    <button className="border-input hover:bg-accent rounded border px-4 py-2 text-sm font-medium">
+    <button className="border-border hover:bg-primary hover:text-primary-foreground rounded border px-4 py-2 text-sm font-medium">
       Settings
     </button>
   </CardFooter>
