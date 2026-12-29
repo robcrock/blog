@@ -4,7 +4,7 @@ Source of truth. Edit only here. `src/design-system/tokens.css` holds the tokens
 
 Storybook is the private workbench for building and testing components in isolation: stories, `@storybook/addon-vitest`, `@storybook/addon-a11y`, and `@storybook/addon-mcp`.
 
-Lint in CI is call-site enforcement over `src/`. `pnpm lint` runs the outtrue rules on every PR from `.github/workflows/ci.yml`. `pnpm lint:systomic` is a report-only dry run of systomic and is not in CI.
+Lint in CI is call-site enforcement over `src/`. `pnpm lint` runs the outtrue rules on every PR from `.github/workflows/ci.yml`. `pnpm lint:systomic` is a report-only dry run of systomic plus the typography and spacing scale check, and is not in CI.
 
 The public home is read-only views generated from that source: `/design-system`, `/design-system/tokens.json`, and `/llms.txt`. Drift tests keep them honest.
 
@@ -19,6 +19,7 @@ Read the `design-system` skill before building any UI.
 - Not a hex color in `src/shared`. Use a color from `src/design-system/tokens.css`.
 - Layers, lowest first, are `src/design-system`, `src/shared`, `src/features`, and `src/app`. A file imports only from its own layer or a lower one.
 - `pnpm lint` enforces `design-system/one-way-imports`, `design-system/layout-only-classname`, and `design-system/no-raw-values` as errors. Primitives are `src/design-system/components`.
+- `pnpm lint:systomic` also runs the report-only scale check in `scripts/lint-scale.mjs`.
 
 <!-- BEGIN:storybook-skills -->
 <!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->

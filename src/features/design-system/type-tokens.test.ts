@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { fontWeightClasses, typeRoleClasses } from "@/design-system/typography";
 import { expect, it } from "vitest";
 
 import { extractBlock } from "./extract-block";
@@ -73,4 +74,9 @@ it("uses the Geist families from tokens.css", () => {
 
 it("documents only the three weights the site uses", () => {
   expect(fontWeights.map((step) => step.value)).toEqual(["400", "500", "700"]);
+  expect(fontWeights.map((step) => step.name)).toEqual([...fontWeightClasses]);
+});
+
+it("names every type role from the design-system list", () => {
+  expect(typeRoles.map((role) => role.name)).toEqual([...typeRoleClasses]);
 });

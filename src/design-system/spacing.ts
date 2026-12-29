@@ -1,7 +1,7 @@
 /**
  * Allowed padding, margin, gap, and space steps for this site.
  * `0` is a reset. Tailwind's default spacing utilities still compile.
- * A later report-only lint check can import this list.
+ * A report-only lint check imports this list.
  */
 export const spacingSteps = [0, 1, 2, 3, 4, 6, 8, 12, 16, 20] as const;
 
@@ -10,13 +10,15 @@ export type SpacingStep = (typeof spacingSteps)[number];
 export const spacingScaleSteps = [1, 2, 3, 4, 6, 8, 12, 16, 20] as const;
 
 export function isSpacingStep(value: string | number): boolean {
+  if (typeof value === "string" && value.trim() === "") return false;
   const step = typeof value === "number" ? value : Number(value);
-  return (spacingSteps as readonly number[]).includes(step);
+  return (
+    Number.isFinite(step) && (spacingSteps as readonly number[]).includes(step)
+  );
 }
 
 /**
- * Off-scale spacing that stays because moving it would break layout
- * or a recreated lab exhibit.
+ * Off-scale spacing that stays because moving it would break layout.
  */
 export const spacingExceptions = [
   {
@@ -37,34 +39,21 @@ export const spacingExceptions = [
     reason:
       "Clears the fixed header (84px from `md`) with room for the section heading. The outline activation line uses the same 112px offset.",
   },
+] as const;
+
+/**
+ * Lab exhibit internals and playground demo styling keep default
+ * Tailwind classes so those recreations stay unchanged.
+ */
+export const scaleGroupExemptions = [
   {
-    className: "mb-2.5",
-    where: "Popover origin exhibit",
-    reason: "Lab exhibit internals recreate the demo layout.",
+    path: "src/features/lab/exhibits/",
+    where: "Lab exhibits",
+    reason: "Exhibit internals recreate another product or demo layout.",
   },
   {
-    className: "space-y-1.5",
-    where: "Popover origin exhibit",
-    reason: "Lab exhibit internals recreate the demo layout.",
-  },
-  {
-    className: "pr-5",
-    where: "Timer exhibit",
-    reason: "Lab exhibit internals recreate the demo layout.",
-  },
-  {
-    className: "gap-1.5",
-    where: "Timer exhibit",
-    reason: "Lab exhibit internals recreate the demo layout.",
-  },
-  {
-    className: "gap-5",
-    where: "Toast exhibit",
-    reason: "Lab exhibit internals recreate the demo layout.",
-  },
-  {
-    className: "px-5",
-    where: "Toast exhibit",
-    reason: "Lab exhibit internals recreate the demo layout.",
+    path: "src/features/craft/playgrounds/",
+    where: "Craft playgrounds",
+    reason: "Playground demo styling recreates the essay demo.",
   },
 ] as const;

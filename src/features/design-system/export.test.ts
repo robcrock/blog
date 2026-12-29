@@ -2,7 +2,10 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { spacingExceptions } from "@/design-system/spacing";
+import {
+  scaleGroupExemptions,
+  spacingExceptions,
+} from "@/design-system/spacing";
 import { SITE_URL } from "@/shared/lib/constants";
 import { expect, it } from "vitest";
 
@@ -85,6 +88,9 @@ it("includes every contrast pair and marks each one AA for normal text", () => {
 it("includes the spacing and layout fields", () => {
   expect(tokens.spacingAndLayout.spacingScale).toEqual(spacingScale);
   expect(tokens.spacingAndLayout.spacingExceptions).toEqual(spacingExceptions);
+  expect(tokens.spacingAndLayout.scaleGroupExemptions).toEqual(
+    scaleGroupExemptions
+  );
   expect(tokens.spacingAndLayout.contentWidths).toEqual(contentWidths);
   expect(tokens.spacingAndLayout.readingMeasure).toEqual(readingMeasure);
   expect(tokens.spacingAndLayout.breakpoints).toEqual(breakpoints);

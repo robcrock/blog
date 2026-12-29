@@ -1,3 +1,10 @@
+import {
+  fontWeightClass,
+  typeRoleClass,
+  type FontWeightName,
+  type TypeRoleName,
+} from "@/design-system/typography";
+
 export const colorGroups = [
   {
     title: "Surface",
@@ -35,66 +42,66 @@ export const fontFamilies = [
   { name: "Geist Mono", className: "font-mono" },
 ] as const;
 
+function typeRole<Role extends TypeRoleName>(role: Role) {
+  return { name: typeRoleClass(role), role };
+}
+
+function fontWeight<Weight extends FontWeightName>(weight: Weight) {
+  return { name: fontWeightClass(weight) };
+}
+
 export const typeRoles = [
   {
-    name: "text-display",
-    role: "display",
+    ...typeRole("display"),
     size: "clamp(3rem, 1.25rem + 5.5vw, 5.25rem)",
     lineHeight: "1",
     letterSpacing: "-0.02em",
     use: "Home hero name only",
   },
   {
-    name: "text-title",
-    role: "title",
+    ...typeRole("title"),
     size: "clamp(2.25rem, 1.25rem + 3.5vw, 3.75rem)",
     lineHeight: "1.1",
     letterSpacing: "-0.02em",
     use: "Page h1 on list and article pages",
   },
   {
-    name: "text-heading",
-    role: "heading",
+    ...typeRole("heading"),
     size: "clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem)",
     lineHeight: "1.25",
     letterSpacing: "-0.015em",
     use: "Section headings, post titles, header name, project and lab detail h1",
   },
   {
-    name: "text-subheading",
-    role: "subheading",
+    ...typeRole("subheading"),
     size: "1.25rem",
     lineHeight: "1.3",
     letterSpacing: "-0.01em",
     use: "MDX h3, playground titles, design-system section titles",
   },
   {
-    name: "text-lead",
-    role: "lead",
+    ...typeRole("lead"),
     size: "1.125rem",
     lineHeight: "1.55",
     letterSpacing: "0",
     use: "Intro paragraphs and card titles",
   },
   {
-    name: "text-body",
-    role: "body",
+    ...typeRole("body"),
     size: "1rem",
     lineHeight: "1.6",
     letterSpacing: "0",
     use: "Default reading text",
   },
   {
-    name: "text-ui",
-    role: "ui",
+    ...typeRole("ui"),
     size: "0.875rem",
     lineHeight: "1.5",
     letterSpacing: "0",
     use: "Buttons, navigation, descriptions",
   },
   {
-    name: "text-label",
-    role: "label",
+    ...typeRole("label"),
     size: "0.75rem",
     lineHeight: "1.4",
     letterSpacing: "0",
@@ -103,9 +110,9 @@ export const typeRoles = [
 ] as const;
 
 export const fontWeights = [
-  { name: "font-normal", value: "400" },
-  { name: "font-medium", value: "500" },
-  { name: "font-bold", value: "700" },
+  { ...fontWeight("normal"), value: "400" },
+  { ...fontWeight("medium"), value: "500" },
+  { ...fontWeight("bold"), value: "700" },
 ] as const;
 
 export const radiusTokens = [

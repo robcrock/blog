@@ -1,5 +1,8 @@
 import { cn } from "@/design-system/cn";
-import { spacingExceptions } from "@/design-system/spacing";
+import {
+  scaleGroupExemptions,
+  spacingExceptions,
+} from "@/design-system/spacing";
 
 import {
   breakpoints,
@@ -47,6 +50,14 @@ export function SpacingAndLayout() {
               <p className="text-label font-mono">{exception.className}</p>
               <p className="text-muted-foreground text-ui mt-1">
                 {exception.where}. {exception.reason}
+              </p>
+            </li>
+          ))}
+          {scaleGroupExemptions.map((group) => (
+            <li key={group.path}>
+              <p className="text-label font-mono">{group.path}</p>
+              <p className="text-muted-foreground text-ui mt-1">
+                {group.where}. {group.reason}
               </p>
             </li>
           ))}
