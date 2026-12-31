@@ -9,16 +9,16 @@ interface PostsListPageProps {
 
 export function PostsListPage({ posts }: PostsListPageProps) {
   return (
-    <Container className="pt-8 pb-20">
+    <Container className="pt-8 pb-16">
       {/* Page Header */}
       <header className="mb-4 md:mb-8">
         <Link
           href="/"
-          className="inline-flex gap-2 items-center mb-6 text-ui font-medium transition-colors text-muted-foreground hover:text-link"
+          className="inline-flex gap-2 items-center mb-4 text-ui font-medium transition-colors text-muted-foreground hover:text-link"
         >
           ← Back to home
         </Link>
-        <h1 className="text-title mb-6 font-bold">
+        <h1 className="text-title mb-4 font-bold">
           Posts
         </h1>
         <div className="max-w-2xl text-muted-foreground">
@@ -35,12 +35,12 @@ export function PostsListPage({ posts }: PostsListPageProps) {
           <li key={post.slug}>
             <Link
               href={post.url}
-              className="flex flex-col px-8 py-6 rounded-lg border hover:bg-muted hover:shadow-sm hover:border-primary"
+              className="flex flex-col px-8 py-8 rounded-lg border hover:bg-muted hover:shadow-sm hover:border-primary"
               prefetch={true}
             >
-              <div className="flex justify-between mb-6 text-ui font-medium text-muted-foreground">
+              <div className="flex justify-between mb-4 text-ui font-medium text-muted-foreground">
                 <span>{post.topic}</span>
-                <div className="flex gap-3 items-center">
+                <div className="flex gap-2 items-center">
                   <span>{post.readingTime} min</span>
                   <span>{format(new Date(post.date), "MMM d, y")}</span>
                 </div>
@@ -57,7 +57,7 @@ export function PostsListPage({ posts }: PostsListPageProps) {
       </ul>
 
       {posts.length === 0 && (
-        <div className="py-12 text-center text-muted-foreground">
+        <div className="py-16 text-center text-muted-foreground">
           <p>No posts yet. Check back soon!</p>
         </div>
       )}

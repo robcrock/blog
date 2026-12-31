@@ -59,7 +59,7 @@ const TransformerCopyButton = () => {
       size="icon"
       ref={buttonRef}
       onClick={copy}
-      className="absolute top-3 right-4 group"
+      className="absolute top-4 right-4 group"
       aria-label={copied ? "Copied!" : "Copy code"}
     >
       <span className="relative inline-flex size-5">

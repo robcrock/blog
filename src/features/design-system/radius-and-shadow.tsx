@@ -7,7 +7,7 @@ export function RadiusAndShadow() {
     <div className="flex flex-col gap-8">
       <div>
         <h3 className="text-muted-foreground font-mono text-label">Radius</h3>
-        <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2">
+        <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2">
           {radiusTokens.map((token) => (
             <li key={token.name}>
               <div
@@ -25,7 +25,7 @@ export function RadiusAndShadow() {
 
       <div>
         <h3 className="text-muted-foreground font-mono text-label">Shadow</h3>
-        <ul className="mt-4 flex flex-col gap-6">
+        <ul className="mt-4 flex flex-col gap-8">
           {shadowTokens.map((token) => (
             <li key={token.name}>
               <div

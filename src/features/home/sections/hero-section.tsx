@@ -9,7 +9,7 @@ const HeroSection = () => {
   return (
     <section
       id="hero-section"
-      className="grid overflow-hidden relative grid-cols-1 mb-16 md:mb-20 md:h-[75vh] md:min-h-160 md:grid-cols-2"
+      className="grid overflow-hidden relative grid-cols-1 mb-16 md:h-[75vh] md:min-h-160 md:grid-cols-2"
     >
       {/* Left col: dot grid fills the full column */}
       <div className="overflow-hidden aspect-square md:aspect-auto md:h-full">
@@ -17,14 +17,14 @@ const HeroSection = () => {
       </div>
 
       {/* Right col: name, tagline, socials — vertically centered */}
-      <div className="flex flex-col gap-8 py-12 md:px-12 md:pt-44 lg:px-16">
+      <div className="flex flex-col gap-8 py-16 md:px-16 md:pt-44">
         <div>
           <h1 className="text-display font-bold">
             Robert
             <br />
             Crocker
           </h1>
-          <p className="text-lead mt-3 text-muted-foreground">
+          <p className="text-lead mt-4 text-muted-foreground">
             Craft obsessed developer who designs.
           </p>
           <p className="text-body mt-2 max-w-md font-normal text-muted-foreground">

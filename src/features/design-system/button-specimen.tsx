@@ -14,7 +14,7 @@ export function ButtonSpecimen() {
       <UsageNotes notes={buttonUsage} />
       <div>
         <h3 className="text-muted-foreground font-mono text-label">Variant</h3>
-        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-6">
+        <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-8">
           {buttonVariantNames.map((variant) => (
             <li key={variant}>
               <Button type="button" variant={variant}>
@@ -28,7 +28,7 @@ export function ButtonSpecimen() {
 
       <div>
         <h3 className="text-muted-foreground font-mono text-label">Size</h3>
-        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-6">
+        <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-8">
           {buttonSizeNames.map((size) => (
             <li key={size}>
               {size === "icon" ? (
@@ -60,7 +60,7 @@ export function ButtonSpecimen() {
 
       <div>
         <h3 className="text-muted-foreground font-mono text-label">Disabled</h3>
-        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-6">
+        <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-8">
           <li>
             <Button type="button" disabled>
               Button

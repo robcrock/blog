@@ -10,7 +10,7 @@ const linkClass =
 export default function DesignSystemAboutPage() {
   return (
     <DesignSystemDocument path="/design-system">
-      <div className="text-body mt-6 space-y-4 text-pretty">
+      <div className="text-body mt-4 space-y-4 text-pretty">
         <p>
           This is the small design system behind my site, robcrock.com. It
           covers the foundations (tokens and styles), the components, and the

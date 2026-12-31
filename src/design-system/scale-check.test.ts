@@ -45,7 +45,11 @@ it("flags standalone leading and tracking overrides", () => {
 
 it("flags off-scale padding, margin, gap, and space, including variants", () => {
   expect(findScaleIssue("p-5")).toContain("p-5");
-  expect(findScaleIssue("p-5")).toContain("0, 1, 2, 3, 4, 6, 8, 12, 16, 20");
+  expect(findScaleIssue("p-5")).toContain("0, 1, 2, 4, 8, 16");
+  expect(findScaleIssue("p-3")).toContain("p-3");
+  expect(findScaleIssue("gap-6")).toContain("gap-6");
+  expect(findScaleIssue("mb-12")).toContain("mb-12");
+  expect(findScaleIssue("pb-20")).toContain("pb-20");
   expect(findScaleIssue("gap-1.5")).toContain("gap-1.5");
   expect(findScaleIssue("-mt-10")).toContain("-mt-10");
   expect(findScaleIssue("md:px-5")).toContain("md:px-5");
@@ -64,6 +68,7 @@ it("honors documented spacing exceptions", () => {
   expect(findScaleIssue("md:pt-44")).toBeNull();
   expect(findScaleIssue("pr-9")).toBeNull();
   expect(findScaleIssue("scroll-mt-28")).toBeNull();
+  expect(findScaleIssue("scroll-mt-20")).toBeNull();
   expect(findScaleIssue("pt-44")).toContain("pt-44");
 });
 
@@ -107,7 +112,7 @@ it("reports a planted off-scale class in source", () => {
     "leading-none",
   ]);
   expect(findings[0]?.message).toContain("p-5");
-  expect(findings[0]?.message).toContain("20");
+  expect(findings[0]?.message).toContain("16");
 });
 
 it("scans src and stays report-only on the current tree", () => {

@@ -16,7 +16,7 @@ export function CraftDetailPage({
   nextCraft,
 }: CraftDetailPageProps) {
   return (
-    <Container className="pt-8 pb-20 space-y-4">
+    <Container className="pt-8 pb-16 space-y-4">
       {/* Back Navigation */}
       <Link
         href="/craft"

@@ -12,12 +12,12 @@ interface CraftListPageProps {
 
 export function CraftListPage({ crafts }: CraftListPageProps) {
   return (
-    <Container className="pt-8 pb-20">
+    <Container className="pt-8 pb-16">
       {/* Page Header */}
       <header className="mb-8">
         <Link
           href="/#craft"
-          className="inline-flex gap-2 items-center mb-6 text-ui font-medium transition-colors text-muted-foreground hover:text-link"
+          className="inline-flex gap-2 items-center mb-4 text-ui font-medium transition-colors text-muted-foreground hover:text-link"
         >
           ← Back to home
         </Link>
@@ -32,7 +32,7 @@ export function CraftListPage({ crafts }: CraftListPageProps) {
       </header>
 
       {/* Craft Grid */}
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {crafts.map((craft) => (
           <Link
             key={craft.slug}
@@ -85,7 +85,7 @@ export function CraftListPage({ crafts }: CraftListPageProps) {
                 )}
 
                 {/* Hover indicator */}
-                <div className="absolute right-3 top-3 rounded-full bg-primary p-2 text-primary-foreground opacity-0 shadow-sm backdrop-blur-xs transition-opacity group-hover:opacity-100">
+                <div className="absolute right-4 top-4 rounded-full bg-primary p-2 text-primary-foreground opacity-0 shadow-sm backdrop-blur-xs transition-opacity group-hover:opacity-100">
                   <ArrowUpRight className="w-4 h-4" />
                 </div>
               </div>
@@ -110,7 +110,7 @@ export function CraftListPage({ crafts }: CraftListPageProps) {
 
                 {/* Tags */}
                 {craft.tags && craft.tags.length > 0 && (
-                  <div className="mt-3 flex flex-wrap gap-2">
+                  <div className="mt-2 flex flex-wrap gap-2">
                     {craft.tags.slice(0, 3).map((tag) => (
                       <span
                         key={tag}
@@ -128,7 +128,7 @@ export function CraftListPage({ crafts }: CraftListPageProps) {
       </div>
 
       {crafts.length === 0 && (
-        <div className="py-12 text-center text-muted-foreground">
+        <div className="py-16 text-center text-muted-foreground">
           <p>Craft pieces coming soon. Check back shortly.</p>
         </div>
       )}

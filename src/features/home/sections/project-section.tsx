@@ -18,7 +18,7 @@ export default function ProjectsSection() {
   )!;
 
   return (
-    <section id={projectsNavItem.id} className="scroll-mt-20 mb-20">
+    <section id={projectsNavItem.id} className="scroll-mt-20 mb-16">
       {/* Section Header */}
       <div className="flex gap-4 items-center mb-2">
         <h2 className="text-lead whitespace-nowrap">
@@ -37,12 +37,12 @@ export default function ProjectsSection() {
       </div>
 
       {/* Section Description */}
-      <p className="text-ui mb-6 text-muted-foreground">
+      <p className="text-ui mb-8 text-muted-foreground">
         Pixel perfect execution of Frontend Mentor challenges.
       </p>
 
       {/* Projects Grid */}
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {displayedProjects.map((project, index) => (
           <ProjectCard
             key={project.slug}

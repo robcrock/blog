@@ -93,7 +93,7 @@ code {
 }
 
 .post-header {
-  @apply mx-auto mb-12 max-w-4xl;
+  @apply mx-auto mb-8 max-w-4xl;
 }
 
 /* Code block styling for rehype-pretty-code */

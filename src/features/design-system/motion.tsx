@@ -36,7 +36,7 @@ export function Motion() {
           <div
             aria-hidden="true"
             className={cn(
-              "bg-foreground mt-3 ml-2 size-8",
+              "bg-foreground mt-4 ml-2 size-8",
               easePlaying &&
                 "translate-x-52 motion-safe:transition-transform motion-safe:duration-700",
               easePlaying && easeOutQuart.className
@@ -47,7 +47,7 @@ export function Motion() {
           type="button"
           variant="outline"
           size="sm"
-          className="mt-3"
+          className="mt-2"
           aria-label={`Replay ${easeOutQuart.name}`}
           onClick={replayEase}
         >
@@ -76,7 +76,7 @@ export function Motion() {
           type="button"
           variant="outline"
           size="sm"
-          className="mt-3"
+          className="mt-2"
           aria-label={`Replay ${fadeInUp.name}`}
           onClick={replayFade}
         >

@@ -5,13 +5,9 @@ const spacingWidthClass = {
   0: "w-0",
   1: "w-1",
   2: "w-2",
-  3: "w-3",
   4: "w-4",
-  6: "w-6",
   8: "w-8",
-  12: "w-12",
   16: "w-16",
-  20: "w-20",
 } as const satisfies Record<(typeof spacingSteps)[number], string>;
 
 const spacingUnitRem = Number.parseFloat(defaultTheme.spacing[1]);
