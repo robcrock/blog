@@ -97,7 +97,7 @@ it("includes the spacing and layout fields", () => {
   expect(tokens.spacingAndLayout.pageGutter).toEqual(pageGutter);
   expect(tokens.spacingAndLayout.headerSpacers).toEqual(headerSpacers);
   expect(tokens.spacingAndLayout.spacingScale.map((step) => step.name)).toEqual(
-    ["0", "1", "2", "3", "4", "6", "8", "12", "16", "20"]
+    ["0", "1", "2", "4", "8", "16"]
   );
   expect(tokens.spacingAndLayout.contentWidths.length).toBeGreaterThan(0);
   expect(tokens.spacingAndLayout.breakpoints.length).toBeGreaterThan(0);

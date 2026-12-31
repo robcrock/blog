@@ -113,8 +113,8 @@ it("matches the spacing scale to the Tailwind theme", () => {
   expect(tokens).not.toMatch(/--spacing(?:-[a-z0-9]+)?:\s*initial/);
   expect(globals).not.toMatch(/--spacing(?:-[a-z0-9]+)?:\s*initial/);
 
-  expect(spacingSteps).toEqual([0, 1, 2, 3, 4, 6, 8, 12, 16, 20]);
-  expect(spacingScaleSteps).toEqual([1, 2, 3, 4, 6, 8, 12, 16, 20]);
+  expect(spacingSteps).toEqual([0, 1, 2, 4, 8, 16]);
+  expect(spacingScaleSteps).toEqual([1, 2, 4, 8, 16]);
   expect(spacingScale.map((step) => step.name)).toEqual(
     spacingSteps.map(String)
   );
@@ -310,4 +310,7 @@ it("keeps padding, margin, gap, and space on the documented scale", () => {
   expect(
     read("src/features/design-system/design-system-document.tsx")
   ).toContain("scroll-mt-28");
+  expect(read("src/features/home/sections/craft-section.tsx")).toContain(
+    "scroll-mt-20"
+  );
 });

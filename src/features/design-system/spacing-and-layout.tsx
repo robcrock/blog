@@ -24,9 +24,9 @@ export function SpacingAndLayout() {
         <p className="text-muted-foreground text-label mt-4 font-mono">
           {`${spacingUnit.name} ${spacingUnit.label}`}
         </p>
-        <ul className="scrollbar-thumb-muted-foreground [&::-webkit-scrollbar-thumb]:bg-muted-foreground mt-4 flex scrollbar-thin scrollbar-track-transparent flex-col gap-3 overflow-x-auto [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full">
+        <ul className="scrollbar-thumb-muted-foreground [&::-webkit-scrollbar-thumb]:bg-muted-foreground mt-4 flex scrollbar-thin scrollbar-track-transparent flex-col gap-2 overflow-x-auto [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full">
           {spacingScale.map((step) => (
-            <li key={step.name} className="flex items-center gap-3">
+            <li key={step.name} className="flex items-center gap-2">
               <div
                 aria-hidden="true"
                 className={cn("bg-foreground h-4 shrink-0", step.widthClass)}
@@ -44,7 +44,7 @@ export function SpacingAndLayout() {
         <h3 className="text-muted-foreground text-label font-mono">
           Exception
         </h3>
-        <ul className="mt-4 flex flex-col gap-3">
+        <ul className="mt-4 flex flex-col gap-2">
           {spacingExceptions.map((exception) => (
             <li key={`${exception.className}-${exception.where}`}>
               <p className="text-label font-mono">{exception.className}</p>
@@ -66,7 +66,7 @@ export function SpacingAndLayout() {
 
       <div>
         <h3 className="text-muted-foreground text-label font-mono">Width</h3>
-        <ul className="mt-4 flex flex-col gap-6">
+        <ul className="mt-4 flex flex-col gap-8">
           {[
             ...contentWidths.map((width) => ({
               name: width.name,
@@ -104,7 +104,7 @@ export function SpacingAndLayout() {
         <h3 className="text-muted-foreground text-label font-mono">
           Breakpoint
         </h3>
-        <ul className="mt-4 flex flex-col gap-6">
+        <ul className="mt-4 flex flex-col gap-8">
           {breakpoints.map((breakpoint) => (
             <li key={breakpoint.name}>
               <p className="text-label font-mono">{breakpoint.token}</p>
@@ -120,7 +120,7 @@ export function SpacingAndLayout() {
         <h3 className="text-muted-foreground text-label font-mono">Gutter</h3>
         <div className="border-border mt-4 border">
           <div className={pageGutter.className}>
-            <div className="bg-muted py-3">
+            <div className="bg-muted py-2">
               <p className="text-muted-foreground text-label text-center font-mono">
                 {pageGutter.className} {pageGutter.label}
               </p>
@@ -134,7 +134,7 @@ export function SpacingAndLayout() {
 
       <div>
         <h3 className="text-muted-foreground text-label font-mono">Header</h3>
-        <ul className="mt-4 flex flex-col gap-6">
+        <ul className="mt-4 flex flex-col gap-8">
           {headerSpacers.map((spacer) => (
             <li key={spacer.className}>
               <div

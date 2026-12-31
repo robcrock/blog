@@ -11,7 +11,7 @@ export function Typography() {
       <UsageNotes notes={typographyUsage} />
       <div>
         <h3 className="text-muted-foreground font-mono text-label">Family</h3>
-        <ul className="mt-4 flex flex-col gap-6">
+        <ul className="mt-4 flex flex-col gap-8">
           {fontFamilies.map((font) => (
             <li key={font.name}>
               <p className={cn("text-heading", font.className)}>{sentence}</p>
@@ -25,7 +25,7 @@ export function Typography() {
 
       <div>
         <h3 className="text-muted-foreground font-mono text-label">Role</h3>
-        <ul className="mt-4 flex flex-col gap-6">
+        <ul className="mt-4 flex flex-col gap-8">
           {typeRoles.map((role) => (
             <li key={role.name}>
               <p className={role.name}>{sentence}</p>
@@ -41,7 +41,7 @@ export function Typography() {
 
       <div>
         <h3 className="text-muted-foreground font-mono text-label">Weight</h3>
-        <ul className="mt-4 flex flex-col gap-6">
+        <ul className="mt-4 flex flex-col gap-8">
           {fontWeights.map((step) => (
             <li key={step.name}>
               <p className={cn("text-heading", step.name)}>{sentence}</p>

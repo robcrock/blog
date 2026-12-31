@@ -17,16 +17,16 @@ export const metadata = {
 
 export default function LabPage() {
   return (
-    <Container className="pt-8 pb-20">
-      <header className="mb-12">
+    <Container className="pt-8 pb-16">
+      <header className="mb-8">
         <Link
           href="/#lab"
-          className="mb-6 inline-flex items-center gap-2 text-ui font-medium text-muted-foreground transition-colors hover:text-link"
+          className="mb-4 inline-flex items-center gap-2 text-ui font-medium text-muted-foreground transition-colors hover:text-link"
         >
           ← Back to home
         </Link>
 
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
           <h1 className="text-title font-bold text-balance">
             Lab
           </h1>
@@ -64,7 +64,7 @@ export default function LabPage() {
                   {exhibits[0].number}–{exhibits[exhibits.length - 1].number}
                 </span>
               </div>
-              <p className="text-ui mb-6 max-w-2xl text-pretty text-muted-foreground">
+              <p className="text-ui mb-8 max-w-2xl text-pretty text-muted-foreground">
                 {chapter.intro}
               </p>
 
@@ -74,7 +74,7 @@ export default function LabPage() {
         })}
       </div>
 
-      <p className="text-ui mt-12 text-muted-foreground">
+      <p className="text-ui mt-16 text-muted-foreground">
         Several of these grew into long-form write-ups —{" "}
         <Link
           href="/craft"

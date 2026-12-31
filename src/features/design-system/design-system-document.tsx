@@ -61,7 +61,7 @@ export function DesignSystemDocument({
                 className="scroll-mt-28 py-8"
               >
                 <h2 className={sectionHeadingClass}>{section.title}</h2>
-                <div className="mt-6">
+                <div className="mt-4">
                   <Specimen />
                 </div>
               </section>

@@ -27,14 +27,14 @@ export function Playground({
       )}
     >
       {title && (
-        <div className="px-6 py-4 border-b border-border">
+        <div className="px-8 py-4 border-b border-border">
           <Heading className="text-subheading mb-1 font-bold">{title}</Heading>
           {description && (
             <p className="text-ui text-muted-foreground">{description}</p>
           )}
         </div>
       )}
-      <div className="p-6">{children}</div>
+      <div className="p-8">{children}</div>
     </div>
   );
 }

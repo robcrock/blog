@@ -29,7 +29,7 @@ export const Default = meta.story({
     await expect(
       canvas.getByText(`${spacingUnit.name} ${spacingUnit.label}`)
     ).toBeVisible();
-    await expect(canvas.getByText("20 5rem · 80px")).toBeVisible();
+    await expect(canvas.getByText("16 4rem · 64px")).toBeVisible();
     await expect(canvas.getByText("0 0px reset")).toBeVisible();
   },
 });

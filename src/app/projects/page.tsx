@@ -17,12 +17,12 @@ export default function ProjectsPage() {
   }
 
   return (
-    <Container className="pt-8 pb-20">
+    <Container className="pt-8 pb-16">
       {/* Page Header */}
       <header className="mb-8">
         <Link
           href="/#projects"
-          className="inline-flex gap-2 items-center mb-6 text-ui font-medium transition-colors text-muted-foreground hover:text-link"
+          className="inline-flex gap-2 items-center mb-4 text-ui font-medium transition-colors text-muted-foreground hover:text-link"
         >
           ← Back to home
         </Link>
@@ -36,7 +36,7 @@ export default function ProjectsPage() {
       </header>
 
       {/* Projects Grid */}
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {PROJECTS.map((project) => (
           <ProjectCard key={project.slug} project={project} headingLevel="h2" />
         ))}

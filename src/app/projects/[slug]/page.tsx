@@ -38,16 +38,16 @@ export default async function ProjectPage({ params }: PageProps) {
   const next = PROJECTS[index + 1];
 
   return (
-    <Container className="pt-8 pb-20">
+    <Container className="pt-8 pb-16">
       <header className="mb-8">
         <Link
           href="/#projects"
-          className="mb-6 inline-flex items-center gap-2 text-ui font-medium text-muted-foreground transition-colors hover:text-link"
+          className="mb-4 inline-flex items-center gap-2 text-ui font-medium text-muted-foreground transition-colors hover:text-link"
         >
           ← Back to work
         </Link>
 
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
           <h1 className="text-heading font-bold text-balance">
             {project.title}
           </h1>
@@ -63,7 +63,7 @@ export default async function ProjectPage({ params }: PageProps) {
           </div>
         </div>
 
-        <p className="text-lead mt-3 max-w-2xl text-pretty text-muted-foreground">
+        <p className="text-lead mt-4 max-w-2xl text-pretty text-muted-foreground">
           {project.description}
         </p>
       </header>
@@ -99,7 +99,7 @@ export default async function ProjectPage({ params }: PageProps) {
       </div>
 
       {project.repoUrl && (
-        <p className="text-ui mt-6 text-muted-foreground">
+        <p className="text-ui mt-4 text-muted-foreground">
           <a
             href={project.repoUrl}
             target="_blank"
@@ -115,7 +115,7 @@ export default async function ProjectPage({ params }: PageProps) {
       {/* Prev / next project */}
       <nav
         aria-label="Project navigation"
-        className="mt-12 flex items-stretch justify-between gap-4 border-t border-border pt-6"
+        className="mt-16 flex items-stretch justify-between gap-4 border-t border-border pt-4"
       >
         {prev ? (
           <Link

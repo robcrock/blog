@@ -86,7 +86,7 @@ export function ExhibitCode({ files }: ExhibitCodeProps) {
       </div>
 
       {files.length > 1 && (
-        <p className="border-b border-border bg-muted/30 px-3 py-2 font-mono text-label uppercase text-muted-foreground sm:hidden">
+        <p className="border-b border-border bg-muted/30 px-4 py-2 font-mono text-label uppercase text-muted-foreground sm:hidden">
           <span aria-hidden>↔</span> Swipe file tabs
         </p>
       )}

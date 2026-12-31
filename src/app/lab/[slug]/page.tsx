@@ -44,17 +44,17 @@ export default async function ExhibitPage({ params }: PageProps) {
   const { Component, src } = exhibit;
 
   return (
-    <Container className="pt-8 pb-20">
+    <Container className="pt-8 pb-16">
       <header className="mb-8">
         <Link
           href="/lab"
-          className="mb-6 inline-flex items-center gap-2 text-ui font-medium text-muted-foreground transition-colors hover:text-link"
+          className="mb-4 inline-flex items-center gap-2 text-ui font-medium text-muted-foreground transition-colors hover:text-link"
         >
           ← Back to the lab
         </Link>
 
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <h1 className="text-heading flex items-baseline gap-3 font-bold text-balance">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+          <h1 className="text-heading flex items-baseline gap-2 font-bold text-balance">
             <span className="font-mono text-ui font-normal text-muted-foreground tabular-nums">
               {exhibit.number}
             </span>
@@ -65,7 +65,7 @@ export default async function ExhibitPage({ params }: PageProps) {
           </p>
         </div>
 
-        <p className="text-lead mt-3 max-w-2xl text-pretty text-muted-foreground">
+        <p className="text-lead mt-4 max-w-2xl text-pretty text-muted-foreground">
           {exhibit.description}
         </p>
       </header>
@@ -93,7 +93,7 @@ export default async function ExhibitPage({ params }: PageProps) {
 
       {/* Source code */}
       {files.length > 0 && (
-        <section aria-label="Source code" className="mt-12">
+        <section aria-label="Source code" className="mt-16">
           <div className="mb-4 flex items-baseline gap-4">
             <h2 className="text-lead font-medium">Source</h2>
             <div className="h-px flex-1 self-center bg-border" />
@@ -122,7 +122,7 @@ export default async function ExhibitPage({ params }: PageProps) {
       {/* Prev / next specimen */}
       <nav
         aria-label="Specimen navigation"
-        className="mt-12 flex items-stretch justify-between gap-4 border-t border-border pt-6"
+        className="mt-16 flex items-stretch justify-between gap-4 border-t border-border pt-4"
       >
         {prev ? (
           <Link

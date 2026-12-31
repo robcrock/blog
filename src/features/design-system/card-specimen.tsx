@@ -29,7 +29,7 @@ export function CardSpecimen() {
   return (
     <div className="flex flex-col gap-8">
       <UsageNotes notes={cardUsage} />
-      <ul className="flex flex-col gap-6">
+      <ul className="flex flex-col gap-8">
         {cardInteractions.map((interaction) => {
           const sample = cardSamples[interaction];
           return (

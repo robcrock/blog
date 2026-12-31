@@ -10,7 +10,7 @@ export default function LabSection() {
   );
 
   return (
-    <section id="lab" className="mb-20 scroll-mt-20">
+    <section id="lab" className="mb-16 scroll-mt-20">
       {/* Section Header */}
       <div className="mb-2 flex items-center gap-4">
         <h2 className="text-lead whitespace-nowrap">LAB</h2>
@@ -25,7 +25,7 @@ export default function LabSection() {
       </div>
 
       {/* Section Description */}
-      <p className="text-ui mb-6 text-muted-foreground">
+      <p className="text-ui mb-8 text-muted-foreground">
         Quick, live studies of animation and interaction you can play with.
       </p>
 

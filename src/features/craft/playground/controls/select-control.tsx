@@ -26,7 +26,7 @@ export function SelectControl<T extends string | number>({
         value={value}
         onChange={(e) => onChange(e.target.value as T)}
         className={cn(
-          "min-h-11 w-full rounded px-3 py-2",
+          "min-h-11 w-full rounded px-4 py-2",
           "border-border border bg-background",
           "text-body text-foreground sm:text-ui",
           "focus:ring-ring focus:outline-hidden focus:ring-2 focus:ring-offset-2",

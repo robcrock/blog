@@ -43,11 +43,11 @@ export const mdxComponents = {
   DistanceTrianglePlayground,
   // Figure element wraps code blocks with copy directive - needs grid column styling
   figure: (props: ComponentPropsWithoutRef<"figure">) => (
-    <figure className="col-span-3 col-start-1 mb-3" {...props} />
+    <figure className="col-span-3 col-start-1 mb-4" {...props} />
   ),
   h1: (props: HeadingProps) => (
     <h1
-      className="text-title col-span-3 mb-8 font-bold text-foreground md:col-span-1 md:col-start-2 md:mb-12"
+      className="text-title col-span-3 mb-8 font-bold text-foreground md:col-span-1 md:col-start-2"
       {...props}
     />
   ),
@@ -59,13 +59,13 @@ export const mdxComponents = {
   ),
   h3: (props: HeadingProps) => (
     <h3
-      className="text-subheading col-span-3 mt-3 mb-2 font-bold text-foreground md:col-span-1 md:col-start-2"
+      className="text-subheading col-span-3 mt-2 mb-2 font-bold text-foreground md:col-span-1 md:col-start-2"
       {...props}
     />
   ),
   p: (props: ParagraphProps) => (
     <p
-      className="text-lead col-span-3 mb-3 text-foreground md:col-span-1 md:col-start-2"
+      className="text-lead col-span-3 mb-4 text-foreground md:col-span-1 md:col-start-2"
       {...props}
     />
   ),
@@ -79,19 +79,19 @@ export const mdxComponents = {
   ),
   blockquote: (props: BlockquoteProps) => (
     <blockquote
-      className="col-span-3 mb-8 rounded-r-lg border-l-4 border-border bg-muted py-4 pl-6 md:col-span-1 md:col-start-2 [&>p:first-of-type]:mt-0 [&>p:last-of-type]:mb-0 [&>p]:text-muted-foreground"
+      className="col-span-3 mb-8 rounded-r-lg border-l-4 border-border bg-muted py-4 pl-8 md:col-span-1 md:col-start-2 [&>p:first-of-type]:mt-0 [&>p:last-of-type]:mb-0 [&>p]:text-muted-foreground"
       {...props}
     />
   ),
   ul: (props: ListProps) => (
     <ul
-      className="text-lead col-span-3 pl-6 mb-3 space-y-3 list-disc list-outside text-foreground md:col-span-1 md:col-start-2"
+      className="text-lead col-span-3 pl-8 mb-4 space-y-2 list-disc list-outside text-foreground md:col-span-1 md:col-start-2"
       {...props}
     />
   ),
   ol: (props: ListProps) => (
     <ol
-      className="text-lead col-span-3 pl-6 mb-3 space-y-3 list-decimal list-outside text-foreground md:col-span-1 md:col-start-2"
+      className="text-lead col-span-3 pl-8 mb-4 space-y-2 list-decimal list-outside text-foreground md:col-span-1 md:col-start-2"
       {...props}
     />
   ),

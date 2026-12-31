@@ -49,7 +49,7 @@ export function ColorPalette() {
         <ul className="divide-border mt-4 divide-y">
           {rows.map((row) => (
             <li key={`${row.foreground}-${row.background}`} className="py-4">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2">
                 <span
                   aria-hidden="true"
                   className={cn(
@@ -63,7 +63,7 @@ export function ColorPalette() {
                   {row.foreground} on {row.background}
                 </p>
               </div>
-              <dl className="mt-3 grid grid-cols-2 gap-4">
+              <dl className="mt-2 grid grid-cols-2 gap-4">
                 <div data-theme="light">
                   <dt className="text-muted-foreground font-mono text-label">
                     Light
@@ -90,7 +90,7 @@ export function ColorPalette() {
           <h3 className="text-muted-foreground font-mono text-label">
             {group.title}
           </h3>
-          <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3">
+          <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3">
             {group.tokens.map((token) => (
               <li key={token.name}>
                 <div

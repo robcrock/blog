@@ -57,7 +57,7 @@ export default function Header() {
       >
         <div className="container relative flex flex-col items-center px-4 py-2 mx-auto max-w-6xl md:flex-row">
           {/* Logo and name container - appears first on mobile */}
-          <div className="flex gap-1 items-center -ml-3 w-full md:w-auto md:gap-4">
+          <div className="flex gap-1 items-center -ml-2 w-full md:w-auto md:gap-4">
             <div className="shrink-0">
               <Link
                 href="/"

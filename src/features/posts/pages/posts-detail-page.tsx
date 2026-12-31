@@ -10,7 +10,7 @@ interface PostsDetailPageProps {
 
 export function PostsDetailPage({ post }: PostsDetailPageProps) {
   return (
-    <Container className="pt-8 pb-20 space-y-4">
+    <Container className="pt-8 pb-16 space-y-4">
       {/* Back Navigation - matches Container from posts page */}
       <Link
         href="/posts"
@@ -20,7 +20,7 @@ export function PostsDetailPage({ post }: PostsDetailPageProps) {
       </Link>
       <article className="grid grid-cols-[1fr_min(700px,100%)_1fr] w-full max-w-215 mx-auto">
         {/* Post Header */}
-        <header className="col-span-3 md:col-start-2 md:col-span-1 mb-12">
+        <header className="col-span-3 md:col-start-2 md:col-span-1 mb-8">
           <div className="mb-4 flex flex-col gap-1 text-ui font-medium text-muted-foreground md:flex-row md:items-center md:gap-4">
             <span className="uppercase max-md:whitespace-nowrap">
               {post.topic}

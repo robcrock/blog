@@ -12,7 +12,7 @@ export const typographyUsage = [
 ] as const;
 
 export const spacingUsage = [
-  "Use 1, 2, 3, 4, 6, 8, 12, 16, or 20 for padding, margin, gap, and space. Use 0 to reset those values. Tailwind's other spacing utilities still compile.",
+  "Use 1, 2, 4, 8, or 16 for padding, margin, gap, and space. Use 0 to reset those values. Tailwind's other spacing utilities still compile.",
   "Keep width, height, size, inset, and content widths off this list. Header spacer heights stay `h-17.5` and `md:h-21`.",
   "Leave a documented exception when a value clears the fixed header or reserves a control's size. Lab exhibit internals and craft playground demos keep their recreated classes as a group.",
 ] as const;

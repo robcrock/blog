@@ -77,7 +77,7 @@ export function DesignSystemOutline() {
       className="sticky top-24 hidden w-44 shrink-0 self-start lg:block"
     >
       <p className="text-muted-foreground text-label font-medium">On this page</p>
-      <ul className="mt-3 flex flex-col gap-2">
+      <ul className="mt-2 flex flex-col gap-2">
         {sections.map((section) => {
           const active = section.id === activeId;
           return (
