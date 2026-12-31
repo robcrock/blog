@@ -1,7 +1,7 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
+node_modules/
 /.pnp
 .pnp.js
 
@@ -53,3 +53,17 @@ codesandboxes/_extracted
 
 # local decision log for this verification skill
 .audit/verify-robcrock.tsv
+
+# leftover local folders deleted from the repo in PR #31
+/design-system/
+/scripts/ds-extract/
+
+# Emil Kowalski course skills belong at user level, not in this public repo
+.claude/skills/emil-*
+.cursor/skills/emil-*
+.codex/skills/emil-*
+.gemini/skills/emil-*
+.gemini/antigravity/skills/emil-*
+.pi/skills/emil-*
+.agents/skills/emil-*
+.windsurf/rules/emil-*
