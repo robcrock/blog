@@ -2,13 +2,11 @@
 // require it at this exact path for MDX component resolution.
 import {
   isValidElement,
-  type ComponentProps,
   type ComponentPropsWithoutRef,
   type ReactNode,
 } from "react";
 
 import PostImage from "@/features/posts/post-image";
-import { SandpackEditor } from "@/features/posts/sandpack-editor";
 import TransformerCopyButton from "@/features/posts/transformer-copy-button";
 import {
   ClampedNormalizePlayground,
@@ -27,15 +25,6 @@ type ListItemProps = ComponentPropsWithoutRef<"li">;
 type AnchorProps = ComponentPropsWithoutRef<"a">;
 type BlockquoteProps = ComponentPropsWithoutRef<"blockquote">;
 
-// Wrapper component for SandpackEditor to apply grid spanning
-const SandpackEditorWrapper = (
-  props: ComponentProps<typeof SandpackEditor>
-) => (
-  <div className="col-span-3 col-start-1 my-8">
-    <SandpackEditor {...props} />
-  </div>
-);
-
 // Wrapper so ProximityReveal appears below the header (full-width row)
 const ProximityRevealWrapper = () => (
   <div className="col-span-3 col-start-1 mb-8">
@@ -45,7 +34,6 @@ const ProximityRevealWrapper = () => (
 
 const mdxComponents = {
   PostImage,
-  SandpackEditor: SandpackEditorWrapper,
   // Playground components
   ClampedNormalizePlayground,
   TransformPlayground,
