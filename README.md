@@ -4,9 +4,9 @@ Robert Crocker's personal site and blog. The same Next.js app also has lab, craf
 
 ## Stack
 
-- Next.js 16.0.10. `pnpm dev` runs `contentlayer2 build` and then `next dev --turbopack`. `pnpm build` runs `contentlayer2 build` and then `next build`.
+- Next.js 16.0.10. `pnpm dev` runs `next dev --turbopack`. `pnpm build` runs `next build`.
 - React 19.2.3.
-- contentlayer2 `^0.5.8` compiles MDX from `content/`.
+- `@mdx-js/mdx` compiles MDX from `content/` on the server. `src/features/content` reads frontmatter and computes `slug`, `url`, and `readingTime`.
 - Tailwind CSS `^4.3.5`, CSS-first. `src/app/globals.css` starts with `@import "tailwindcss"` and imports `src/design-system/tokens.css`, which defines tokens with `@theme`. `postcss.config.js` uses `@tailwindcss/postcss`. There is no `tailwind.config` file.
 - Storybook 11.0.1. Stories use Component Story Format factories. `.storybook/preview.tsx` calls `definePreview`. Story files call `preview.meta` and `meta.story`. `vitest.config.ts` runs those stories in headless Chromium with Vitest and Playwright.
 - vite-plus 1.8.0. `pnpm check` runs `vp check`. `vite.config.ts` sets `check.fmt` and `check.lint` to false, so that command typechecks.
@@ -26,9 +26,9 @@ Robert Crocker's personal site and blog. The same Next.js app also has lab, craf
 
 ## Posts
 
-Posts are MDX files in `content/posts/`. contentlayer2 requires `title`, `topic`, and `date`. `description` is optional. `published` is optional and defaults to true. Generated fields are `slug`, `url`, and `readingTime`.
+Posts are MDX files in `content/posts/`. Each post requires `title`, `topic`, and `date`. `description` is optional. `published` is optional and defaults to true. Computed fields are `slug`, `url`, and `readingTime`.
 
-Create `content/posts/<slug>.mdx` with that frontmatter. Then run `pnpm dev`, `pnpm build`, or `pnpm contentlayer`.
+Create `content/posts/<slug>.mdx` with that frontmatter. Then run `pnpm dev` or `pnpm build`.
 
 ## RSS
 

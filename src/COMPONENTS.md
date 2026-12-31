@@ -40,7 +40,7 @@ React components the Next.js app imports. Storybook-only files are not in this l
 - PostsDetailPage: one post. It renders `Container` and `MDXContent`. `@/features/posts`
 - CraftListPage: the craft index. Each card is `Card`. `@/features/craft`
 - CraftDetailPage: one craft essay. It renders `Container` and `MDXContent`. `@/features/craft`
-- MDXContent: compiled MDX with the map from `src/mdx-components.tsx`. `@/features/posts/mdx-content`
+- MDXContent: server-rendered MDX with the map from `src/mdx-components.tsx`. `@/features/posts/mdx-content`
 - PostImage: an MDX image inside `AspectRatio`. `content/posts/hiding-scrollbars-in-tailwind.mdx` uses the tag. Use `aspect-video` on `ProjectCard` for a project image. `@/features/posts/post-image`
 
 Element tags `h1`, `h2`, `h3`, `p`, `a`, `ul`, `ol`, `li`, `blockquote`, `code`, `pre`, and `figure` are functions in `src/mdx-components.tsx`. There is no separate typography component. `pre` renders `TransformerCopyButton`.
@@ -99,4 +99,4 @@ Playground colors are `--color-playground-*` on `html` in `src/features/craft/pl
 - Motion: `--ease-out-quart` and the fade-in-up animation. Each has a replay control. `@/features/design-system/motion`
 - ButtonSpecimen: every Button variant and size, and a disabled Button, with a mono label and guidance for which variant to use. Use Button in the product. `@/features/design-system/button-specimen`
 - CardSpecimen: each Card interaction, with a mono label and guidance for which interaction to use. Card specimens use short title and description copy. Use Card in the product. `@/features/design-system/card-specimen`
-- Content: article text as posts render it. Headings, the paragraph, lists, the blockquote, and inline code use the map in `src/mdx-components.tsx`. The code block is the compiled `content/design-system/code-sample.mdx` sample, rendered with the same `getMDXComponent` runtime posts use. `@/features/design-system/content`
+- Content: article text as posts render it. Headings, the paragraph, lists, the blockquote, and inline code use the map in `src/mdx-components.tsx`. The code block is the compiled `content/design-system/code-sample.mdx` sample, rendered with the same MDX pipeline posts use. `@/features/design-system/content`

@@ -5,7 +5,6 @@ const ignorePatterns = [
   "out/**",
   "build/**",
   "next-env.d.ts",
-  ".contentlayer/**",
   "node_modules/**",
   "storybook-static/**",
   "public/**",

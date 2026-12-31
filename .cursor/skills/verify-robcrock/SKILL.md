@@ -21,15 +21,15 @@ Start the repo dev script on `127.0.0.1:4173`.
 node .cursor/skills/verify-robcrock/verify-robcrock.mjs launch
 ```
 
-That runs `contentlayer2 build && next dev --turbopack --port <port> --hostname 127.0.0.1` through `pnpm exec`. Those are the same programs as `pnpm dev`. Pass `--port` when 4173 is taken by a process this CLI did not start.
+That runs `next dev --turbopack --port <port> --hostname 127.0.0.1` through `pnpm exec`. That is the same program as `pnpm dev`. Pass `--port` when 4173 is taken by a process this CLI did not start.
 
 `pnpm dev -- --port` is the wrong invocation here. pnpm appends a literal `--`, and Next treats the following token as a project directory.
 
-Ready means a reader can use the page. `GET /` returns 200 and the HTML contains `Robert Crocker`. A listening port is not enough. The wait is 180 seconds. Contentlayer runs before Next answers.
+Ready means a reader can use the page. `GET /` returns 200 and the HTML contains `Robert Crocker`. A listening port is not enough. The wait is 180 seconds.
 
 The pid, port, and url are written to `.cursor/skills/verify-robcrock/.run/state.json`. The server log is `.cursor/skills/verify-robcrock/.run/server.log`. Both are gitignored.
 
-One checkout runs one verification server. Next writes `.next` and `.contentlayer` in the repo, so a second server in this same tree would share that state. If launch finds the recorded server healthy, it returns `action` `already-running` and does not start another. A second git checkout can run its own server on another port.
+One checkout runs one verification server. Next writes `.next` in the repo, so a second server in this same tree would share that state. If launch finds the recorded server healthy, it returns `action` `already-running` and does not start another. A second git checkout can run its own server on another port.
 
 Launch sets `VERIFY_ROBCROCK=1` on the server process. Teardown uses that marker.
 

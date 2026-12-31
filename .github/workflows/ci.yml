@@ -36,9 +36,6 @@ jobs:
       - name: Lint
         run: pnpm lint
 
-      - name: Generate contentlayer
-        run: pnpm contentlayer
-
       - name: Check
         run: pnpm check
 

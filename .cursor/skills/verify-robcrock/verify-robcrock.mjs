@@ -24,7 +24,7 @@ const commands = {
     summary: "Start pnpm dev for this checkout and wait until GET / is usable.",
     usage: "launch [--port <n>]",
     details: [
-    "Runs contentlayer2 build && next dev --turbopack on 127.0.0.1.",
+    "Runs next dev --turbopack on 127.0.0.1.",
     "The default port is 4173.",
       "Ready means GET / returns 200 and the HTML contains Robert Crocker.",
       "If this checkout already has a healthy verification server, launch returns it.",
@@ -742,7 +742,7 @@ async function launch(flags) {
       "exec",
       "sh",
       "-c",
-      `contentlayer2 build && next dev --turbopack --port ${requested} --hostname 127.0.0.1`,
+      `next dev --turbopack --port ${requested} --hostname 127.0.0.1`,
     ],
     {
       cwd: repoRoot,

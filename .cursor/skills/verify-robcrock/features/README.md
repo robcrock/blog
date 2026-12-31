@@ -9,7 +9,7 @@ This directory is the maintained source for verifying reader-facing behavior of 
 - The server listens on `http://127.0.0.1:4173` unless launch was given another `--port`.
 - Run `doctor` and require `"ok": true` before driving.
 - Drive only the server recorded in `.cursor/skills/verify-robcrock/.run/state.json`.
-- One checkout hosts one verification server. `.next` and `.contentlayer` are shared in the tree.
+- One checkout hosts one verification server. `.next` is shared in the tree.
 
 ## Driving conventions
 

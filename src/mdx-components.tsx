@@ -1,5 +1,4 @@
-// This file must remain at src/mdx-components.tsx — Next.js and contentlayer2
-// require it at this exact path for MDX component resolution.
+// MDX element map for posts, craft essays, and the design-system code sample.
 import {
   isValidElement,
   type ComponentPropsWithoutRef,
@@ -32,7 +31,7 @@ const ProximityRevealWrapper = () => (
   </div>
 );
 
-const mdxComponents = {
+export const mdxComponents = {
   PostImage,
   // Playground components
   ClampedNormalizePlayground,

@@ -1,6 +1,6 @@
 import Container from "@/shared/layout/container";
 import { MDXContent } from "@/features/posts/mdx-content";
-import type { Craft } from "contentlayer/generated";
+import type { Craft } from "@/features/content";
 import { format } from "date-fns";
 import Link from "next/link";
 
@@ -59,7 +59,7 @@ export function CraftDetailPage({
         </header>
 
         {/* Craft Content - MDX with embedded interactive components */}
-        <MDXContent code={craft.body.code} />
+        <MDXContent source={craft.body.raw} />
 
         {/* Craft Footer - Prev/Next Navigation */}
         <footer className="col-span-3 pt-8 mt-16 border-t md:col-start-2 md:col-span-1 border-border">

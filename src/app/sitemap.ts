@@ -1,7 +1,7 @@
 import { designSystemPages } from "@/features/design-system/catalog";
 import { EXHIBITS } from "@/features/lab";
 import { PROJECTS, SITE_URL } from "@/shared/lib/constants";
-import { allCrafts, allPosts } from "contentlayer/generated";
+import { getAllCrafts, getAllPosts } from "@/features/content";
 import { compareDesc } from "date-fns";
 import type { MetadataRoute } from "next";
 
@@ -19,11 +19,11 @@ function absoluteUrl(path: string): string {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const posts = allPosts
+  const posts = getAllPosts()
     .filter((post) => post.published)
     .sort((a, b) => compareDesc(new Date(a.date), new Date(b.date)));
 
-  const crafts = allCrafts
+  const crafts = getAllCrafts()
     .filter((craft) => craft.published)
     .sort((a, b) => compareDesc(new Date(a.date), new Date(b.date)));
 
