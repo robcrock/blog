@@ -104,7 +104,7 @@ Routes that render this feature, and stay routes:
 - `src/app/llms.txt/route.ts` — `buildLlmsTxt`
 - `src/app/sitemap.ts` — `designSystemPages`
 
-`content/design-system/code-sample.mdx` is the code-block sample. `contentlayer.config.ts` registers it as `DesignSystemSample` (`filePathPattern: "design-system/**/*.mdx"`). `src/mdx-components.tsx` stays at that path. The file says Next.js and contentlayer2 require it there. It imports posts and craft playgrounds, so it cannot move into the library.
+`content/design-system/code-sample.mdx` is the code-block sample. `src/features/content` loads it as a design-system sample. `src/mdx-components.tsx` stays at that path. It imports posts and craft playgrounds, so it cannot move into the library.
 
 ### Site chrome that consumes the system
 
@@ -138,7 +138,7 @@ No `src/hooks` and no `src/shared/icons`. `config/components.json` aliases `@/ho
 | `stylelint.config.mjs` | Extends `systomic/configs/stylelint.mjs`. `focus-visible` and `origin-aware-scale` at warning. |
 | `scripts/lint-systomic.mjs` | Runs the oxlint 1.94 binary that vite-plus 1.8 ships, with `-c .oxlintrc.json src`. `package.json` overrides `oxlint` to `1.94.0` because a newer oxlint cannot load this vite-plus. |
 | `package.json` `lint:systomic` | That script, then `stylelint --config stylelint.config.mjs "src/**/*.css"`. |
-| `AGENTS.md` | Says `pnpm lint:systomic` is report-only and not in CI. `.github/workflows/ci.yml` runs `pnpm lint`, contentlayer, `pnpm check`, `pnpm build`, `pnpm exec vitest run`. It does not run `lint:systomic`. |
+| `AGENTS.md` | Says `pnpm lint:systomic` is report-only and not in CI. `.github/workflows/ci.yml` runs `pnpm lint`, `pnpm check`, `pnpm build`, `pnpm exec vitest run`. It does not run `lint:systomic`. |
 | `biome.json` | No lint rules. |
 | `.agents/skills/design-system/SKILL.md` and `.claude/skills/design-system/SKILL.md` | Same skill, two copies. Paths for primitives, tokens, and `cn`. |
 
@@ -156,7 +156,7 @@ src/features/design-system/  # docs app, unchanged path
 src/shared/                  # site chrome and the math that remains in utils.ts
 ```
 
-`@/design-system` is the library. `@/features/design-system` is the docs app. `/design-system` is the route. Those three stay distinct. Putting the docs app inside `src/design-system/` would make the lowest layer import `Logo`, `pageAlternates`, `SITE_URL`, `@/mdx-components`, and contentlayer output. That is the wrong direction. `AGENTS.md` already says primitives do not live in the docs feature. The inverse holds too.
+`@/design-system` is the library. `@/features/design-system` is the docs app. `/design-system` is the route. Those three stay distinct. Putting the docs app inside `src/design-system/` would make the lowest layer import `Logo`, `pageAlternates`, `SITE_URL`, `@/mdx-components`, and compiled content output. That is the wrong direction. `AGENTS.md` already says primitives do not live in the docs feature. The inverse holds too.
 
 No public `index.ts`. Call sites import the file, which is what they do now. `src/COMPONENTS.md` stays the index. A barrel is a second API, and outtrue is not asking for `index.ts`.
 
@@ -302,21 +302,21 @@ Update in the PR that makes the path true:
 - `README.md` — the Tailwind bullet that says `globals.css` defines tokens with `@theme`
 - `config/components.json` — `tailwind.css` to `src/design-system/tokens.css` so a later shadcn write does not append channels next to the import. The aliases in that file are already wrong. Do not invent real aliases for them in this reorg.
 
-`biome.json`, `postcss.config.js`, and `contentlayer.config.ts` do not change.
+`biome.json` and `postcss.config.js` do not change.
 
 ## 5. Options rejected
 
-**pnpm workspace package** (`packages/design-system`, its own `package.json`). There is no `pnpm-workspace.yaml`. The only package is `project-blog`. Nothing else consumes the system. `@theme` still has to be CSS-imported from `src/app/globals.css`, so a package does not get its own Tailwind build. outtrue resolves `primitives` from the nearest `package.json`. A nested package would split that. Storybook, contentlayer, and `@/` assume one project. CI is one job.
+**pnpm workspace package** (`packages/design-system`, its own `package.json`). There is no `pnpm-workspace.yaml`. The only package is `project-blog`. Nothing else consumes the system. `@theme` still has to be CSS-imported from `src/app/globals.css`, so a package does not get its own Tailwind build. outtrue resolves `primitives` from the nearest `package.json`. A nested package would split that. Storybook and `@/` assume one project. CI is one job.
 
 **Leave the token blocks in `globals.css` and add a comment.** That is the fallback if the `@import` changes dark mode or the playground dots. It is not the target. The blocks are the token source, and Tailwind v4.3 accepts them in an imported file. A comment does not give the system one home.
 
 **Move the docs app into `src/design-system/`.** The docs feature imports site modules (section 1). As the lowest layer it cannot do that. The route files in `src/app/design-system/` would then import the library for specimens and also import the library for pages. Two jobs, one folder.
 
-**Move `src/shared` wholesale.** Header, footer, container, logo, theme, RSS, and Perlin noise are the site. The library would depend on `next-themes`, contentlayer, and site constants, or the site chrome would sit under a design-system path it does not belong to.
+**Move `src/shared` wholesale.** Header, footer, container, logo, theme, RSS, and Perlin noise are the site. The library would depend on `next-themes`, the content loader, and site constants, or the site chrome would sit under a design-system path it does not belong to.
 
 **Move all of `utils.ts`.** `perlin2D` and `clampedNormalize` are not the class joiner. The hero imports them. `cn` is the piece primitives need.
 
-**Move `src/mdx-components.tsx`.** Next and contentlayer2 require that path. The file imports craft playgrounds and post components.
+**Move `src/mdx-components.tsx`.** The file imports craft playgrounds and post components.
 
 **New import alias, or an `index.ts` as the only import path.** `@/*` already covers the folder. Per-file imports match `COMPONENTS.md` and the current call sites.
 
@@ -363,7 +363,7 @@ After PR 3 the empty `src/shared/components/` directory is gone. That is the end
 
 ### Open questions
 
-1. Keep the docs feature at `src/features/design-system`, or rename it (for example `src/features/design-system-docs`) so it cannot be confused with `src/design-system`? Recommendation: keep the path. The import prefixes already differ, and a rename touches catalog stories, contentlayer, and every docs import for no boundary change.
+1. Keep the docs feature at `src/features/design-system`, or rename it (for example `src/features/design-system-docs`) so it cannot be confused with `src/design-system`? Recommendation: keep the path. The import prefixes already differ, and a rename touches catalog stories, the content loader, and every docs import for no boundary change.
 2. Add `src/design-system/index.ts` later if call sites get noisy? Recommendation: no, until something other than this app imports the system.
 3. Delete `skeleton.tsx`, `tooltip.tsx`, and `section.tsx` instead of moving the first two? They have no product importer, and `Section` points at brand colors the theme does not define. Recommendation: not in this reorg. Skeleton and Tooltip are part of the primitive folder, so they move. `Section` stays put.
 4. Delete `config/components.json`? Its aliases do not match the repo. Recommendation: retarget `tailwind.css` in PR 2 and leave the rest until someone decides the shadcn CLI is still in use.

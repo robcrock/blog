@@ -7,7 +7,7 @@ if (typeof globalThis.process === "undefined") {
   globalThis.process = { env: {} } as never;
 }
 
-const { Content } = await import("./content");
+const { Content } = await import("./content.client");
 
 const meta = preview.meta({
   component: Content,

@@ -1,8 +1,6 @@
 import type { NextConfig } from "next";
-import { withContentlayer } from "next-contentlayer2";
 
 const nextConfig: NextConfig = {
-  // You can remove pageExtensions since Contentlayer handles MDX
   reactStrictMode: true,
   // Turbopack resolve aliases for packages with export maps it can't resolve
   turbopack: {
@@ -13,4 +11,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withContentlayer(nextConfig);
+export default nextConfig;

@@ -57,7 +57,6 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     // Generated and vendor output.
-    ".contentlayer/**",
     "node_modules/**",
     "storybook-static/**",
     "public/**",

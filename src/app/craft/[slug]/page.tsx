@@ -2,7 +2,7 @@
 import { CraftDetailPage } from "@/features/craft";
 import { SITE_URL } from "@/shared/lib/constants";
 import { pageAlternates } from "@/shared/lib/page-alternates";
-import { allCrafts } from "contentlayer/generated";
+import { getAllCrafts } from "@/features/content";
 import { compareDesc } from "date-fns";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -13,7 +13,7 @@ interface CraftPageProps {
 
 // Generate static params for all craft pieces
 export async function generateStaticParams() {
-  return allCrafts
+  return getAllCrafts()
     .filter((craft) => craft.published)
     .map((craft) => ({
       slug: craft.slug,
@@ -25,7 +25,7 @@ export async function generateMetadata({
   params,
 }: CraftPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const craft = allCrafts.find((c) => c.slug === slug);
+  const craft = getAllCrafts().find((c) => c.slug === slug);
 
   if (!craft) {
     return {
@@ -69,7 +69,7 @@ export default async function Page({ params }: CraftPageProps) {
   const { slug } = await params;
 
   // Get all published crafts sorted by date
-  const sortedCrafts = allCrafts
+  const sortedCrafts = getAllCrafts()
     .filter((c) => c.published)
     .sort((a, b) => compareDesc(new Date(a.date), new Date(b.date)));
 

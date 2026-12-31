@@ -1,9 +1,9 @@
 import { SITE_URL } from "@/shared/lib/constants";
 import { postFeedResponse } from "@/shared/lib/rss";
-import { allPosts } from "contentlayer/generated";
+import { getAllPosts } from "@/features/content";
 
 export const dynamic = "force-static";
 
 export function GET() {
-  return postFeedResponse(allPosts, SITE_URL);
+  return postFeedResponse(getAllPosts(), SITE_URL);
 }

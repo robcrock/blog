@@ -1,5 +1,5 @@
 import { Card } from "@/design-system/components/card";
-import { allCrafts } from "contentlayer/generated";
+import { getAllCrafts } from "@/features/content";
 import { compareDesc, format } from "date-fns";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
@@ -8,7 +8,7 @@ import Link from "next/link";
 const DISPLAY_COUNT = 6;
 
 export default function CraftSection() {
-  const crafts = allCrafts
+  const crafts = getAllCrafts()
     .filter((craft) => craft.published)
     .sort((a, b) => compareDesc(new Date(a.date), new Date(b.date)))
     .slice(0, DISPLAY_COUNT);

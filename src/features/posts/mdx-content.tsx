@@ -1,35 +1,44 @@
-"use client";
+import * as runtime from "react/jsx-runtime";
 
-import { useMDXComponent } from "next-contentlayer2/hooks";
-import { useMDXComponents } from "@/mdx-components";
+import { mdxComponents } from "@/mdx-components";
+import { prettyCodeOptions } from "@/shared/lib/pretty-code-options";
+import { evaluate } from "@mdx-js/mdx";
+import type { MDXContent as MDXContentComponent } from "mdx/types";
+import rehypePrettyCode from "rehype-pretty-code";
+import rehypeSlug from "rehype-slug";
+import remarkGfm from "remark-gfm";
 
 interface MDXContentProps {
-  code: string;
+  source: string;
 }
 
-type CompiledMDX = ReturnType<typeof useMDXComponent>;
-type MDXComponentsMap = ReturnType<typeof useMDXComponents>;
+const compiled = new Map<string, MDXContentComponent>();
 
-// The compiled MDX function is produced by contentlayer from `code`. Rendering
-// it in a child keeps this component's element type stable across renders
-// while the compiled function's identity stays memoized on the source string.
-function CompiledMDX({
-  content: Content,
-  components,
-}: {
-  content: CompiledMDX;
-  components: MDXComponentsMap;
-}) {
-  return <Content components={components} />;
+async function compileMdx(source: string): Promise<MDXContentComponent> {
+  const cached = compiled.get(source);
+  if (cached) {
+    return cached;
+  }
+
+  const { default: Content } = await evaluate(source, {
+    ...runtime,
+    baseUrl: import.meta.url,
+    remarkPlugins: [remarkGfm],
+    rehypePlugins: [rehypeSlug, [rehypePrettyCode, prettyCodeOptions]],
+  });
+  compiled.set(source, Content);
+  return Content;
 }
 
-export function MDXContent({ code }: MDXContentProps) {
-  const content = useMDXComponent(code);
-  const components = useMDXComponents();
+export async function MDXBody({ source }: MDXContentProps) {
+  const Content = await compileMdx(source);
+  return <Content components={mdxComponents} />;
+}
 
+export async function MDXContent({ source }: MDXContentProps) {
   return (
     <div style={{ display: "contents" }}>
-      <CompiledMDX content={content} components={components} />
+      <MDXBody source={source} />
     </div>
   );
 }

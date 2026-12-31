@@ -1,5 +1,5 @@
 import Container from "@/shared/layout/container";
-import type { Post } from "contentlayer/generated";
+import type { Post } from "@/features/content";
 import { format } from "date-fns";
 import Link from "next/link";
 

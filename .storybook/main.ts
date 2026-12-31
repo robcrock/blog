@@ -19,12 +19,22 @@ export default defineMain({
     // Ensure proper path resolution for TypeScript paths
     return mergeConfig(config, {
       optimizeDeps: {
-        include: ["@contentlayer2/core/client", "react-dom"],
+        include: ["react-dom"],
       },
       resolve: {
-        alias: {
-          "@": path.resolve(__dirname, "../src"),
-        },
+        alias: [
+          {
+            find: "@/features/design-system/content",
+            replacement: path.resolve(
+              __dirname,
+              "../src/features/design-system/content.client.tsx"
+            ),
+          },
+          {
+            find: "@",
+            replacement: path.resolve(__dirname, "../src"),
+          },
+        ],
       },
     });
   },

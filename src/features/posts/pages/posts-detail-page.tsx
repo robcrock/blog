@@ -1,6 +1,6 @@
 import Container from "@/shared/layout/container";
 import { MDXContent } from "@/features/posts/mdx-content";
-import type { Post } from "contentlayer/generated";
+import type { Post } from "@/features/content";
 import { format } from "date-fns";
 import Link from "next/link";
 
@@ -40,7 +40,7 @@ export function PostsDetailPage({ post }: PostsDetailPageProps) {
         </header>
 
         {/* Post Content */}
-        <MDXContent code={post.body.code} />
+        <MDXContent source={post.body.raw} />
 
         {/* Post Footer */}
         <footer className="col-span-3 md:col-start-2 md:col-span-1 pt-8 mt-16 border-t border-border">

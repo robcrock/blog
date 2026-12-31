@@ -1,7 +1,7 @@
 import { PostsDetailPage } from "@/features/posts";
 import { SITE_URL } from "@/shared/lib/constants";
 import { pageAlternates } from "@/shared/lib/page-alternates";
-import { allPosts } from "contentlayer/generated";
+import { getAllPosts } from "@/features/content";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -10,7 +10,7 @@ interface PostPageProps {
 }
 
 export async function generateStaticParams() {
-  return allPosts
+  return getAllPosts()
     .filter((post) => post.published)
     .map((post) => ({
       slug: post.slug,
@@ -21,7 +21,7 @@ export async function generateMetadata({
   params,
 }: PostPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = allPosts.find((p) => p.slug === slug);
+  const post = getAllPosts().find((p) => p.slug === slug);
 
   if (!post) {
     return {
@@ -63,7 +63,7 @@ export async function generateMetadata({
 
 export default async function PostPage({ params }: PostPageProps) {
   const { slug } = await params;
-  const post = allPosts.find((p) => p.slug === slug && p.published);
+  const post = getAllPosts().find((p) => p.slug === slug && p.published);
 
   if (!post) {
     notFound();

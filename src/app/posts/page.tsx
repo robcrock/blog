@@ -1,6 +1,6 @@
 import { PostsListPage } from "@/features/posts";
 import { pageAlternates } from "@/shared/lib/page-alternates";
-import { allPosts } from "contentlayer/generated";
+import { getAllPosts } from "@/features/content";
 import { compareDesc } from "date-fns";
 
 export const metadata = {
@@ -11,7 +11,7 @@ export const metadata = {
 };
 
 export default function PostsPage() {
-  const posts = allPosts
+  const posts = getAllPosts()
     .filter((post) => post.published)
     .sort((a, b) => compareDesc(new Date(a.date), new Date(b.date)));
 

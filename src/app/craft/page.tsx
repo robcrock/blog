@@ -1,7 +1,7 @@
 // src/app/craft/page.tsx
 import { CraftListPage } from "@/features/craft";
 import { pageAlternates } from "@/shared/lib/page-alternates";
-import { allCrafts } from "contentlayer/generated";
+import { getAllCrafts } from "@/features/content";
 import { compareDesc } from "date-fns";
 
 export const metadata = {
@@ -12,7 +12,7 @@ export const metadata = {
 };
 
 export default function CraftPage() {
-  const crafts = allCrafts
+  const crafts = getAllCrafts()
     .filter((craft) => craft.published)
     .sort((a, b) => compareDesc(new Date(a.date), new Date(b.date)));
 
