@@ -27,7 +27,6 @@ export const colorGroups = [
     tokens: [
       { name: "primary", className: "bg-primary" },
       { name: "link", className: "bg-link" },
-      { name: "destructive", className: "bg-destructive" },
       { name: "ring", className: "bg-ring" },
     ],
   },
@@ -155,7 +154,6 @@ export const motionTokens = [easeOutQuart, fadeInUp] as const;
 
 export const buttonVariantNames = [
   "default",
-  "destructive",
   "outline",
   "secondary",
   "ghost",

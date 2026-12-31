@@ -10,7 +10,6 @@
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
   --color-link: hsl(var(--link));
-  --color-destructive: hsl(var(--destructive));
   --color-muted: hsl(var(--muted));
   --color-muted-foreground: hsl(var(--muted-foreground));
   --color-card: hsl(var(--card));
@@ -97,9 +96,6 @@
     --muted: 0 0% 96%;
     --muted-foreground: 0 0% 43.5%;
 
-    /* Destructive - Slightly different red for warnings */
-    --destructive: 0 72% 51%;
-
     /* Borders - Light, minimal */
     --border: 0 0% 92%;
 
@@ -131,9 +127,6 @@
     /* Muted - For disabled states */
     --muted: 0 0% 18%;
     --muted-foreground: 0 0% 60%;
-
-    /* Destructive - Adjusted for dark mode */
-    --destructive: 0 75% 52.4%;
 
     /* Borders - Subtle in dark mode */
     --border: 0 0% 20%;

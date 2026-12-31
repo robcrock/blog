@@ -15,24 +15,17 @@ A file imports only from its own layer or a lower one. Layers, lowest first: `sr
 
 `SandboxFrame` stays in `src/features/lab`. `src/app/projects/[slug]/page.tsx` imports it. `MDXContent` stays in `src/features/posts`. `src/features/craft/pages/craft-detail-page.tsx` imports it.
 
-These files have no importer in `src/app` or `src/features`.
-
-- `src/design-system/components/avatar.tsx` is imported by `src/design-system/components/avatar.stories.tsx` only.
-- `src/design-system/components/skeleton.tsx` has no importer.
-- `src/design-system/components/tooltip.tsx` has no importer.
-- `src/shared/layout/section.tsx` has no importer.
-
 ## Conventions
 
 Component files are kebab-case. Exports are PascalCase.
 
 `Container`, `Header`, `Footer`, `Logo`, `PostImage`, and `TransformerCopyButton` are default exports. `Button`, `Card`, `AspectRatio`, `ThemeProvider`, and `ThemeSwitcher` are named exports. `src/features/home/index.ts` exports `HeroSection`, `LabSection`, `CraftSection`, and `ProjectSection`. The function in `src/features/home/sections/project-section.tsx` is named `ProjectsSection`.
 
-`Button` in `src/design-system/components/button.tsx` types `variant` and `size` with `cva`. `variant` is `default`, `destructive`, `outline`, `secondary`, `ghost`, or `link`. `size` is `default`, `sm`, `lg`, `icon`, or `icon-lg`. `icon` is 36×36px with a 20px icon. `icon-lg` is 40×40px with a 24px icon. Add a variant in that file.
+`Button` in `src/design-system/components/button.tsx` types `variant` and `size` with `cva`. `variant` is `default`, `outline`, `secondary`, `ghost`, or `link`. `size` is `default`, `sm`, `lg`, `icon`, or `icon-lg`. `icon` is 36×36px with a 20px icon. `icon-lg` is 40×40px with a 24px icon. Add a variant in that file.
 
 `className` is merged with `cn` from `@/design-system/cn`. On `Button`, color, height, padding, and shadow come from `variant` and `size`. Call sites also pass `className` for placement. `TransformerCopyButton` passes `absolute top-3 right-4 group`. `Card` `interaction` is `none`, `hover`, or `hoverShadow`. Craft cards use `hover`. Project cards use `hoverShadow` and pass `group/card` for placement.
 
-Color tokens are HSL channels on `:root` and `.dark` in `src/design-system/tokens.css`. `@theme inline` maps them to Tailwind colors `background`, `foreground`, `primary`, `primary-foreground`, `link`, `destructive`, `muted`, `muted-foreground`, `card`, `border`, and `ring`. `--radius` is `0.25rem`. `--radius-lg`, `--radius-md`, and `--radius-sm` derive from it. `src/app/layout.tsx` sets `GeistSans` and `GeistMono` on `<html>`, which expose `--font-geist-sans` and `--font-geist-mono`. This file does not define a numbered gray scale. Spacing for padding, margin, gap, and space is `0` (reset) plus `1 2 3 4 6 8 12 16 20`, defined in `src/design-system/spacing.ts`. Tailwind's default spacing utilities still compile. Width, height, size, inset, and content widths stay off that list. Type roles live in the `@theme` block: `text-display`, `text-title`, `text-heading`, `text-subheading`, `text-lead`, `text-body`, `text-ui`, and `text-label`. Each role carries its size, line height, and tracking. Weights are `font-normal`, `font-medium`, and `font-bold`. `text-display` is for the home hero name only. Tailwind's default `text-*` sizes still compile.
+Color tokens are HSL channels on `:root` and `.dark` in `src/design-system/tokens.css`. `@theme inline` maps them to Tailwind colors `background`, `foreground`, `primary`, `primary-foreground`, `link`, `muted`, `muted-foreground`, `card`, `border`, and `ring`. `--radius` is `0.25rem`. `--radius-lg`, `--radius-md`, and `--radius-sm` derive from it. `src/app/layout.tsx` sets `GeistSans` and `GeistMono` on `<html>`, which expose `--font-geist-sans` and `--font-geist-mono`. This file does not define a numbered gray scale. Spacing for padding, margin, gap, and space is `0` (reset) plus `1 2 3 4 6 8 12 16 20`, defined in `src/design-system/spacing.ts`. Tailwind's default spacing utilities still compile. Width, height, size, inset, and content widths stay off that list. Type roles live in the `@theme` block: `text-display`, `text-title`, `text-heading`, `text-subheading`, `text-lead`, `text-body`, `text-ui`, and `text-label`. Each role carries its size, line height, and tracking. Weights are `font-normal`, `font-medium`, and `font-bold`. `text-display` is for the home hero name only. Tailwind's default `text-*` sizes still compile.
 
 `Card` exports `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, and `CardFooter` from `src/design-system/components/card.tsx`. Pages import `Card` and pass children. `src/design-system/components/card.stories.tsx` assembles every part. The story footer uses two raw `<button>` elements. A new action uses `Button`.
 
@@ -107,7 +100,7 @@ MDX tags are the keys of the object in `src/mdx-components.tsx`. `MDXContent` pa
 - Not `text-primary` for inline text. Use `text-link`. `primary` stays the fill for buttons and other primary surfaces.
 - Not a raw color in a craft playground. Use a `--color-playground-*` token from `src/features/craft/playground-tokens.css`. Those tokens are for craft playgrounds only.
 - Not string concatenation for class names. Use `cn` from `@/design-system/cn`.
-- Not `Section` from `@/shared/layout/section` for a page section. Home sections are a `<section>` in `src/features/home/sections`. `Section` has no importer. Its `backgroundColor` values `blue`, `blue-dark`, and `purple` use `bg-brand-blue-medium`, `bg-brand-blue-dark`, and `bg-brand-purple`, which `src/app/globals.css` does not define.
+- Home sections are a `<section>` in `src/features/home/sections`.
 - Not a new page-width wrapper. Use `Container` from `@/shared/layout/container` (`mx-auto max-w-7xl`). Exception: `src/app/layout.tsx` sets `max-w-6xl` on `<body>`, and `Header` uses its own `max-w-6xl` bar.
 - Not a second theme toggle. Use `ThemeSwitcher` from `@/shared/theme/theme-switcher`.
 - Not a second logo. Use `Logo` from `@/shared/brand/logo`.

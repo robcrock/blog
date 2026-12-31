@@ -41,11 +41,6 @@ export const contrastPairs = [
     sampleClass: "bg-muted text-foreground",
   },
   {
-    foreground: "primary-foreground",
-    background: "destructive",
-    sampleClass: "bg-destructive text-primary-foreground",
-  },
-  {
     foreground: "foreground",
     background: "card",
     sampleClass: "bg-card text-foreground",

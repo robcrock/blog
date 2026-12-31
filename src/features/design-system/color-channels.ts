@@ -12,7 +12,6 @@ export const colorChannels = {
     link: "7 57% 50%",
     muted: "0 0% 96%",
     "muted-foreground": "0 0% 43.5%",
-    destructive: "0 72% 51%",
   },
   dark: {
     background: "0 0% 8%",
@@ -23,7 +22,6 @@ export const colorChannels = {
     link: "6 80% 56.4%",
     muted: "0 0% 18%",
     "muted-foreground": "0 0% 60%",
-    destructive: "0 75% 52.4%",
   },
 } as const;
 
