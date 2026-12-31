@@ -64,3 +64,10 @@ codesandboxes/_extracted
 .pi/skills/emil-*
 .agents/skills/emil-*
 .windsurf/rules/emil-*
+
+# local generated files removed from the repo
+repomix-output.md
+.playwright-mcp/
+.cursor/debug.log
+*.tsbuildinfo
+scratch/
