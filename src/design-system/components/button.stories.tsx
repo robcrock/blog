@@ -13,14 +13,7 @@ const meta = preview.meta({
   argTypes: {
     variant: {
       control: "select",
-      options: [
-        "default",
-        "destructive",
-        "outline",
-        "secondary",
-        "ghost",
-        "link",
-      ],
+      options: ["default", "outline", "secondary", "ghost", "link"],
     },
     size: {
       control: "select",
@@ -33,13 +26,6 @@ export const Default = meta.story({
   args: {
     children: "Button",
     variant: "default",
-  },
-});
-
-export const Destructive = meta.story({
-  args: {
-    children: "Delete",
-    variant: "destructive",
   },
 });
 
