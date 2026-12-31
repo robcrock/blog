@@ -14,7 +14,7 @@ export function PlaygroundCode({
     <div
       className={cn(
         "overflow-hidden mt-4 rounded",
-        "bg-gray-100 dark:bg-gray-900",
+        "bg-muted",
         "border border-border",
         className
       )}

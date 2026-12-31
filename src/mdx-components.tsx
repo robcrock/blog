@@ -79,7 +79,7 @@ export const mdxComponents = {
   ),
   blockquote: (props: BlockquoteProps) => (
     <blockquote
-      className="col-span-3 mb-8 rounded-r-lg border-l-4 border-gray-300 bg-gray-50 py-4 pl-6 dark:border-gray-700 dark:bg-gray-800/50 md:col-span-1 md:col-start-2 [&>p:first-of-type]:mt-0 [&>p:last-of-type]:mb-0 [&>p]:text-gray-700 dark:[&>p]:text-gray-300"
+      className="col-span-3 mb-8 rounded-r-lg border-l-4 border-border bg-muted py-4 pl-6 md:col-span-1 md:col-start-2 [&>p:first-of-type]:mt-0 [&>p:last-of-type]:mb-0 [&>p]:text-muted-foreground"
       {...props}
     />
   ),
@@ -128,7 +128,7 @@ export const mdxComponents = {
     if (isInline) {
       return (
         <code
-          className="rounded bg-gray-100 px-2 py-1 font-mono text-ui dark:bg-gray-800"
+          className="rounded bg-muted px-2 py-1 font-mono text-ui"
           {...props}
         />
       );
