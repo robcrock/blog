@@ -42,7 +42,6 @@ React components the Next.js app imports. Storybook-only files are not in this l
 - CraftDetailPage: one craft essay. It renders `Container` and `MDXContent`. `@/features/craft`
 - MDXContent: compiled MDX with the map from `src/mdx-components.tsx`. `@/features/posts/mdx-content`
 - PostImage: an MDX image inside `AspectRatio`. `content/posts/hiding-scrollbars-in-tailwind.mdx` uses the tag. Use `aspect-video` on `ProjectCard` for a project image. `@/features/posts/post-image`
-- SandpackEditor: a `@codesandbox/sandpack-react` editor registered on the MDX map. No file in `content/` uses the tag. `@/features/posts/sandpack-editor`
 
 Element tags `h1`, `h2`, `h3`, `p`, `a`, `ul`, `ol`, `li`, `blockquote`, `code`, `pre`, and `figure` are functions in `src/mdx-components.tsx`. There is no separate typography component. `pre` renders `TransformerCopyButton`.
 

@@ -1,6 +1,6 @@
 ---
 name: verify-robcrock
-description: Drive the robcrock.com Next.js site in a local dev server with Playwright. Use to launch the site, check that the verification server is healthy, screenshot light or dark theme, capture an accessibility tree, toggle theme, resolve internal links plus sitemap.xml and RSS, or record a navigation trace. Use when proving home, posts, MDX, Sandpack, theme, or SEO behavior.
+description: Drive the robcrock.com Next.js site in a local dev server with Playwright. Use to launch the site, check that the verification server is healthy, screenshot light or dark theme, capture an accessibility tree, toggle theme, resolve internal links plus sitemap.xml and RSS, or record a navigation trace. Use when proving home, posts, MDX, theme, or SEO behavior.
 ---
 
 # Verify robcrock.com
@@ -82,7 +82,7 @@ A proof shows the reader action and the state after it.
 - `perf` proof is the metrics JSON and the trace zip beside it.
 - `toggle-theme` proof is the JSON `before` and `after` classes. When the button is absent, the failure JSON is the proof. A screenshot that merely looks dark is not a substitute.
 
-Drive the pages in `src/app`. Do not call React setters, do not add `class="dark"` from the page, and do not use the Storybook story `Content/SandpackEditor` as proof of the site.
+Drive the pages in `src/app`. Do not call React setters, do not add `class="dark"` from the page, and do not use a Storybook story as proof of the site.
 
 ## Cleanup
 
