@@ -49,7 +49,7 @@ Element tags `h1`, `h2`, `h3`, `p`, `a`, `ul`, `ol`, `li`, `blockquote`, `code`,
 
 Import the shell and controls from `@/features/craft/playground`. Import a finished demo from `@/features/craft/playgrounds`.
 
-Playground colors are `--color-playground-*` on `html` in `src/features/craft/playground-tokens.css`. Craft playgrounds only. `design-system/no-raw-values` is an error. `src/features/lab/exhibits/**` is exempt, because those colors recreate another product.
+Playground colors are `--color-playground-*` on `html` in `src/features/craft/playground-tokens.css`. Craft playgrounds only. `src/features/lab/exhibits/**` and `src/features/craft/playgrounds/**` are exempt from the `@shadcn/lint` rules and `pnpm ds:validate`, because exhibits recreate another product and playgrounds are essay demos.
 
 - Playground: bordered demo shell with `title`, `description`, and `children`. `@/features/craft/playground`
 - PlaygroundCanvas: the demo stage. `backgroundPattern` is `dots`, `grid`, or `none`. `@/features/craft/playground`
