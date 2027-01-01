@@ -115,18 +115,12 @@ export const fontWeights = [
 ] as const;
 
 export const radiusTokens = [
-  { name: "--radius", value: "0.25rem", className: "rounded" },
-  {
-    name: "--radius-sm",
-    value: "calc(var(--radius) - 4px)",
-    className: "rounded-sm",
-  },
-  {
-    name: "--radius-md",
-    value: "calc(var(--radius) - 2px)",
-    className: "rounded-md",
-  },
-  { name: "--radius-lg", value: "var(--radius)", className: "rounded-lg" },
+  { name: "--radius", value: "4px", className: "rounded" },
+  { name: "--radius-sm", value: "2px", className: "rounded-sm" },
+  { name: "--radius-md", value: "4px", className: "rounded-md" },
+  { name: "--radius-lg", value: "8px", className: "rounded-lg" },
+  { name: "--radius-none", value: "0px", className: "rounded-none" },
+  { name: "--radius-full", value: "9999px", className: "rounded-full" },
 ] as const;
 
 export const shadowTokens = [

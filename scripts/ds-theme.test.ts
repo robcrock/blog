@@ -8,6 +8,8 @@ import {
   generateScaleTs,
   generateTokensCss,
   parseDesignMd,
+  radiusLength,
+  readRoundedRule,
   readSpacingRule,
   spacingLength,
 } from "./ds-theme";
@@ -70,5 +72,53 @@ describe("spacing unit and steps", () => {
     );
     expect(() => generateTokensCss(unreachable)).toThrow(/from × 2\^n/);
     expect(() => generateScaleTs(unreachable)).toThrow(/from × 2\^n/);
+  });
+});
+
+const roundedMap = `rounded:
+  DEFAULT: 0.25rem
+  sm: calc(0.25rem - 4px)
+  md: calc(0.25rem - 2px)
+  lg: 0.25rem`;
+
+const roundedRule = `rounded:
+  unit: 2px
+  names: [sm, md, lg]
+  steps:
+    rule: double
+    from: 1
+    to: 4
+  none: 0px
+  full: 9999px`;
+
+describe("rounded unit and steps", () => {
+  it("emits every named radius as step × unit", () => {
+    const rule = readRoundedRule(parseDesignMd(designMd));
+    const tokens = generateTokensCss(designMd);
+
+    expect(rule.sizes.map((size) => size.name)).toEqual(["sm", "md", "lg"]);
+    expect(rule.steps).toEqual([1, 2, 4]);
+    expect(tokens).toContain(`--radius: ${rule.defaultLength};`);
+    expect(tokens).toContain(`--radius-none: ${rule.none};`);
+    expect(tokens).toContain(`--radius-full: ${rule.full};`);
+    expect(tokens).not.toContain("calc(var(--radius)");
+
+    for (const size of rule.sizes) {
+      const expected = `${Math.round(size.step * rule.unitAmount * 1000) / 1000}${rule.unitSuffix}`;
+      expect(radiusLength(size.step, rule)).toBe(expected);
+      expect(size.length).toBe(expected);
+      expect(tokens).toContain(`--radius-${size.name}: ${expected};`);
+    }
+  });
+
+  it("rejects a key-to-value rounded map", () => {
+    const mapped = designMd.replace(roundedRule, roundedMap);
+    expect(mapped).not.toBe(designMd);
+    expect(() => readRoundedRule(parseDesignMd(mapped))).toThrow(
+      /\{ unit, names, steps, none, full \}/
+    );
+    expect(() => generateTokensCss(mapped)).toThrow(
+      /\{ unit, names, steps, none, full \}/
+    );
   });
 });

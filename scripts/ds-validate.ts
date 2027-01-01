@@ -26,6 +26,7 @@ import {
   generateScaleTs,
   generateTokensCss,
   parseDesignMd,
+  readRoundedRule,
   readSpacingRule,
 } from "./ds-theme";
 
@@ -347,6 +348,7 @@ export function readDesignTokens(source: string): DesignTokens {
     }
   }
   const spacingSteps = readSpacingRule(doc).steps.map(String);
+  readRoundedRule(doc);
   const spacingExceptions = readSpacingExceptions(doc["spacing-exceptions"]);
   collectWhy(source, why);
   return {

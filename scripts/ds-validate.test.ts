@@ -317,6 +317,24 @@ describe("ds-validate rules", () => {
     ).toContain("0, 1, 2, 4, 8, 16");
   });
 
+  it("rejects a key-to-value rounded map", () => {
+    const mapped = designMd.replace(
+      /rounded:\n  unit: 2px\n  names: \[sm, md, lg\]\n  steps:\n    rule: double\n    from: 1\n    to: 4\n  none: 0px\n  full: 9999px/,
+      `rounded:
+  DEFAULT: 0.25rem
+  sm: calc(0.25rem - 4px)
+  md: calc(0.25rem - 2px)
+  lg: 0.25rem`
+    );
+    expect(mapped).not.toBe(designMd);
+    expect(() => readDesignTokens(mapped)).toThrow(
+      /\{ unit, names, steps, none, full \}/
+    );
+    expect(() => generateTokensCss(mapped)).toThrow(
+      /\{ unit, names, steps, none, full \}/
+    );
+  });
+
   it("rejects a key-to-value spacing map", () => {
     const mapped = designMd.replace(
       /spacing:\n  unit: 0\.25rem\n  steps:\n    rule: double\n    from: 1\n    to: 16/,
