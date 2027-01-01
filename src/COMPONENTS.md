@@ -1,5 +1,9 @@
 # Components
 
+Tokens, type roles, spacing, color, and rationale live in `DESIGN.md`. Button, Card, and AspectRatio rules live in `src/design-system/components/*.meta.ts`.
+
+Layers, lowest first, are `src/design-system`, `src/shared`, `src/features`, and `src/app`. A file imports only from its own layer or a lower one.
+
 React components the Next.js app imports. Storybook-only files are not in this list. Sandbox HTML under `public/lab/sandboxes/` is not in this list. `SandboxFrame` renders that HTML.
 
 ## Chrome
@@ -13,22 +17,22 @@ React components the Next.js app imports. Storybook-only files are not in this l
 
 ## Actions
 
-- Button: header, footer, and hero icon links, the theme toggle, and the MDX copy control. `variant` is `default`, `outline`, `secondary`, `ghost`, or `link`. `size` is `default`, `sm`, `lg`, `icon`, or `icon-lg`. `icon` is 36×36px with a 20px icon. `icon-lg` is 40×40px with a 24px icon. Use `next/link` for a text navigation link. Use `ButtonControl` inside a craft playground. Pass `render={<Link href="..." />}` from `next/link` for an icon link. `@/design-system/components/button`
+- Button: `@/design-system/components/button`. Rules: `button.meta.ts` and the Components section of `DESIGN.md`.
 - ButtonControl: a labeled `<button>` in a playground. `variant` is `primary` or `secondary`. Use `Button` outside a playground. `@/features/craft/playground`
 - TransformerCopyButton: copies the nearest `pre` in an MDX code block. `src/mdx-components.tsx` renders it from `pre`. `@/features/posts/transformer-copy-button`
 
 ## Layout
 
 - Container: `mx-auto max-w-7xl` around posts, craft, lab, and projects pages. `src/app/layout.tsx` sets `max-w-6xl` on `<body>`, and `Header` uses its own `max-w-6xl` bar. Use `Container` for a new page of that kind. `@/shared/layout/container`
-- Card: rounded `bg-card` surface. `interaction` is `none`, `hover`, or `hoverShadow`. Craft cards use `hover`. `ProjectCard` uses `hoverShadow`. Both pass children. The file also exports `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, and `CardFooter`. No page imports those parts. Use `ProjectCard` for a project. Use the posts-index `next/link` row for a post. `@/design-system/components/card`
-- AspectRatio: a `relative w-full` div with an `aspectRatio` style. Default `ratio` is `16 / 9`. `PostImage` sets `ratio={16 / 9}`. Use `aspect-video` on `ProjectCard`, which does not use this component. `@/design-system/components/aspect-ratio`
+- Card: `@/design-system/components/card`. Rules: `card.meta.ts` and the Components section of `DESIGN.md`.
+- AspectRatio: `@/design-system/components/aspect-ratio`. Rules: `aspect-ratio.meta.ts` and the Components section of `DESIGN.md`.
 - ProjectCard: a project image, title, description, and tags inside `Card`. The image frame is `aspect-video` with `next/image` `fill`. The link is `Link` from `next-view-transitions`. Use `Card` for a craft card. Use `PostImage` for an MDX image. `@/features/projects/project-card`
 
 ## Home
 
 `src/app/page.tsx` renders these four exports from `@/features/home`.
 
-- HeroSection: name, tagline, social `Button` links, and `InteractiveDotGrid`. The name uses `text-display`. That role is for this hero only. `@/features/home`
+- HeroSection: name, tagline, social `Button` links, and `InteractiveDotGrid`. `@/features/home`
 - LabSection: three featured `ExhibitTile`s. `@/features/home`
 - CraftSection: up to six craft cards built with `Card`. `@/features/home`
 - ProjectSection: up to six `ProjectCard`s. The function in `src/features/home/sections/project-section.tsx` is named `ProjectsSection`. `@/features/home`
@@ -49,7 +53,7 @@ Element tags `h1`, `h2`, `h3`, `p`, `a`, `ul`, `ol`, `li`, `blockquote`, `code`,
 
 Import the shell and controls from `@/features/craft/playground`. Import a finished demo from `@/features/craft/playgrounds`.
 
-Playground colors are `--color-playground-*` on `html` in `src/features/craft/playground-tokens.css`. Craft playgrounds only. `src/features/lab/exhibits/**` and `src/features/craft/playgrounds/**` are exempt from the `@shadcn/lint` rules and `pnpm ds:validate`, because exhibits recreate another product and playgrounds are essay demos.
+Playground colors stay in `src/features/craft/playground-tokens.css`. `src/features/lab/exhibits/**` and `src/features/craft/playgrounds/**` are exempt from the `@shadcn/lint` rules and `pnpm ds:validate`, because exhibits recreate another product and playgrounds are essay demos.
 
 - Playground: bordered demo shell with `title`, `description`, and `children`. `@/features/craft/playground`
 - PlaygroundCanvas: the demo stage. `backgroundPattern` is `dots`, `grid`, or `none`. `@/features/craft/playground`
@@ -89,14 +93,14 @@ Playground colors are `--color-playground-*` on `html` in `src/features/craft/pl
 
 ## Design system
 
-`/design-system` is About. `/design-system/foundations`, `/design-system/components`, and `/design-system/patterns` render the sections below.
+`/design-system` is About. `/design-system/foundations`, `/design-system/components`, and `/design-system/patterns` render the sections below. Token and usage rationale live in `DESIGN.md`.
 
 - LogoSpecimen: the site mark with a mono label. Use `Logo` for the mark itself. `@/features/design-system/logo-specimen`
-- ColorPalette: one swatch per semantic color token, usage guidance, and the WCAG 2.x contrast of the foreground and background pairs the site paints. Each swatch uses that token's color. Ratios are computed from committed token channels. A test checks those channels against `src/design-system/tokens.css`. `@/features/design-system/color-palette`
-- Typography: Geist Sans, Geist Mono, the type roles, the three weights this site uses, and guidance for which role and weight to pick. `@/features/design-system/typography`
-- SpacingAndLayout: the spacing scale (`0` reset plus `1 2 4 8 16`), documented exceptions, content and container widths, breakpoints, page gutters, and header spacer heights. Each spacing step is a bar of that step. `@/features/design-system/spacing-and-layout`
-- RadiusAndShadow: one tile per radius token and per shadow token. Each tile uses that token. The shadow tile is `bg-card`, the surface `shadow-subtle` is used on. `@/features/design-system/radius-and-shadow`
-- Motion: `--ease-out-quart` and the fade-in-up animation. Each has a replay control. `@/features/design-system/motion`
-- ButtonSpecimen: every Button variant and size, and a disabled Button, with a mono label and guidance for which variant to use. Use Button in the product. `@/features/design-system/button-specimen`
-- CardSpecimen: each Card interaction, with a mono label and guidance for which interaction to use. Card specimens use short title and description copy. Use Card in the product. `@/features/design-system/card-specimen`
+- ColorPalette: one swatch per semantic color token, usage guidance, and the WCAG 2.x contrast of the foreground and background pairs the site paints. `@/features/design-system/color-palette`
+- Typography: Geist Sans, Geist Mono, the type roles, and the three weights this site uses. `@/features/design-system/typography`
+- SpacingAndLayout: the spacing scale, documented exceptions, content and container widths, breakpoints, page gutters, and header spacer heights. `@/features/design-system/spacing-and-layout`
+- RadiusAndShadow: one tile per radius token and per shadow token. `@/features/design-system/radius-and-shadow`
+- Motion: the ease-out-quart curve and the fade-in-up animation. Each has a replay control. `@/features/design-system/motion`
+- ButtonSpecimen: every Button variant and size, and a disabled Button. Use Button in the product. `@/features/design-system/button-specimen`
+- CardSpecimen: each Card interaction. Use Card in the product. `@/features/design-system/card-specimen`
 - Content: article text as posts render it. Headings, the paragraph, lists, the blockquote, and inline code use the map in `src/mdx-components.tsx`. The code block is the compiled `content/design-system/code-sample.mdx` sample, rendered with the same MDX pipeline posts use. `@/features/design-system/content`
