@@ -36,11 +36,11 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      - name: Design system
+        run: pnpm ds:validate:ci
+
       - name: Check
         run: pnpm check
-
-      - name: Design tokens
-        run: pnpm ds:theme:check
 
       - name: Build
         run: pnpm build

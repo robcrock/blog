@@ -10,7 +10,7 @@ export const cardMeta = {
     },
   ],
   aliases: ["craft card", "project card"],
-  replaces: ["div"],
+  replaces: [],
   example: `<Card interaction="hover">`,
   allowedClasses: ["w-full"],
   allowedStyles: [],

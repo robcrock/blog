@@ -1,0 +1,370 @@
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { describe, expect, it } from "vitest";
+
+import { generateTokensCss } from "./ds-theme";
+import { collectFindings, countBaseline, RULE, validate } from "./ds-validate";
+
+const repoRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const designMd = readFileSync(path.join(repoRoot, "DESIGN.md"), "utf8");
+
+function write(root: string, relative: string, contents: string): void {
+  const file = path.join(root, relative);
+  mkdirSync(path.dirname(file), { recursive: true });
+  writeFileSync(file, contents);
+}
+
+function fixture(files: Record<string, string> = {}): string {
+  const root = mkdtempSync(path.join(tmpdir(), "ds-validate-"));
+  write(root, "DESIGN.md", designMd);
+  write(root, "src/design-system/tokens.css", generateTokensCss(designMd));
+  write(
+    root,
+    "src/design-system/components/button.meta.ts",
+    `export const buttonMeta = {
+  component: "Button",
+  whenNotToUse: [{ when: "A raw button", why: "Use the primitive.", instead: "<Button>" }],
+  limits: { maxLabelChars: 12, maxPerView: { prop: "variant", value: "default", max: 1 } },
+  replaces: ["button"],
+  example: "<Button>",
+  allowedClasses: ["mt-2"],
+  allowedStyles: [],
+};
+`
+  );
+  write(
+    root,
+    "src/app/page.tsx",
+    `export default function Page() {
+  return <Button className="mt-2">Save</Button>;
+}
+`
+  );
+  for (const [relative, contents] of Object.entries(files)) {
+    write(root, relative, contents);
+  }
+  return root;
+}
+
+describe("ds-validate rules", () => {
+  it("passes a clean fixture", async () => {
+    const root = fixture();
+    const findings = await collectFindings(root);
+    expect(findings).toEqual([]);
+  });
+
+  it("leaves palette classes in className to shadcn lint", async () => {
+    const root = fixture({
+      "src/app/page.tsx": `export default function Page() {
+  return <div className="bg-gray-100" />;
+}
+`,
+    });
+    const findings = await collectFindings(root);
+    expect(
+      findings.filter((finding) => finding.rule === RULE.rawColor)
+    ).toEqual([]);
+  });
+
+  it("suggests muted or nothing for gray-100, and foreground for a dark gray", async () => {
+    const pale = fixture({
+      "src/app/page.tsx": `export default function Page() {
+  return <div style={{ background: "#f3f4f6" }} />;
+}
+`,
+    });
+    const paleFinding = (await collectFindings(pale)).find(
+      (finding) => finding.rule === RULE.rawColor
+    );
+    expect(paleFinding?.message).toMatch(/Raw color/);
+    expect(paleFinding?.message).not.toMatch(/foreground/);
+    expect(
+      /Use muted\./.test(paleFinding?.message ?? "") ||
+        /Use a DESIGN.md color role\./.test(paleFinding?.message ?? "")
+    ).toBe(true);
+
+    const dark = fixture({
+      "src/app/page.tsx": `export default function Page() {
+  return <div style={{ color: "#1a1a1a" }} />;
+}
+`,
+    });
+    const darkFinding = (await collectFindings(dark)).find(
+      (finding) => finding.rule === RULE.rawColor
+    );
+    expect(darkFinding?.message).toMatch(/Use foreground\./);
+  });
+
+  it("lists every matching role and asks to choose by job", async () => {
+    const root = fixture({
+      "src/app/page.tsx": `export default function Page() {
+  return <div style={{ color: "hsl(7 57% 50%)" }} />;
+}
+`,
+    });
+    const findings = await collectFindings(root);
+    const raw = findings.find((finding) => finding.rule === RULE.rawColor);
+    expect(raw?.message).toMatch(/primary/);
+    expect(raw?.message).toMatch(/link/);
+    expect(raw?.message).toMatch(/Choose by job/);
+    expect(raw?.message).not.toMatch(/Use primary\./);
+  });
+
+  it("catches a token utility that is not in DESIGN.md", async () => {
+    const root = fixture({
+      "src/app/page.tsx": `export default function Page() {
+  return <div className="bg-destructive text-content-foo" />;
+}
+`,
+    });
+    const findings = await collectFindings(root);
+    const unknown = findings.filter(
+      (finding) => finding.rule === RULE.unknownToken
+    );
+    expect(unknown.map((finding) => finding.text).sort()).toEqual([
+      "bg-destructive",
+      "text-content-foo",
+    ]);
+  });
+
+  it("catches a raw replaced element at a call site", async () => {
+    const root = fixture({
+      "src/app/page.tsx": `export default function Page() {
+  return <button>Save</button>;
+}
+`,
+    });
+    const findings = await collectFindings(root);
+    expect(
+      findings.some(
+        (finding) =>
+          finding.rule === RULE.rawElement && finding.text === "<button>"
+      )
+    ).toBe(true);
+  });
+
+  it("does not flag the component file for its own replaced element", async () => {
+    const root = fixture({
+      "src/design-system/components/button.tsx": `export function Button() {
+  return <button>Save</button>;
+}
+`,
+    });
+    const findings = await collectFindings(root);
+    expect(
+      findings.filter((finding) => finding.rule === RULE.rawElement)
+    ).toEqual([]);
+  });
+
+  it("catches a label longer than maxLabelChars", async () => {
+    const root = fixture({
+      "src/app/page.tsx": `export default function Page() {
+  return <Button>Save changes now</Button>;
+}
+`,
+    });
+    const findings = await collectFindings(root);
+    const limit = findings.find((finding) => finding.rule === RULE.limit);
+    expect(limit?.message).toMatch(/shorten the label to 12 characters/);
+  });
+
+  it("catches maxPerView counted per file", async () => {
+    const root = fixture({
+      "src/app/page.tsx": `export default function Page() {
+  return (
+    <>
+      <Button variant="default">One</Button>
+      <Button variant="default">Two</Button>
+    </>
+  );
+}
+`,
+    });
+    const findings = await collectFindings(root);
+    expect(findings.some((finding) => finding.rule === RULE.limit)).toBe(true);
+  });
+
+  it("catches a class outside allowedClasses", async () => {
+    const root = fixture({
+      "src/app/page.tsx": `export default function Page() {
+  return <Button className="mt-2 px-8">Save</Button>;
+}
+`,
+    });
+    const findings = await collectFindings(root);
+    expect(
+      findings.some(
+        (finding) =>
+          finding.rule === RULE.allowedClass && finding.text === "px-8"
+      )
+    ).toBe(true);
+  });
+
+  it("catches a style key outside allowedStyles", async () => {
+    const root = fixture({
+      "src/app/page.tsx": `export default function Page() {
+  return <Button style={{ color: "red" }}>Save</Button>;
+}
+`,
+    });
+    const findings = await collectFindings(root);
+    expect(
+      findings.some(
+        (finding) =>
+          finding.rule === RULE.allowedStyle && finding.text === "color"
+      )
+    ).toBe(true);
+  });
+
+  it("always errors when the generated theme differs from DESIGN.md", async () => {
+    const root = fixture();
+    write(root, "src/design-system/tokens.css", "/* drifted */\n");
+    const result = await validate({
+      root,
+      ci: true,
+      writeBaseline: false,
+      baselinePath: path.join(root, "ds-baseline.json"),
+    });
+    expect(result.exitCode).toBe(1);
+    expect(
+      result.findings.some((finding) => finding.rule === RULE.themeDrift)
+    ).toBe(true);
+  });
+
+  it("skips lab exhibits and craft playgrounds", async () => {
+    const root = fixture({
+      "src/features/lab/exhibits/demo.tsx": `export function Demo() {
+  return <button style={{ color: "#c0c0c0" }}>Hi</button>;
+}
+`,
+      "src/features/craft/playgrounds/demo.tsx": `export function Demo() {
+  return <button style={{ color: "#c0c0c0" }}>Hi</button>;
+}
+`,
+    });
+    const findings = await collectFindings(root);
+    expect(findings).toEqual([]);
+  });
+
+  it("does not flag a raw div", async () => {
+    const root = fixture({
+      "src/app/page.tsx": `export default function Page() {
+  return <div>Layout</div>;
+}
+`,
+    });
+    const findings = await collectFindings(root);
+    expect(
+      findings.filter((finding) => finding.rule === RULE.rawElement)
+    ).toEqual([]);
+  });
+});
+
+describe("ds-validate baseline", () => {
+  it("keys by source text so inserting a line above still matches", async () => {
+    const root = fixture({
+      "src/app/page.tsx": `export default function Page() {
+  return <button>Save</button>;
+}
+`,
+    });
+    const first = await validate({ root, writeBaseline: true });
+    expect(first.exitCode).toBe(0);
+    write(
+      root,
+      "src/app/page.tsx",
+      `export default function Page() {
+  const extra = true;
+  return <button>Save</button>;
+}
+`
+    );
+    const second = await validate({
+      root,
+      ci: true,
+      writeBaseline: false,
+    });
+    expect(second.exitCode).toBe(0);
+    expect(second.errors).toEqual([]);
+  });
+
+  it("fails when a count increases", async () => {
+    const root = fixture({
+      "src/app/page.tsx": `export default function Page() {
+  return <button>Save</button>;
+}
+`,
+    });
+    await validate({ root, writeBaseline: true });
+    write(
+      root,
+      "src/app/page.tsx",
+      `export default function Page() {
+  return (
+    <>
+      <button>Save</button>
+      <button>Save</button>
+    </>
+  );
+}
+`
+    );
+    const result = await validate({ root, ci: true, writeBaseline: false });
+    expect(result.exitCode).toBe(1);
+    expect(result.errors.length).toBeGreaterThan(0);
+  });
+
+  it("fails in CI when the baseline holds more than is present", async () => {
+    const root = fixture({
+      "src/app/page.tsx": `export default function Page() {
+  return <button>Save</button>;
+}
+`,
+    });
+    await validate({ root, writeBaseline: true });
+    write(
+      root,
+      "src/app/page.tsx",
+      `export default function Page() {
+  return <Button>Save</Button>;
+}
+`
+    );
+    const result = await validate({ root, ci: true, writeBaseline: false });
+    expect(result.exitCode).toBe(1);
+    expect(result.output).toMatch(/stale-baseline/);
+  });
+
+  it("lowers counts on a successful local run and deletes zeros", async () => {
+    const root = fixture({
+      "src/app/page.tsx": `export default function Page() {
+  return (
+    <>
+      <button>Save</button>
+      <button>Save</button>
+    </>
+  );
+}
+`,
+    });
+    await validate({ root, writeBaseline: true });
+    write(
+      root,
+      "src/app/page.tsx",
+      `export default function Page() {
+  return <button>Save</button>;
+}
+`
+    );
+    const result = await validate({ root, writeBaseline: true });
+    expect(result.exitCode).toBe(0);
+    const baseline = JSON.parse(
+      readFileSync(path.join(root, "ds-baseline.json"), "utf8")
+    ) as Record<string, Record<string, Record<string, number>>>;
+    expect(baseline["src/app/page.tsx"]?.["raw-element"]?.["<button>"]).toBe(1);
+    expect(countBaseline(baseline)).toBe(1);
+  });
+});

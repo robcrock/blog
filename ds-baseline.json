@@ -1,0 +1,54 @@
+{
+  "src/app/globals.css": {
+    "raw-color": {
+      "#e0e0e0": 1,
+      "#f6f8fa": 1,
+      "#24292f": 2,
+      "#0d1117": 1,
+      "#c9d1d9": 2,
+      "rgba(203, 81, 66, 0.1)": 1,
+      "#cb5142": 1,
+      "rgba(232, 85, 69, 0.15)": 1,
+      "#e85545": 1,
+      "#6b7280": 1,
+      "#9ca3af": 1
+    }
+  },
+  "src/design-system/components/card.stories.tsx": {
+    "raw-element": {
+      "<button>": 2
+    }
+  },
+  "src/features/craft/playground/controls/button-control.tsx": {
+    "raw-element": {
+      "<button>": 1
+    }
+  },
+  "src/features/design-system/tokens.ts": {
+    "raw-color": {
+      "rgba(9, 9, 11, 0.08)": 1,
+      "rgba(9, 9, 11, 0.04)": 1
+    }
+  },
+  "src/features/home/components/interactive-dot-grid.tsx": {
+    "raw-color": {
+      "#c0c0c0": 1,
+      "#CB5142": 1
+    }
+  },
+  "src/features/lab/exhibit-code.tsx": {
+    "raw-element": {
+      "<button>": 2
+    }
+  },
+  "src/features/posts/transformer-copy-button.tsx": {
+    "allowed-class": {
+      "group": 1
+    }
+  },
+  "src/features/projects/project-card.tsx": {
+    "allowed-class": {
+      "group/card": 1
+    }
+  }
+}
