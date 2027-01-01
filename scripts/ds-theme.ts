@@ -66,12 +66,45 @@ export type RoundedRule = {
   defaultLength: string;
 };
 
+export type TypeAnchor = {
+  viewport: string;
+  viewportPx: number;
+  base: string;
+  baseRem: number;
+  ratio: number;
+};
+
+export type TypeRoleSize = {
+  name: (typeof TYPE_ROLES)[number];
+  step: number;
+  minRem: number;
+  maxRem: number;
+  size: string;
+};
+
+export type TypeScaleRule = {
+  base: string;
+  baseRem: number;
+  ratio: number;
+  min: TypeAnchor;
+  max: TypeAnchor;
+  roles: TypeRoleSize[];
+};
+
 const LENGTH_UNIT_RE = /^(\d+(?:\.\d+)?)(px|rem|em)$/;
 const SPACING_SHAPE_MESSAGE =
   "DESIGN.md spacing must be { unit, steps }. Declare the unit and the steps so every spacing value is step × unit.";
 const ROUNDED_SHAPE_MESSAGE =
   "DESIGN.md rounded must be { unit, names, steps, none, full }. Declare the unit and the doubling steps so every named radius is step × unit.";
 const ROUNDED_KEYS = ["unit", "names", "steps", "none", "full"] as const;
+const TYPE_SCALE_SHAPE_MESSAGE =
+  "DESIGN.md typography.scale must be { rule, base, ratio, fluid }. Declare the modular base and ratio so every type size is base × ratio^step.";
+const TYPE_SCALE_KEYS = ["rule", "base", "ratio", "fluid"] as const;
+const TYPE_FLUID_KEYS = ["min", "max"] as const;
+const TYPE_ANCHOR_KEYS = ["viewport", "base", "ratio"] as const;
+const TYPE_SIZE_DECIMALS = 4;
+const TYPE_HAND_SIZE_MESSAGE =
+  "hand-written size. Assign an integer step and let ds-theme generate the size from the modular scale.";
 
 export function parseDesignMd(source: string): Yaml {
   const match = /^---\n([\s\S]*?)\n---/.exec(source);
@@ -290,6 +323,249 @@ export function radiusLength(step: number, rule: RoundedRule): string {
   return unitLength(step, rule.unitAmount, rule.unitSuffix);
 }
 
+export function typeSizeRem(
+  baseRem: number,
+  ratio: number,
+  step: number
+): number {
+  return roundTypeRem(baseRem * ratio ** step);
+}
+
+export function typeSize(baseRem: number, ratio: number, step: number): string {
+  return `${formatTypeNumber(typeSizeRem(baseRem, ratio, step))}rem`;
+}
+
+export function fluidTypeSize(
+  minRem: number,
+  maxRem: number,
+  minViewportPx: number,
+  maxViewportPx: number
+): string {
+  if (minRem === maxRem) return `${formatTypeNumber(minRem)}rem`;
+  if (!(maxRem > minRem)) {
+    throw new Error(
+      "DESIGN.md fluid type max size must be larger than the min size."
+    );
+  }
+  if (!(maxViewportPx > minViewportPx)) {
+    throw new Error(
+      "DESIGN.md typography.scale.fluid max viewport must be wider than min."
+    );
+  }
+  const slope = (maxRem - minRem) / (maxViewportPx - minViewportPx);
+  const intercept = roundTypeRem(minRem - slope * minViewportPx);
+  // slope is rem/px. 1vw is 1% of the viewport, and 1rem is 16px, so the
+  // vw coefficient is slope × 16 × 100.
+  const vw = roundTypeRem(slope * 1600);
+  return `clamp(${formatTypeNumber(minRem)}rem, ${formatTypeNumber(intercept)}rem + ${formatTypeNumber(vw)}vw, ${formatTypeNumber(maxRem)}rem)`;
+}
+
+export function readTypeScale(doc: Yaml): TypeScaleRule {
+  if (typeof doc === "string" || Array.isArray(doc)) {
+    throw new Error("DESIGN.md front matter must be a map");
+  }
+  const type = doc.typography;
+  if (!type || typeof type === "string" || Array.isArray(type)) {
+    throw new Error("DESIGN.md typography must be a map");
+  }
+
+  const scale = type.scale;
+  if (!scale || typeof scale === "string" || Array.isArray(scale)) {
+    throw new Error(TYPE_SCALE_SHAPE_MESSAGE);
+  }
+  const keys = Object.keys(scale);
+  if (
+    keys.length !== TYPE_SCALE_KEYS.length ||
+    TYPE_SCALE_KEYS.some((key) => !keys.includes(key))
+  ) {
+    throw new Error(TYPE_SCALE_SHAPE_MESSAGE);
+  }
+  if (scale.rule !== "modular") {
+    throw new Error('DESIGN.md typography.scale.rule must be "modular".');
+  }
+
+  const base = readRemLength(scale.base, "typography.scale.base");
+  const ratio = readRatio(scale.ratio, "typography.scale.ratio");
+  const fluid = scale.fluid;
+  if (!fluid || typeof fluid === "string" || Array.isArray(fluid)) {
+    throw new Error(
+      "DESIGN.md typography.scale.fluid must be { min, max } viewport anchors."
+    );
+  }
+  const fluidKeys = Object.keys(fluid);
+  if (
+    fluidKeys.length !== TYPE_FLUID_KEYS.length ||
+    TYPE_FLUID_KEYS.some((key) => !fluidKeys.includes(key))
+  ) {
+    throw new Error(
+      "DESIGN.md typography.scale.fluid must be { min, max } viewport anchors."
+    );
+  }
+
+  const min = readTypeAnchor(fluid.min, "typography.scale.fluid.min");
+  const max = readTypeAnchor(fluid.max, "typography.scale.fluid.max");
+  if (!(max.viewportPx > min.viewportPx)) {
+    throw new Error(
+      "DESIGN.md typography.scale.fluid max viewport must be wider than min."
+    );
+  }
+
+  const roles = TYPE_ROLES.map((role) => {
+    const token = type[role];
+    if (!token || typeof token === "string" || Array.isArray(token)) {
+      throw new Error(`DESIGN.md typography.${role} must be a map`);
+    }
+    if (token.fontSize !== undefined) {
+      throw new Error(
+        `DESIGN.md typography.${role}.fontSize is a ${TYPE_HAND_SIZE_MESSAGE}`
+      );
+    }
+    const step = readInteger(token.step, `typography.${role}.step`);
+    const fluidRole =
+      role === "display" || role === "title" || role === "heading";
+    const minRem = fluidRole
+      ? typeSizeRem(min.baseRem, min.ratio, step)
+      : typeSizeRem(base.amount, ratio, step);
+    const maxRem = fluidRole
+      ? typeSizeRem(max.baseRem, max.ratio, step)
+      : minRem;
+    return {
+      name: role,
+      step,
+      minRem,
+      maxRem,
+      size: fluidRole
+        ? fluidTypeSize(minRem, maxRem, min.viewportPx, max.viewportPx)
+        : `${formatTypeNumber(minRem)}rem`,
+    };
+  });
+
+  const steps = roles.map((role) => role.step);
+  if (new Set(steps).size !== steps.length) {
+    throw new Error("DESIGN.md type role steps must be unique.");
+  }
+  assertTypeOrder(roles, "min");
+  assertTypeOrder(roles, "max");
+
+  return {
+    base: base.value,
+    baseRem: base.amount,
+    ratio,
+    min,
+    max,
+    roles,
+  };
+}
+
+function readTypeAnchor(node: Yaml | undefined, pathLabel: string): TypeAnchor {
+  if (!node || typeof node === "string" || Array.isArray(node)) {
+    throw new Error(
+      `DESIGN.md ${pathLabel} must be { viewport, base, ratio }.`
+    );
+  }
+  const keys = Object.keys(node);
+  if (
+    keys.length !== TYPE_ANCHOR_KEYS.length ||
+    TYPE_ANCHOR_KEYS.some((key) => !keys.includes(key))
+  ) {
+    throw new Error(
+      `DESIGN.md ${pathLabel} must be { viewport, base, ratio }.`
+    );
+  }
+  const viewport = readViewportPx(node.viewport, `${pathLabel}.viewport`);
+  const base = readRemLength(node.base, `${pathLabel}.base`);
+  return {
+    viewport: viewport.value,
+    viewportPx: viewport.px,
+    base: base.value,
+    baseRem: base.amount,
+    ratio: readRatio(node.ratio, `${pathLabel}.ratio`),
+  };
+}
+
+function readRemLength(
+  value: Yaml | undefined,
+  pathLabel: string
+): { value: string; amount: number } {
+  const parsed = readPositiveLength(value, pathLabel);
+  if (parsed.suffix !== "rem") {
+    throw new Error(`DESIGN.md ${pathLabel} must be a rem length.`);
+  }
+  return { value: parsed.value, amount: parsed.amount };
+}
+
+function readRatio(value: Yaml | undefined, pathLabel: string): number {
+  if (typeof value !== "string" || !/^\d+(?:\.\d+)?$/.test(value.trim())) {
+    throw new Error(`DESIGN.md ${pathLabel} must be a number greater than 1.`);
+  }
+  const ratio = Number(value);
+  if (!(ratio > 1)) {
+    throw new Error(`DESIGN.md ${pathLabel} must be a number greater than 1.`);
+  }
+  return ratio;
+}
+
+function readViewportPx(
+  value: Yaml | undefined,
+  pathLabel: string
+): { value: string; px: number } {
+  if (typeof value !== "string") {
+    throw new Error(`DESIGN.md ${pathLabel} must be a px length.`);
+  }
+  const match = /^(\d+(?:\.\d+)?)px$/.exec(value.trim());
+  const px = match?.[1] ? Number(match[1]) : NaN;
+  if (!match || !(px > 0)) {
+    throw new Error(`DESIGN.md ${pathLabel} must be a px length.`);
+  }
+  return { value: value.trim(), px };
+}
+
+function readInteger(value: Yaml | undefined, pathLabel: string): number {
+  if (typeof value !== "string" || !/^-?(?:0|[1-9]\d*)$/.test(value)) {
+    throw new Error(`DESIGN.md ${pathLabel} must be an integer.`);
+  }
+  return Number(value);
+}
+
+function assertTypeOrder(roles: TypeRoleSize[], end: "min" | "max"): void {
+  const ordered = [...roles].reverse();
+  for (let i = 1; i < ordered.length; i += 1) {
+    const prev = ordered[i - 1]!;
+    const next = ordered[i]!;
+    const prevSize = end === "min" ? prev.minRem : prev.maxRem;
+    const nextSize = end === "min" ? next.minRem : next.maxRem;
+    if (!(nextSize > prevSize)) {
+      throw new Error(
+        `DESIGN.md type sizes must stay distinct and ordered at the ${end} anchor. ${next.name} must be larger than ${prev.name}.`
+      );
+    }
+  }
+  const heading = roles.find((role) => role.name === "heading");
+  const title = roles.find((role) => role.name === "title");
+  if (heading && title) {
+    const headingSize = end === "min" ? heading.minRem : heading.maxRem;
+    const titleSize = end === "min" ? title.minRem : title.maxRem;
+    if (!(headingSize < titleSize)) {
+      throw new Error(
+        "DESIGN.md heading must stay below title at both viewport anchors."
+      );
+    }
+  }
+}
+
+function roundTypeRem(amount: number): number {
+  const factor = 10 ** TYPE_SIZE_DECIMALS;
+  return Math.round(amount * factor) / factor;
+}
+
+function formatTypeNumber(amount: number): string {
+  return String(roundTypeRem(amount));
+}
+
+export function isTypeRoleKey(key: string): boolean {
+  return (TYPE_ROLES as readonly string[]).includes(key);
+}
+
 function unitLength(
   step: number,
   unitAmount: number,
@@ -308,6 +584,7 @@ export function generateTokensCss(source: string): string {
   const light = asMap(colors.light, "colors.light");
   const dark = asMap(colors.dark, "colors.dark");
   const type = asMap(doc.typography, "typography");
+  const typeScale = readTypeScale(doc);
   const rounded = readRoundedRule(doc);
   const motion = asMap(doc.motion, "motion");
   const shadow = asMap(doc.shadow, "shadow");
@@ -321,7 +598,12 @@ export function generateTokensCss(source: string): string {
 
   const typeTheme = TYPE_ROLES.map((role) => {
     const token = asMap(type[role], `typography.${role}`);
-    const size = asString(token.fontSize, `typography.${role}.fontSize`);
+    const size = typeScale.roles.find((entry) => entry.name === role)?.size;
+    if (!size) {
+      throw new Error(
+        `DESIGN.md typography.${role} is missing a generated size`
+      );
+    }
     const lineHeight = asString(
       token.lineHeight,
       `typography.${role}.lineHeight`
@@ -429,9 +711,8 @@ export function generateScaleTs(source: string): string {
   const spacingScaleSteps = spacingSteps.filter((step) => step !== 0);
 
   const type = asMap(doc.typography, "typography");
-  const typeRoleNames = Object.keys(type).filter(
-    (key) => !key.startsWith("weight-")
-  );
+  readTypeScale(doc);
+  const typeRoleNames = Object.keys(type).filter((key) => isTypeRoleKey(key));
   const fontWeightNames = Object.keys(type)
     .filter((key) => key.startsWith("weight-"))
     .map((key) => key.slice("weight-".length));

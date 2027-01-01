@@ -5,13 +5,17 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 import {
+  fluidTypeSize,
   generateScaleTs,
   generateTokensCss,
   parseDesignMd,
   radiusLength,
   readRoundedRule,
   readSpacingRule,
+  readTypeScale,
   spacingLength,
+  typeSize,
+  typeSizeRem,
 } from "./ds-theme";
 
 const repoRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -57,9 +61,7 @@ describe("spacing unit and steps", () => {
   steps: [0, 1, 2, 4, 8, 16]`
     );
     expect(listed).not.toBe(designMd);
-    expect(() => readSpacingRule(parseDesignMd(listed))).toThrow(
-      /typed list/
-    );
+    expect(() => readSpacingRule(parseDesignMd(listed))).toThrow(/typed list/);
     expect(() => generateTokensCss(listed)).toThrow(/typed list/);
     expect(() => generateScaleTs(listed)).toThrow(/typed list/);
   });
@@ -120,5 +122,69 @@ describe("rounded unit and steps", () => {
     expect(() => generateTokensCss(mapped)).toThrow(
       /\{ unit, names, steps, none, full \}/
     );
+  });
+});
+
+describe("type modular scale", () => {
+  it("emits every type size as base × ratio^step", () => {
+    const rule = readTypeScale(parseDesignMd(designMd));
+    const tokens = generateTokensCss(designMd);
+
+    expect(rule.ratio).toBe(1.125);
+    expect(rule.roles.map((role) => role.name)).toEqual([
+      "display",
+      "title",
+      "heading",
+      "subheading",
+      "lead",
+      "body",
+      "ui",
+      "label",
+    ]);
+
+    for (const role of rule.roles) {
+      const fluid =
+        role.name === "display" ||
+        role.name === "title" ||
+        role.name === "heading";
+      const minRem = fluid
+        ? typeSizeRem(rule.min.baseRem, rule.min.ratio, role.step)
+        : typeSizeRem(rule.baseRem, rule.ratio, role.step);
+      const maxRem = fluid
+        ? typeSizeRem(rule.max.baseRem, rule.max.ratio, role.step)
+        : minRem;
+      expect(role.minRem).toBe(minRem);
+      expect(role.maxRem).toBe(maxRem);
+      expect(role.minRem).toBe(
+        Math.round(
+          (fluid ? rule.min.baseRem : rule.baseRem) *
+            (fluid ? rule.min.ratio : rule.ratio) ** role.step *
+            10000
+        ) / 10000
+      );
+      const expected = fluid
+        ? fluidTypeSize(
+            minRem,
+            maxRem,
+            rule.min.viewportPx,
+            rule.max.viewportPx
+          )
+        : typeSize(rule.baseRem, rule.ratio, role.step);
+      expect(role.size).toBe(expected);
+      expect(tokens).toContain(`--text-${role.name}: ${expected};`);
+    }
+  });
+
+  it("rejects hand-written role sizes", () => {
+    const handwritten = designMd.replace(
+      "    step: 2\n    fontWeight: 400\n    lineHeight: 1.6",
+      "    fontSize: 1rem\n    fontWeight: 400\n    lineHeight: 1.6"
+    );
+    expect(handwritten).not.toBe(designMd);
+    expect(() => readTypeScale(parseDesignMd(handwritten))).toThrow(
+      /hand-written size/
+    );
+    expect(() => generateTokensCss(handwritten)).toThrow(/hand-written size/);
+    expect(() => generateScaleTs(handwritten)).toThrow(/hand-written size/);
   });
 });

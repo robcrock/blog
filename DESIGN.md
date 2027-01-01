@@ -26,48 +26,61 @@ colors:
     border: "hsl(0 0% 20%)"
     ring: "hsl(6 80% 60%)"
 typography:
+  scale:
+    rule: modular
+    base: 0.781rem
+    ratio: 1.125
+    fluid:
+      min:
+        viewport: 390px
+        base: 0.73rem
+        ratio: 1.125
+      max:
+        viewport: 1440px
+        base: 0.605rem
+        ratio: 1.2
   display:
     fontFamily: Geist Sans
-    fontSize: clamp(3rem, 1.25rem + 5.5vw, 5.25rem)
+    step: 12
     fontWeight: 700
     lineHeight: 1
     letterSpacing: -0.02em
   title:
     fontFamily: Geist Sans
-    fontSize: clamp(2.25rem, 1.25rem + 3.5vw, 3.75rem)
+    step: 10
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: -0.02em
   heading:
     fontFamily: Geist Sans
-    fontSize: clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem)
+    step: 6
     fontWeight: 700
     lineHeight: 1.25
     letterSpacing: -0.015em
   subheading:
     fontFamily: Geist Sans
-    fontSize: 1.25rem
+    step: 4
     fontWeight: 700
     lineHeight: 1.3
     letterSpacing: -0.01em
   lead:
     fontFamily: Geist Sans
-    fontSize: 1.125rem
+    step: 3
     fontWeight: 400
     lineHeight: 1.55
   body:
     fontFamily: Geist Sans
-    fontSize: 1rem
+    step: 2
     fontWeight: 400
     lineHeight: 1.6
   ui:
     fontFamily: Geist Sans
-    fontSize: 0.875rem
+    step: 1
     fontWeight: 500
     lineHeight: 1.5
   label:
     fontFamily: Geist Sans
-    fontSize: 0.75rem
+    step: 0
     fontWeight: 500
     lineHeight: 1.4
   weight-normal:
@@ -175,6 +188,8 @@ The Tailwind v4 preflight default border uses `border` (`--color-border`).
 ## Typography
 
 Geist Sans for UI and reading. Geist Mono for labels and code. Line height and tracking come from the role.
+
+Each type size is the modular base times the ratio raised to the role's integer step, and fluid roles use that rule at 390px and 1440px so the generated `clamp()` interpolates between those anchors. Line height and tracking stay per-role values because they are not a scale.
 
 `display`, `title`, and `heading` are fluid. `heading` is fluid so project and lab detail `h1`s stay below list-page titles.
 

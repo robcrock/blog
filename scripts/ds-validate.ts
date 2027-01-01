@@ -25,9 +25,11 @@ import {
 import {
   generateScaleTs,
   generateTokensCss,
+  isTypeRoleKey,
   parseDesignMd,
   readRoundedRule,
   readSpacingRule,
+  readTypeScale,
 } from "./ds-theme";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -336,17 +338,19 @@ export function readDesignTokens(source: string): DesignTokens {
     !Array.isArray(doc.typography)
   ) {
     for (const [key, value] of Object.entries(doc.typography)) {
+      if (key === "scale") continue;
       typeRoles.add(key);
       if (key.startsWith("weight-")) {
         const weight = key.slice(7);
         typeRoles.add(weight);
         fontWeights.push(weight);
-      } else {
+      } else if (isTypeRoleKey(key)) {
         typeRoleNames.push(key);
       }
       if (isDeprecated(value)) deprecated.add(key);
     }
   }
+  readTypeScale(doc);
   const spacingSteps = readSpacingRule(doc).steps.map(String);
   readRoundedRule(doc);
   const spacingExceptions = readSpacingExceptions(doc["spacing-exceptions"]);
