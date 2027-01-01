@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/design-system/cn";
-import { typeRoleClass, typeRoleNames } from "@/design-system/typography";
+import { typeRoleClass, typeRoleNames } from "@/design-system/scale";
 
 import { kitchenCopy } from "./kitchen-content";
 import {
