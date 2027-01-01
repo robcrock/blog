@@ -13,7 +13,7 @@ A file imports only from its own layer or a lower one. Layers, lowest first: `sr
 
 After UI edits, run `pnpm lint` and `pnpm ds:validate`.
 
-To add a token, edit `DESIGN.md`, then run `pnpm ds:theme`.
+To add a token, edit `DESIGN.md`, then run `pnpm ds:theme`. Spacing steps, type roles, weights, and documented spacing exceptions live in `DESIGN.md`. `pnpm ds:validate` enforces them.
 
 After fixing a legacy `shadcn/*` finding recorded in `eslint-suppressions.json`, run `eslint --prune-suppressions` so the unused entry is removed. After fixing a finding recorded in `ds-baseline.json`, run `pnpm ds:validate` so the baseline shrinks, and commit the smaller file. `pnpm ds:validate:ci` fails on a new finding and on a stale baseline.
 

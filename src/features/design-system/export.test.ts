@@ -2,10 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import {
-  scaleGroupExemptions,
-  spacingExceptions,
-} from "@/design-system/spacing";
+import { scaleGroupExemptions, spacingExceptions } from "@/design-system/scale";
 import { SITE_URL } from "@/shared/lib/constants";
 import { expect, it } from "vitest";
 

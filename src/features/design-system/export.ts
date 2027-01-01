@@ -1,7 +1,4 @@
-import {
-  scaleGroupExemptions,
-  spacingExceptions,
-} from "@/design-system/spacing";
+import { scaleGroupExemptions, spacingExceptions } from "@/design-system/scale";
 import { SITE_URL } from "@/shared/lib/constants";
 
 import { designSystemPages } from "./catalog";

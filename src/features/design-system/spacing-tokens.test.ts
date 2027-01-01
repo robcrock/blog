@@ -9,7 +9,7 @@ import {
   spacingExceptions,
   spacingScaleSteps,
   spacingSteps,
-} from "@/design-system/spacing";
+} from "@/design-system/scale";
 import defaultTheme from "tailwindcss/defaultTheme";
 import { expect, it } from "vitest";
 
@@ -278,7 +278,7 @@ it("keeps padding, margin, gap, and space on the documented scale", () => {
 
   for (const file of walkSrc(path.join(root, "src"))) {
     const relative = path.relative(root, file);
-    if (relative === "src/design-system/spacing.ts") continue;
+    if (relative === "src/design-system/scale.ts") continue;
     if (/\.test\.(ts|tsx)$/.test(relative)) continue;
     if (scaleGroupExemptions.some((group) => relative.startsWith(group.path))) {
       continue;
