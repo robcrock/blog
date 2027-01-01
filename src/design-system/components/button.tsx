@@ -4,16 +4,16 @@ import { cn } from "@/design-system/cn";
 import { cva, type VariantProps } from "class-variance-authority";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded text-ui font-medium transition-colors duration-200 focus-visible:outline-hidden focus-visible:ring-2 ring-offset-1 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center whitespace-nowrap rounded text-ui font-medium transition-colors duration-(--duration-hover) ease-(--ease-hover) focus-visible:outline-hidden focus-visible:ring-2 ring-offset-1 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-sm hover:bg-primary-hover focus-visible:ring-primary",
+          "bg-primary text-primary-foreground shadow-subtle hover:bg-primary-hover focus-visible:ring-primary",
         outline:
-          "border border-border bg-background shadow-xs hover:bg-primary hover:text-primary-foreground focus-visible:ring-primary",
+          "border border-border bg-background shadow-subtle hover:bg-primary hover:text-primary-foreground focus-visible:ring-primary",
         secondary:
-          "bg-muted text-foreground shadow-xs hover:bg-muted/80 focus-visible:ring-primary",
+          "bg-muted text-foreground shadow-subtle hover:bg-muted/80 focus-visible:ring-primary",
         ghost:
           "text-muted-foreground hover:bg-primary hover:text-primary-foreground focus-visible:ring-primary",
         link: "text-link underline-offset-4 hover:underline focus-visible:ring-primary",

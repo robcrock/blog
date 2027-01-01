@@ -24,8 +24,6 @@ const radii = [
 
 const shadows = [
   { name: "shadow-subtle", className: "shadow-subtle bg-card" },
-  { name: "shadow-sm", className: "shadow-sm bg-card" },
-  { name: "shadow-xs", className: "shadow-xs bg-background" },
 ] as const;
 
 function RadiusBox({ name, className }: { name: string; className: string }) {
@@ -130,7 +128,7 @@ export function KitchenShape() {
         ))}
       </div>
       <NestedShape />
-      <div className="border-border grid border sm:grid-cols-3">
+      <div className="border-border grid border">
         {shadows.map((shadow) => (
           <ShadowBox
             key={shadow.name}

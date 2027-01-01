@@ -27,14 +27,14 @@ export function ProjectCard({ project, headingLevel, id }: ProjectCardProps) {
           <Image
             src={project.image}
             alt={project.title}
-            className="object-cover transition-transform duration-200 ease-(--ease-out-quart) group-hover/project:scale-105"
+            className="object-cover transition-transform duration-(--duration-hover) ease-(--ease-out-quart) group-hover/project:scale-105"
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             style={{
               viewTransitionName: `projects-canvas-${project.slug}`,
             }}
           />
-          <span className="bg-primary text-primary-foreground absolute top-4 right-4 rounded-full p-2 opacity-0 shadow-sm backdrop-blur-xs transition-opacity duration-200 ease-(--ease-out-quart) group-hover/project:opacity-100 group-focus-visible/project:opacity-100 motion-reduce:transition-none">
+          <span className="bg-primary text-primary-foreground absolute top-4 right-4 rounded-full p-2 opacity-0 shadow-subtle backdrop-blur-xs transition-opacity duration-(--duration-hover) ease-(--ease-hover) group-hover/project:opacity-100 group-focus-visible/project:opacity-100 motion-reduce:transition-none">
             <ArrowUpRight aria-hidden className="size-4" />
           </span>
         </div>

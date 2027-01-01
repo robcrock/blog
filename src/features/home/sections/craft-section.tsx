@@ -81,7 +81,7 @@ export default function CraftSection() {
                     src={craft.image}
                     alt={craft.title}
                     fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="object-cover transition-transform duration-(--duration-hover) ease-(--ease-out-quart) group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                 ) : (
@@ -93,7 +93,7 @@ export default function CraftSection() {
                 )}
 
                 {/* Hover indicator */}
-                <div className="absolute right-4 top-4 rounded-full bg-primary p-2 text-primary-foreground opacity-0 shadow-sm backdrop-blur-xs transition-opacity group-hover:opacity-100">
+                <div className="absolute right-4 top-4 rounded-full bg-primary p-2 text-primary-foreground opacity-0 shadow-subtle backdrop-blur-xs transition-opacity duration-(--duration-hover) ease-(--ease-hover) group-hover:opacity-100">
                   <ArrowUpRight className="h-4 w-4" />
                 </div>
               </div>

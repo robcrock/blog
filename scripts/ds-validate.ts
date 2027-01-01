@@ -5,9 +5,11 @@
  *
  * Palette classes and raw colors in className are left to @shadcn/lint.
  * This script covers CSS, style objects, string literals, unknown color
- * tokens, replaced elements, limits, call-site contracts, and the spacing
- * and type scale. Allowed spacing steps, type roles, weights, and documented
- * exceptions are read from DESIGN.md.
+ * tokens, replaced elements, limits, call-site contracts, the spacing
+ * and type scale, undefined shadow utilities, and transition duration or
+ * easing classes that do not match DESIGN.md motion. Allowed spacing steps,
+ * type roles, weights, documented exceptions, shadow names, and motion
+ * durations and easings are read from DESIGN.md.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -45,6 +47,8 @@ export const RULE = {
   allowedStyle: "allowed-style",
   offScaleSpacing: "off-scale-spacing",
   offScaleType: "off-scale-type",
+  unknownShadow: "unknown-shadow",
+  offTokenMotion: "off-token-motion",
 } as const;
 
 export type RuleId = (typeof RULE)[keyof typeof RULE];
@@ -93,6 +97,11 @@ type DesignTokens = {
   fontWeights: string[];
   spacingSteps: string[];
   spacingExceptions: SpacingException[];
+  shadowNames: Set<string>;
+  motionDurations: Set<string>;
+  motionDurationTokens: Set<string>;
+  motionEasings: Set<string>;
+  motionEaseTokens: Set<string>;
   deprecated: Set<string>;
   why: Map<string, string>;
 };
@@ -354,6 +363,7 @@ export function readDesignTokens(source: string): DesignTokens {
   const spacingSteps = readSpacingRule(doc).steps.map(String);
   readRoundedRule(doc);
   const spacingExceptions = readSpacingExceptions(doc["spacing-exceptions"]);
+  const motionTokens = readMotionTokens(doc.motion);
   collectWhy(source, why);
   return {
     colors,
@@ -363,9 +373,69 @@ export function readDesignTokens(source: string): DesignTokens {
     fontWeights,
     spacingSteps,
     spacingExceptions,
+    shadowNames: readShadowNames(doc.shadow),
+    ...motionTokens,
     deprecated,
     why,
   };
+}
+
+function readShadowNames(node: Yaml | undefined): Set<string> {
+  if (!node || typeof node === "string" || Array.isArray(node)) return new Set();
+  return new Set(Object.keys(node));
+}
+
+function readMotionTokens(node: Yaml | undefined): {
+  motionDurations: Set<string>;
+  motionDurationTokens: Set<string>;
+  motionEasings: Set<string>;
+  motionEaseTokens: Set<string>;
+} {
+  const motionDurations = new Set<string>();
+  const motionDurationTokens = new Set<string>();
+  const motionEasings = new Set<string>();
+  const motionEaseTokens = new Set<string>(["--ease-out-quart"]);
+  if (!node || typeof node === "string" || Array.isArray(node)) {
+    return {
+      motionDurations,
+      motionDurationTokens,
+      motionEasings,
+      motionEaseTokens,
+    };
+  }
+  for (const [name, value] of Object.entries(node)) {
+    if (!value || typeof value === "string" || Array.isArray(value)) continue;
+    if (typeof value.duration === "string") {
+      motionDurations.add(normalizeDuration(value.duration));
+    }
+    if (typeof value.timingFunction === "string") {
+      motionEasings.add(normalizeEasing(value.timingFunction));
+    }
+    if (name === "hover") {
+      motionDurationTokens.add("--duration-hover");
+      motionEaseTokens.add("--ease-hover");
+    }
+    if (name === "ease-out-quart") motionEaseTokens.add("--ease-out-quart");
+  }
+  return {
+    motionDurations,
+    motionDurationTokens,
+    motionEasings,
+    motionEaseTokens,
+  };
+}
+
+function normalizeDuration(value: string): string {
+  const trimmed = value.trim().toLowerCase();
+  const ms = /^(\d+(?:\.\d+)?)ms$/.exec(trimmed);
+  if (ms?.[1]) return `${Number(ms[1])}ms`;
+  const seconds = /^(\d+(?:\.\d+)?)s$/.exec(trimmed);
+  if (seconds?.[1]) return `${Number(seconds[1]) * 1000}ms`;
+  return trimmed;
+}
+
+function normalizeEasing(value: string): string {
+  return value.replace(/\s+/g, "").toLowerCase();
 }
 
 function readSpacingExceptions(node: Yaml | undefined): SpacingException[] {
@@ -508,10 +578,16 @@ function scanCss(
       findings.push(
         ...scaleFindingsIn(file, index + 1, quoted[2] ?? "", tokens)
       );
+      findings.push(
+        ...shadowAndMotionFindingsIn(file, index + 1, quoted[2] ?? "", tokens)
+      );
     }
     const apply = /@apply\s+([^;]+)/.exec(line);
     if (!apply?.[1]) return;
     findings.push(...scaleFindingsIn(file, index + 1, apply[1], tokens));
+    findings.push(
+      ...shadowAndMotionFindingsIn(file, index + 1, apply[1], tokens)
+    );
     for (const className of classTokens(apply[1])) {
       const unknown = unknownToken(stripVariants(className), tokens);
       if (unknown) {
@@ -574,14 +650,26 @@ function scanSource(
         }
       }
       findings.push(...scaleFindingsIn(file, line, node.text, tokens));
+      findings.push(...shadowAndMotionFindingsIn(file, line, node.text, tokens));
     }
 
     if (ts.isTemplateExpression(node)) {
       const line = lineOf(sf, node);
       findings.push(...scaleFindingsIn(file, line, node.head.text, tokens));
+      findings.push(
+        ...shadowAndMotionFindingsIn(file, line, node.head.text, tokens)
+      );
       for (const span of node.templateSpans) {
         findings.push(
           ...scaleFindingsIn(
+            file,
+            lineOf(sf, span.literal),
+            span.literal.text,
+            tokens
+          )
+        );
+        findings.push(
+          ...shadowAndMotionFindingsIn(
             file,
             lineOf(sf, span.literal),
             span.literal.text,
@@ -834,6 +922,104 @@ function scaleFindingsIn(
     if (issue) findings.push(scaleFinding(file, line, className, issue));
   }
   return findings;
+}
+
+function shadowAndMotionFindingsIn(
+  file: string,
+  line: number,
+  text: string,
+  tokens: DesignTokens
+): Finding[] {
+  const findings: Finding[] = [];
+  for (const className of scaleClassTokens(text)) {
+    const issue = findShadowOrMotionIssue(className, tokens);
+    if (issue) findings.push(scaleFinding(file, line, className, issue));
+  }
+  return findings;
+}
+
+function allowedShadows(tokens: DesignTokens): string {
+  return [...tokens.shadowNames].map((name) => `shadow-${name}`).join(", ");
+}
+
+function allowedDurations(tokens: DesignTokens): string {
+  const values = [...tokens.motionDurations];
+  const generated = [...tokens.motionDurationTokens].map(
+    (token) => `duration-(${token})`
+  );
+  return [
+    ...generated,
+    ...values.map((value) => `duration-${value.replace(/ms$/, "")}`),
+  ].join(", ");
+}
+
+function allowedEasings(tokens: DesignTokens): string {
+  return [...tokens.motionEaseTokens]
+    .map((token) => `ease-(${token})`)
+    .join(", ");
+}
+
+function findShadowOrMotionIssue(
+  className: string,
+  tokens: DesignTokens
+): { rule: RuleId; message: string } | null {
+  const utility = stripVariants(className);
+  const shadow = /^shadow-(.+)$/.exec(utility);
+  if (shadow?.[1]) {
+    const name = shadow[1];
+    if (name === "none" || tokens.shadowNames.has(name)) return null;
+    return {
+      rule: RULE.unknownShadow,
+      message: `"${className}" is not a DESIGN.md shadow. Use ${allowedShadows(tokens) || "a shadow from DESIGN.md"}, or shadow-none.`,
+    };
+  }
+
+  const duration = /^duration-(.+)$/.exec(utility);
+  if (duration?.[1]) {
+    if (isAllowedDuration(duration[1], tokens)) return null;
+    return {
+      rule: RULE.offTokenMotion,
+      message: `"${className}" does not match DESIGN.md motion duration. Use ${allowedDurations(tokens)}.`,
+    };
+  }
+
+  const easing = /^ease-(.+)$/.exec(utility);
+  if (easing?.[1]) {
+    if (isAllowedEasing(easing[1], tokens)) return null;
+    return {
+      rule: RULE.offTokenMotion,
+      message: `"${className}" does not match DESIGN.md motion easing. Use ${allowedEasings(tokens)}.`,
+    };
+  }
+
+  return null;
+}
+
+function isAllowedDuration(value: string, tokens: DesignTokens): boolean {
+  const token = cssVarName(value);
+  if (token) return tokens.motionDurationTokens.has(token);
+  if (value.startsWith("[") && value.endsWith("]")) {
+    return tokens.motionDurations.has(normalizeDuration(value.slice(1, -1)));
+  }
+  if (/^\d+(?:\.\d+)?$/.test(value)) {
+    return tokens.motionDurations.has(`${Number(value)}ms`);
+  }
+  return false;
+}
+
+function isAllowedEasing(value: string, tokens: DesignTokens): boolean {
+  const token = cssVarName(value);
+  if (token) return tokens.motionEaseTokens.has(token);
+  if (value.startsWith("[") && value.endsWith("]")) {
+    return tokens.motionEasings.has(normalizeEasing(value.slice(1, -1)));
+  }
+  if (value === "linear") return tokens.motionEasings.has("linear");
+  return false;
+}
+
+function cssVarName(value: string): string | null {
+  const wrapped = /^\((--[a-z0-9-]+)\)$/.exec(value);
+  return wrapped?.[1] ?? null;
 }
 
 function scaleFinding(
