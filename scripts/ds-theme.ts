@@ -38,7 +38,18 @@ const TYPE_ROLES = [
   "label",
 ] as const;
 
-type Yaml = string | { [key: string]: Yaml };
+export type Yaml = string | Yaml[] | { [key: string]: Yaml };
+
+export type SpacingRule = {
+  unit: string;
+  unitAmount: number;
+  unitSuffix: string;
+  steps: number[];
+};
+
+const SPACING_UNIT_RE = /^(\d+(?:\.\d+)?)(px|rem|em)$/;
+const SPACING_SHAPE_MESSAGE =
+  "DESIGN.md spacing must be { unit, steps }. Declare the unit and the steps so every spacing value is step × unit.";
 
 export function parseDesignMd(source: string): Yaml {
   const match = /^---\n([\s\S]*?)\n---/.exec(source);
@@ -46,9 +57,109 @@ export function parseDesignMd(source: string): Yaml {
   return parseYaml(match[1]);
 }
 
+export function readSpacingRule(doc: Yaml): SpacingRule {
+  if (typeof doc === "string" || Array.isArray(doc)) {
+    throw new Error("DESIGN.md front matter must be a map");
+  }
+  const spacing = doc.spacing;
+  if (!spacing || typeof spacing === "string" || Array.isArray(spacing)) {
+    throw new Error(SPACING_SHAPE_MESSAGE);
+  }
+  const keys = Object.keys(spacing);
+  if (
+    keys.length !== 2 ||
+    !keys.includes("unit") ||
+    !keys.includes("steps")
+  ) {
+    throw new Error(SPACING_SHAPE_MESSAGE);
+  }
+
+  const unit = spacing.unit;
+  if (typeof unit !== "string") {
+    throw new Error("DESIGN.md spacing.unit must be a single positive length");
+  }
+  const unitMatch = SPACING_UNIT_RE.exec(unit.trim());
+  const unitAmount = unitMatch?.[1] ? Number(unitMatch[1]) : NaN;
+  const unitSuffix = unitMatch?.[2];
+  if (!unitMatch || !unitSuffix || !(unitAmount > 0)) {
+    throw new Error("DESIGN.md spacing.unit must be a single positive length");
+  }
+
+  return {
+    unit: unit.trim(),
+    unitAmount,
+    unitSuffix,
+    steps: readDoublingSteps(spacing.steps),
+  };
+}
+
+function readDoublingSteps(stepsNode: Yaml | undefined): number[] {
+  if (Array.isArray(stepsNode)) {
+    throw new Error(
+      "DESIGN.md spacing.steps must be a doubling rule { rule, from, to }, not a typed list."
+    );
+  }
+  if (!stepsNode || typeof stepsNode === "string") {
+    throw new Error(
+      "DESIGN.md spacing.steps must be a doubling rule { rule, from, to }."
+    );
+  }
+  const keys = Object.keys(stepsNode);
+  if (
+    keys.length !== 3 ||
+    !keys.includes("rule") ||
+    !keys.includes("from") ||
+    !keys.includes("to")
+  ) {
+    throw new Error(
+      "DESIGN.md spacing.steps must be a doubling rule { rule, from, to }."
+    );
+  }
+  if (stepsNode.rule !== "double") {
+    throw new Error('DESIGN.md spacing.steps.rule must be "double".');
+  }
+  const from = readPositiveInteger(stepsNode.from, "from");
+  const to = readPositiveInteger(stepsNode.to, "to");
+  if (!landsOnDoubling(from, to)) {
+    throw new Error(
+      "DESIGN.md spacing.steps.to must equal from × 2^n so doubling from `from` lands exactly on `to`."
+    );
+  }
+
+  const steps = [0];
+  for (let step = from; step <= to; step *= 2) {
+    steps.push(step);
+  }
+  return steps;
+}
+
+function readPositiveInteger(value: Yaml | undefined, field: string): number {
+  if (typeof value !== "string" || !/^[1-9]\d*$/.test(value)) {
+    throw new Error(
+      `DESIGN.md spacing.steps.${field} must be a positive integer.`
+    );
+  }
+  return Number(value);
+}
+
+function landsOnDoubling(from: number, to: number): boolean {
+  if (to < from) return false;
+  let current = from;
+  while (current < to) {
+    current *= 2;
+  }
+  return current === to;
+}
+
+export function spacingLength(step: number, rule: SpacingRule): string {
+  if (step === 0) return "0px";
+  const amount = Math.round(step * rule.unitAmount * 1000) / 1000;
+  return `${amount}${rule.unitSuffix}`;
+}
+
 export function generateTokensCss(source: string): string {
   const doc = parseDesignMd(source);
-  if (typeof doc !== "object")
+  if (typeof doc === "string" || Array.isArray(doc))
     throw new Error("DESIGN.md front matter must be a map");
 
   const colors = asMap(doc.colors, "colors");
@@ -88,6 +199,7 @@ export function generateTokensCss(source: string): string {
       `    --${role}: ${hslChannels(asString(dark[role], `colors.dark.${role}`))};`
   ).join("\n");
 
+  const spacing = readSpacingRule(doc);
   const radius = asString(rounded.DEFAULT, "rounded.DEFAULT");
   const radiusSm = asString(rounded.sm, "rounded.sm");
   const radiusMd = asString(rounded.md, "rounded.md");
@@ -113,6 +225,8 @@ ${colorTheme}
 @theme {
   --font-sans: var(--font-geist-sans), sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
+
+  --spacing: ${spacing.unit};
 
   /* Type roles. display, title, and heading are fluid. heading stays below title. */
 ${typeTheme}
@@ -161,18 +275,12 @@ ${darkVars}
 
 export function generateScaleTs(source: string): string {
   const doc = parseDesignMd(source);
-  if (typeof doc !== "object") {
+  if (typeof doc === "string" || Array.isArray(doc)) {
     throw new Error("DESIGN.md front matter must be a map");
   }
 
-  const spacing = asMap(doc.spacing, "spacing");
-  const spacingSteps = Object.keys(spacing).map((key) => {
-    const step = Number(key);
-    if (!Number.isInteger(step) || String(step) !== key) {
-      throw new Error(`DESIGN.md spacing key "${key}" must be an integer step`);
-    }
-    return step;
-  });
+  const spacing = readSpacingRule(doc);
+  const spacingSteps = spacing.steps;
   const spacingScaleSteps = spacingSteps.filter((step) => step !== 0);
 
   const type = asMap(doc.typography, "typography");
@@ -216,6 +324,24 @@ export function generateScaleTs(source: string): string {
   const fontWeightClasses = fontWeightNames.map((weight) => `font-${weight}`);
 
   return `/* Generated by scripts/ds-theme.ts from DESIGN.md. Do not edit. */
+
+/**
+ * Base spacing unit. Every spacing value is step × this unit.
+ * Tailwind \`p-N\` is \`calc(var(--spacing) * N)\`.
+ */
+export const spacingUnit = ${quoteTs(spacing.unit)};
+
+const spacingUnitAmount = ${spacing.unitAmount};
+const spacingUnitSuffix = ${quoteTs(spacing.unitSuffix)};
+
+/**
+ * Length for a spacing step: step × unit. Step 0 is 0px.
+ */
+export function spacingLength(step: number): string {
+  if (step === 0) return "0px";
+  const amount = Math.round(step * spacingUnitAmount * 1000) / 1000;
+  return \`\${amount}\${spacingUnitSuffix}\`;
+}
 
 /**
  * Allowed padding, margin, gap, and space steps for this site.
@@ -370,7 +496,7 @@ function asMap(
   value: Yaml | undefined,
   pathLabel: string
 ): { [key: string]: Yaml } {
-  if (!value || typeof value === "string") {
+  if (!value || typeof value === "string" || Array.isArray(value)) {
     throw new Error(`DESIGN.md ${pathLabel} must be a map`);
   }
   return value;
@@ -381,6 +507,16 @@ function asString(value: Yaml | undefined, pathLabel: string): string {
     throw new Error(`DESIGN.md ${pathLabel} must be a string`);
   }
   return value;
+}
+
+function parseYamlValue(rest: string): Yaml {
+  const trimmed = rest.trim();
+  if (trimmed.startsWith("[") && trimmed.endsWith("]")) {
+    const inner = trimmed.slice(1, -1).trim();
+    if (!inner) return [];
+    return inner.split(",").map((item) => unquote(item.trim()));
+  }
+  return unquote(trimmed);
 }
 
 function parseYaml(source: string): Yaml {
@@ -409,7 +545,7 @@ function parseYaml(source: string): Yaml {
       parent[key] = child;
       stack.push({ indent, map: child });
     } else {
-      parent[key] = unquote(rest);
+      parent[key] = parseYamlValue(rest);
     }
   }
 

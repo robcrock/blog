@@ -7,8 +7,10 @@ import {
   isSpacingStep,
   scaleGroupExemptions,
   spacingExceptions,
+  spacingLength,
   spacingScaleSteps,
   spacingSteps,
+  spacingUnit as spacingUnitValue,
 } from "@/design-system/scale";
 import defaultTheme from "tailwindcss/defaultTheme";
 import { expect, it } from "vitest";
@@ -109,6 +111,7 @@ if (!unit) throw new Error("Missing --spacing");
 it("matches the spacing scale to the Tailwind theme", () => {
   expect(spacingProps.filter((item) => item.name !== "--spacing")).toEqual([]);
   expect(spacingUnit.value).toBe(unit);
+  expect(spacingUnitValue).toBe(unit);
   expectLabel(spacingUnit.value, spacingUnit.label);
   expect(tokens).not.toMatch(/--spacing(?:-[a-z0-9]+)?:\s*initial/);
   expect(globals).not.toMatch(/--spacing(?:-[a-z0-9]+)?:\s*initial/);
@@ -126,6 +129,7 @@ it("matches the spacing scale to the Tailwind theme", () => {
     const themeValue =
       defaultTheme.spacing[step.name as keyof typeof defaultTheme.spacing];
     expect(step.value).toBe(themeValue);
+    expect(step.value).toBe(spacingLength(Number(step.name)));
     expect(step.widthClass).toBe(`w-${step.name}`);
     expect(step.value).toBe(expectedRem(Number(step.name), unit));
     expect(step.role).toBe(step.name === "0" ? "reset" : "step");

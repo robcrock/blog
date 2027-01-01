@@ -1,4 +1,9 @@
-import { spacingScaleSteps, spacingSteps } from "@/design-system/scale";
+import {
+  spacingLength,
+  spacingScaleSteps,
+  spacingSteps,
+  spacingUnit as spacingUnitValue,
+} from "@/design-system/scale";
 import defaultTheme from "tailwindcss/defaultTheme";
 
 const spacingWidthClass = {
@@ -10,8 +15,6 @@ const spacingWidthClass = {
   16: "w-16",
 } as const satisfies Record<(typeof spacingSteps)[number], string>;
 
-const spacingUnitRem = Number.parseFloat(defaultTheme.spacing[1]);
-
 export function withPx(value: string): string {
   if (!value.endsWith("rem")) return value;
   const px = Math.round(Number.parseFloat(value) * 16 * 1000) / 1000;
@@ -19,19 +22,17 @@ export function withPx(value: string): string {
 }
 
 export function lengthForStep(step: number): string {
-  const rem = Math.round(step * spacingUnitRem * 1000) / 1000;
-  return rem === 0 ? "0px" : `${rem}rem`;
+  return spacingLength(step);
 }
 
 export const spacingUnit = {
   name: "--spacing",
-  value: defaultTheme.spacing[1],
-  label: withPx(defaultTheme.spacing[1]),
+  value: spacingUnitValue,
+  label: withPx(spacingUnitValue),
 } as const;
 
 export const spacingScale = spacingSteps.map((step) => {
-  const name = String(step) as keyof typeof defaultTheme.spacing;
-  const value = defaultTheme.spacing[name];
+  const value = spacingLength(step);
   return {
     name: String(step),
     value,
@@ -131,8 +132,8 @@ export const breakpoints = (
 
 export const pageGutter = {
   className: "px-4",
-  value: defaultTheme.spacing[4],
-  label: withPx(defaultTheme.spacing[4]),
+  value: spacingLength(4),
+  label: withPx(spacingLength(4)),
   where: "Body and header",
 } as const;
 
