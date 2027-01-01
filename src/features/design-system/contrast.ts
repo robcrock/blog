@@ -16,6 +16,11 @@ export const contrastPairs = [
     sampleClass: "bg-background text-link",
   },
   {
+    foreground: "link",
+    background: "card",
+    sampleClass: "bg-card text-link",
+  },
+  {
     foreground: "muted-foreground",
     background: "background",
     sampleClass: "bg-background text-muted-foreground",
@@ -34,6 +39,11 @@ export const contrastPairs = [
     foreground: "primary-foreground",
     background: "primary",
     sampleClass: "bg-primary text-primary-foreground",
+  },
+  {
+    foreground: "primary-foreground",
+    background: "primary-hover",
+    sampleClass: "bg-primary-hover text-primary-foreground",
   },
   {
     foreground: "foreground",

@@ -19,7 +19,7 @@ export function ButtonControl({
         "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2",
         variant === "primary" && [
           "bg-primary text-primary-foreground",
-          "hover:bg-primary/90",
+          "hover:bg-primary-hover",
           "focus-visible:ring-primary",
         ],
         variant === "secondary" && [

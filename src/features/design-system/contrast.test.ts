@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 
 import { expect, it } from "vitest";
 
+import { parseDesignMd, type Yaml } from "../../../scripts/ds-theme";
 import { colorChannels } from "./color-channels";
 import {
   aaLargeMinimum,
@@ -24,6 +25,8 @@ import { colorGroups } from "./tokens";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const tokensPath = path.join(here, "../../design-system/tokens.css");
 const globalsPath = path.join(here, "../../app/globals.css");
+const designPath = path.join(here, "../../../DESIGN.md");
+const buttonPath = path.join(here, "../../design-system/components/button.tsx");
 
 function expectGlobalsImportsTokens() {
   const globals = readFileSync(globalsPath, "utf8");
@@ -170,6 +173,51 @@ it("recomputes documented contrast pairs from tokens.css", () => {
     expect(meetsAaLarge(row.dark)).toBe(darkRatio >= aaLargeMinimum);
     expect(formatRatio(row.light)).toBe(`${row.light.toFixed(2)}:1`);
   }
+});
+
+function asMap(value: Yaml, label: string): { [key: string]: Yaml } {
+  if (typeof value === "string" || Array.isArray(value)) {
+    throw new Error(`${label} must be a map`);
+  }
+  return value;
+}
+
+function designHsl(theme: { [key: string]: Yaml }, name: string): Hsl {
+  const raw = theme[name];
+  if (typeof raw !== "string") throw new Error(`Missing DESIGN.md color ${name}`);
+  const match = /^hsl\(([-\d.]+)\s+([\d.]+)%\s+([\d.]+)%\)$/.exec(raw);
+  if (!match?.[1] || !match[2] || !match[3]) {
+    throw new Error(`Not an hsl() color: ${raw}`);
+  }
+  return parseHslChannels(`${match[1]} ${match[2]}% ${match[3]}%`);
+}
+
+it("keeps button-hover and link pairs from DESIGN.md at WCAG AA", () => {
+  const source = readFileSync(designPath, "utf8");
+  const doc = parseDesignMd(source);
+  const colors = asMap(asMap(doc, "DESIGN.md").colors, "colors");
+  const pairs = [
+    ["primary-foreground", "primary-hover"],
+    ["link", "background"],
+    ["link", "card"],
+  ] as const;
+
+  for (const themeName of ["light", "dark"] as const) {
+    const theme = asMap(colors[themeName], `colors.${themeName}`);
+    for (const [foreground, background] of pairs) {
+      const ratio = contrastRatio(
+        designHsl(theme, foreground),
+        designHsl(theme, background)
+      );
+      expect(ratio, `${themeName} ${foreground} on ${background}`).toBeGreaterThanOrEqual(
+        aaNormalMinimum
+      );
+    }
+  }
+
+  const button = readFileSync(buttonPath, "utf8");
+  expect(button).toContain("hover:bg-primary-hover");
+  expect(button).not.toContain("hover:bg-primary/90");
 });
 
 it("does not hard-code contrast ratios in the color specimen", () => {

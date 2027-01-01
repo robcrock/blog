@@ -20,6 +20,7 @@ const COLOR_ROLES = [
   "foreground",
   "primary",
   "primary-foreground",
+  "primary-hover",
   "link",
   "muted",
   "muted-foreground",
