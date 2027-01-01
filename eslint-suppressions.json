@@ -1,0 +1,47 @@
+{
+  "src/design-system/components/card.stories.tsx": {
+    "shadcn/no-raw-colors": {
+      "count": 6
+    }
+  },
+  "src/features/craft/pages/craft-detail-page.tsx": {
+    "shadcn/no-arbitrary-values": {
+      "count": 1
+    }
+  },
+  "src/features/craft/pages/craft-list-page.tsx": {
+    "shadcn/no-arbitrary-values": {
+      "count": 2
+    }
+  },
+  "src/features/craft/playground/playground-canvas.tsx": {
+    "shadcn/no-arbitrary-values": {
+      "count": 4
+    }
+  },
+  "src/features/home/sections/craft-section.tsx": {
+    "shadcn/no-arbitrary-values": {
+      "count": 2
+    }
+  },
+  "src/features/home/sections/hero-section.tsx": {
+    "shadcn/no-arbitrary-values": {
+      "count": 1
+    }
+  },
+  "src/features/lab/exhibit-code.tsx": {
+    "shadcn/no-arbitrary-values": {
+      "count": 1
+    }
+  },
+  "src/features/lab/sandbox-frame.tsx": {
+    "shadcn/no-arbitrary-values": {
+      "count": 2
+    }
+  },
+  "src/features/posts/pages/posts-detail-page.tsx": {
+    "shadcn/no-arbitrary-values": {
+      "count": 1
+    }
+  }
+}

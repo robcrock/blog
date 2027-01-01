@@ -19,6 +19,7 @@ Read the `design-system` skill before building any UI.
 - Not a hex color in `src/shared`. Use a color from `src/design-system/tokens.css`.
 - Layers, lowest first, are `src/design-system`, `src/shared`, `src/features`, and `src/app`. A file imports only from its own layer or a lower one.
 - `pnpm lint` enforces `design-system/one-way-imports`, `design-system/layout-only-classname`, and `design-system/no-raw-values` as errors. Primitives are `src/design-system/components`.
+- After fixing a legacy `shadcn/*` finding recorded in `eslint-suppressions.json`, run `eslint --prune-suppressions` so the unused entry is removed.
 - `pnpm lint:systomic` also runs the report-only scale check in `scripts/lint-scale.mjs`.
 
 <!-- BEGIN:storybook-skills -->
