@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { fontWeightClasses, typeRoleClasses } from "@/design-system/typography";
+import { fontWeightClasses, typeRoleClasses } from "@/design-system/scale";
 import { expect, it } from "vitest";
 
 import { extractBlock } from "./extract-block";

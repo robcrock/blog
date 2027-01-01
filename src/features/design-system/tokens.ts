@@ -3,7 +3,7 @@ import {
   typeRoleClass,
   type FontWeightName,
   type TypeRoleName,
-} from "@/design-system/typography";
+} from "@/design-system/scale";
 
 export const colorGroups = [
   {

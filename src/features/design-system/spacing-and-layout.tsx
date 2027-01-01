@@ -1,8 +1,5 @@
 import { cn } from "@/design-system/cn";
-import {
-  scaleGroupExemptions,
-  spacingExceptions,
-} from "@/design-system/spacing";
+import { scaleGroupExemptions, spacingExceptions } from "@/design-system/scale";
 
 import {
   breakpoints,

@@ -1,10 +1,10 @@
 ## Design system
 
-`DESIGN.md` is the source of truth for tokens, type roles, spacing, rationale, and the Components section. `src/design-system/tokens.css` is generated from it. Per-component rules live in `src/design-system/components/*.meta.ts`. `src/COMPONENTS.md` lists shared and feature components. Read the `design-system` skill before building any UI.
+`DESIGN.md` is the source of truth for tokens, type roles, spacing, rationale, and the Components section. `src/design-system/tokens.css` and `src/design-system/scale.ts` are generated from it. Per-component rules live in `src/design-system/components/*.meta.ts`. `src/COMPONENTS.md` lists shared and feature components. Read the `design-system` skill before building any UI.
 
 `src/features/design-system` is the `/design-system` docs app. Storybook is the private workbench for building and testing components in isolation. The public home is `/design-system`, `/design-system/tokens.json`, and `/llms.txt`.
 
-CI runs `pnpm lint` and `pnpm ds:validate:ci`. After UI edits, run `pnpm lint` and `pnpm ds:validate`. To add a token, edit `DESIGN.md`, then run `pnpm ds:theme`. After fixing a suppressed `shadcn/*` finding, run `eslint --prune-suppressions`. After fixing a baselined validator finding, run `pnpm ds:validate` and commit the smaller `ds-baseline.json`.
+CI runs `pnpm lint` and `pnpm ds:validate:ci`. After UI edits, run `pnpm lint` and `pnpm ds:validate`. `pnpm ds:validate` enforces DESIGN.md spacing steps, type roles, weights, and documented spacing exceptions. To add a token, edit `DESIGN.md`, then run `pnpm ds:theme`. After fixing a suppressed `shadcn/*` finding, run `eslint --prune-suppressions`. After fixing a baselined validator finding, run `pnpm ds:validate` and commit the smaller `ds-baseline.json`.
 
 <!-- BEGIN:storybook-skills -->
 <!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->

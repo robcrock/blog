@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import { generateTokensCss } from "./ds-theme";
+import { generateScaleTs, generateTokensCss } from "./ds-theme";
 import { collectFindings, countBaseline, RULE, validate } from "./ds-validate";
 
 const repoRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -21,6 +21,7 @@ function fixture(files: Record<string, string> = {}): string {
   const root = mkdtempSync(path.join(tmpdir(), "ds-validate-"));
   write(root, "DESIGN.md", designMd);
   write(root, "src/design-system/tokens.css", generateTokensCss(designMd));
+  write(root, "src/design-system/scale.ts", generateScaleTs(designMd));
   write(
     root,
     "src/design-system/components/button.meta.ts",
@@ -259,6 +260,137 @@ describe("ds-validate rules", () => {
     const findings = await collectFindings(root);
     expect(
       findings.filter((finding) => finding.rule === RULE.rawElement)
+    ).toEqual([]);
+  });
+
+  it("flags default and arbitrary font sizes, extra weights, and leading or tracking", async () => {
+    const root = fixture({
+      "src/app/page.tsx": `export default function Page() {
+  return <div className="text-sm font-semibold leading-tight tracking-wide text-[13px]" />;
+}
+`,
+    });
+    const findings = await collectFindings(root);
+    const type = findings.filter(
+      (finding) => finding.rule === RULE.offScaleType
+    );
+    expect(type.map((finding) => finding.text).sort()).toEqual([
+      "font-semibold",
+      "leading-tight",
+      "text-[13px]",
+      "text-sm",
+      "tracking-wide",
+    ]);
+    expect(
+      type.find((finding) => finding.text === "text-sm")?.message
+    ).toContain("text-ui");
+    expect(
+      type.find((finding) => finding.text === "font-semibold")?.message
+    ).toContain("font-medium");
+  });
+
+  it("flags off-scale padding, margin, gap, and space, including variants and negatives", async () => {
+    const root = fixture({
+      "src/app/page.tsx": `export default function Page() {
+  return <div className="p-5 md:mb-12 -mt-3 gap-6 p-4 -mt-2 mx-auto w-5" />;
+}
+`,
+    });
+    const findings = await collectFindings(root);
+    const spacing = findings.filter(
+      (finding) => finding.rule === RULE.offScaleSpacing
+    );
+    expect(spacing.map((finding) => finding.text).sort()).toEqual([
+      "-mt-3",
+      "gap-6",
+      "md:mb-12",
+      "p-5",
+    ]);
+    expect(
+      spacing.find((finding) => finding.text === "p-5")?.message
+    ).toContain("0, 1, 2, 4, 8, 16");
+  });
+
+  it("honors documented spacing exceptions and quotes the reason for a near miss", async () => {
+    const root = fixture({
+      "src/app/page.tsx": `export default function Page() {
+  return <div className="md:pt-44 pr-9 scroll-mt-28 scroll-mt-20 pt-44" />;
+}
+`,
+    });
+    const findings = await collectFindings(root);
+    const spacing = findings.filter(
+      (finding) => finding.rule === RULE.offScaleSpacing
+    );
+    expect(spacing.map((finding) => finding.text)).toEqual(["pt-44"]);
+    expect(spacing[0]?.message).toContain("md:pt-44");
+    expect(spacing[0]?.message).toContain("Home hero");
+    expect(spacing[0]?.message).toContain(
+      "Places the name in the right column against the dot grid"
+    );
+  });
+
+  it("catches a class inside a template-literal interpolation", async () => {
+    const root = fixture({
+      "src/app/page.tsx": `export default function Page({ on }: { on: boolean }) {
+  return <div className={\`\${on ? "p-5" : ""}\`} />;
+}
+`,
+    });
+    const findings = await collectFindings(root);
+    expect(
+      findings.some(
+        (finding) =>
+          finding.rule === RULE.offScaleSpacing && finding.text === "p-5"
+      )
+    ).toBe(true);
+  });
+
+  it("catches a class after a JSX apostrophe", async () => {
+    const root = fixture({
+      "src/app/page.tsx": `export default function Page() {
+  return (
+    <>
+      <p>Don't skip this class</p>
+      <div className={'p-5 text-sm'} />
+    </>
+  );
+}
+`,
+    });
+    const findings = await collectFindings(root);
+    expect(
+      findings.some(
+        (finding) =>
+          finding.rule === RULE.offScaleSpacing && finding.text === "p-5"
+      )
+    ).toBe(true);
+    expect(
+      findings.some(
+        (finding) =>
+          finding.rule === RULE.offScaleType && finding.text === "text-sm"
+      )
+    ).toBe(true);
+  });
+
+  it("skips scale findings in lab exhibits and craft playgrounds", async () => {
+    const root = fixture({
+      "src/features/lab/exhibits/demo.tsx": `export function Demo() {
+  return <div className="p-5 text-sm" />;
+}
+`,
+      "src/features/craft/playgrounds/demo.tsx": `export function Demo() {
+  return <div className="p-5 text-sm" />;
+}
+`,
+    });
+    const findings = await collectFindings(root);
+    expect(
+      findings.filter(
+        (finding) =>
+          finding.rule === RULE.offScaleSpacing ||
+          finding.rule === RULE.offScaleType
+      )
     ).toEqual([]);
   });
 });

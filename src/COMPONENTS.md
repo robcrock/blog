@@ -1,6 +1,6 @@
 # Components
 
-Tokens, type roles, spacing, color, and rationale live in `DESIGN.md`. Button, Card, and AspectRatio rules live in `src/design-system/components/*.meta.ts`.
+Tokens, type roles, spacing, color, documented spacing exceptions, and rationale live in `DESIGN.md`. `src/design-system/scale.ts` is generated from that document. Button, Card, and AspectRatio rules live in `src/design-system/components/*.meta.ts`.
 
 Layers, lowest first, are `src/design-system`, `src/shared`, `src/features`, and `src/app`. A file imports only from its own layer or a lower one.
 

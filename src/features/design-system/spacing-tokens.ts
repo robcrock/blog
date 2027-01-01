@@ -1,4 +1,4 @@
-import { spacingScaleSteps, spacingSteps } from "@/design-system/spacing";
+import { spacingScaleSteps, spacingSteps } from "@/design-system/scale";
 import defaultTheme from "tailwindcss/defaultTheme";
 
 const spacingWidthClass = {
