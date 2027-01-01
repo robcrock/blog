@@ -6,6 +6,12 @@ import storybook from "eslint-plugin-storybook";
 import { defineConfig, globalIgnores } from "eslint/config";
 import outtrue from "outtrue";
 
+import {
+  componentDirGlob,
+  craftPlaygroundsGlob,
+  labExhibitsGlob,
+} from "./scripts/ds-lint-scope.mjs";
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -28,7 +34,7 @@ const eslintConfig = defineConfig([
     },
   },
   {
-    files: ["src/design-system/components/**"],
+    files: [componentDirGlob],
     plugins: { shadcn },
     rules: {
       // Components own their appearance and may use structural values.
@@ -39,8 +45,8 @@ const eslintConfig = defineConfig([
   {
     files: [
       // Same groups as scaleGroupExemptions in src/design-system/spacing.ts.
-      "src/features/lab/exhibits/**",
-      "src/features/craft/playgrounds/**",
+      labExhibitsGlob,
+      craftPlaygroundsGlob,
     ],
     plugins: { shadcn },
     rules: {
@@ -81,7 +87,7 @@ const eslintConfig = defineConfig([
     },
   },
   {
-    files: ["src/features/lab/exhibits/**"],
+    files: [labExhibitsGlob],
     plugins: { "design-system": outtrue },
     rules: {
       // Lab exhibits recreate another product's UI. Those hex values are

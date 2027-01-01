@@ -11,6 +11,8 @@
     "check": "vp check",
     "ds:theme": "tsx scripts/ds-theme.ts",
     "ds:theme:check": "tsx scripts/ds-theme.ts --check",
+    "ds:validate": "tsx scripts/ds-validate.ts",
+    "ds:validate:ci": "tsx scripts/ds-validate.ts --ci",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },

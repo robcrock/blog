@@ -21,6 +21,7 @@ Read the `design-system` skill before building any UI.
 - `pnpm lint` enforces `design-system/one-way-imports`, `design-system/layout-only-classname`, and `design-system/no-raw-values` as errors. Primitives are `src/design-system/components`.
 - After fixing a legacy `shadcn/*` finding recorded in `eslint-suppressions.json`, run `eslint --prune-suppressions` so the unused entry is removed.
 - `pnpm lint:systomic` also runs the report-only scale check in `scripts/lint-scale.mjs`.
+- Run `pnpm ds:validate` after editing UI files and fix new errors.
 
 <!-- BEGIN:storybook-skills -->
 <!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->

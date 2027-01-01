@@ -1,0 +1,279 @@
+{
+  "src/app/design-system/layout.tsx": {
+    "raw-element": {
+      "<div>": 1
+    }
+  },
+  "src/app/design-system/page.tsx": {
+    "raw-element": {
+      "<div>": 2
+    }
+  },
+  "src/app/globals.css": {
+    "raw-color": {
+      "#e0e0e0": 1,
+      "#f6f8fa": 1,
+      "#24292f": 2,
+      "#0d1117": 1,
+      "#c9d1d9": 2,
+      "rgba(203, 81, 66, 0.1)": 1,
+      "#cb5142": 1,
+      "rgba(232, 85, 69, 0.15)": 1,
+      "#e85545": 1,
+      "#6b7280": 1,
+      "#9ca3af": 1
+    }
+  },
+  "src/app/lab/[slug]/page.tsx": {
+    "raw-element": {
+      "<div>": 6
+    }
+  },
+  "src/app/lab/page.tsx": {
+    "raw-element": {
+      "<div>": 4
+    }
+  },
+  "src/app/projects/[slug]/page.tsx": {
+    "raw-element": {
+      "<div>": 5
+    }
+  },
+  "src/app/projects/page.tsx": {
+    "raw-element": {
+      "<div>": 1
+    }
+  },
+  "src/design-system/components/card.stories.tsx": {
+    "raw-element": {
+      "<button>": 2
+    },
+    "raw-color": {
+      "from-purple-500": 1,
+      "to-pink-500": 1,
+      "from-blue-500": 1,
+      "to-cyan-500": 1,
+      "from-orange-500": 1,
+      "to-yellow-500": 1
+    }
+  },
+  "src/features/craft/pages/craft-detail-page.tsx": {
+    "raw-element": {
+      "<div>": 6
+    }
+  },
+  "src/features/craft/pages/craft-list-page.tsx": {
+    "raw-element": {
+      "<div>": 8
+    }
+  },
+  "src/features/craft/playground/controls/button-control.tsx": {
+    "raw-element": {
+      "<button>": 1
+    }
+  },
+  "src/features/craft/playground/controls/dual-range-control.tsx": {
+    "raw-element": {
+      "<div>": 5
+    }
+  },
+  "src/features/craft/playground/controls/range-control.tsx": {
+    "raw-element": {
+      "<div>": 2
+    }
+  },
+  "src/features/craft/playground/controls/select-control.tsx": {
+    "raw-element": {
+      "<div>": 1
+    }
+  },
+  "src/features/craft/playground/playground-canvas.tsx": {
+    "raw-element": {
+      "<div>": 1
+    }
+  },
+  "src/features/craft/playground/playground-code.tsx": {
+    "raw-element": {
+      "<div>": 1
+    }
+  },
+  "src/features/craft/playground/playground-controls.tsx": {
+    "raw-element": {
+      "<div>": 1
+    }
+  },
+  "src/features/craft/playground/playground.tsx": {
+    "raw-element": {
+      "<div>": 3
+    }
+  },
+  "src/features/design-system/button-specimen.tsx": {
+    "raw-element": {
+      "<div>": 4
+    }
+  },
+  "src/features/design-system/card-specimen.tsx": {
+    "raw-element": {
+      "<div>": 2
+    }
+  },
+  "src/features/design-system/color-palette.tsx": {
+    "raw-element": {
+      "<div>": 7
+    }
+  },
+  "src/features/design-system/content-view.tsx": {
+    "raw-element": {
+      "<div>": 3
+    }
+  },
+  "src/features/design-system/design-system-document.tsx": {
+    "raw-element": {
+      "<div>": 2
+    }
+  },
+  "src/features/design-system/design-system-outline.tsx": {
+    "raw-element": {
+      "<div>": 1
+    }
+  },
+  "src/features/design-system/motion.tsx": {
+    "raw-element": {
+      "<div>": 7
+    }
+  },
+  "src/features/design-system/radius-and-shadow.tsx": {
+    "raw-element": {
+      "<div>": 5
+    }
+  },
+  "src/features/design-system/spacing-and-layout.tsx": {
+    "raw-element": {
+      "<div>": 13
+    }
+  },
+  "src/features/design-system/tokens.ts": {
+    "raw-color": {
+      "rgba(9, 9, 11, 0.08)": 1,
+      "rgba(9, 9, 11, 0.04)": 1
+    }
+  },
+  "src/features/design-system/typography.tsx": {
+    "raw-element": {
+      "<div>": 4
+    }
+  },
+  "src/features/design-system/usage-notes.tsx": {
+    "raw-element": {
+      "<div>": 2
+    }
+  },
+  "src/features/home/components/interactive-dot-grid.tsx": {
+    "raw-color": {
+      "#c0c0c0": 1,
+      "#CB5142": 1
+    },
+    "raw-element": {
+      "<div>": 1
+    }
+  },
+  "src/features/home/sections/craft-section.tsx": {
+    "raw-element": {
+      "<div>": 8
+    }
+  },
+  "src/features/home/sections/hero-section.tsx": {
+    "raw-element": {
+      "<div>": 4
+    }
+  },
+  "src/features/home/sections/lab-section.tsx": {
+    "raw-element": {
+      "<div>": 3
+    }
+  },
+  "src/features/home/sections/project-section.tsx": {
+    "raw-element": {
+      "<div>": 3
+    }
+  },
+  "src/features/lab/exhibit-code.tsx": {
+    "raw-element": {
+      "<div>": 5,
+      "<button>": 2
+    }
+  },
+  "src/features/lab/exhibit-tile.tsx": {
+    "raw-element": {
+      "<div>": 4
+    }
+  },
+  "src/features/lab/lab-gallery.tsx": {
+    "raw-element": {
+      "<div>": 1
+    }
+  },
+  "src/features/lab/sandbox-frame.tsx": {
+    "raw-element": {
+      "<div>": 2
+    }
+  },
+  "src/features/posts/mdx-content.tsx": {
+    "raw-element": {
+      "<div>": 1
+    }
+  },
+  "src/features/posts/pages/posts-detail-page.tsx": {
+    "raw-element": {
+      "<div>": 1
+    }
+  },
+  "src/features/posts/pages/posts-list-page.tsx": {
+    "raw-element": {
+      "<div>": 5
+    }
+  },
+  "src/features/posts/post-image.tsx": {
+    "raw-element": {
+      "<div>": 1
+    }
+  },
+  "src/features/posts/transformer-copy-button.stories.tsx": {
+    "raw-element": {
+      "<div>": 1
+    }
+  },
+  "src/features/posts/transformer-copy-button.tsx": {
+    "allowed-class": {
+      "group": 1
+    }
+  },
+  "src/features/projects/project-card.tsx": {
+    "allowed-class": {
+      "group/card": 1
+    },
+    "raw-element": {
+      "<div>": 3
+    }
+  },
+  "src/mdx-components.tsx": {
+    "raw-element": {
+      "<div>": 2
+    }
+  },
+  "src/shared/layout/container.tsx": {
+    "raw-element": {
+      "<div>": 1
+    }
+  },
+  "src/shared/layout/footer.tsx": {
+    "raw-element": {
+      "<div>": 2
+    }
+  },
+  "src/shared/layout/header.tsx": {
+    "raw-element": {
+      "<div>": 10
+    }
+  }
+}
