@@ -26,48 +26,54 @@ colors:
     border: "hsl(0 0% 20%)"
     ring: "hsl(6 80% 60%)"
 typography:
+  scale:
+    rule: modular
+    base: 1rem
+    ratio:
+      min: { viewport: 390px, ratio: 1.125 }
+      max: { viewport: 1440px, ratio: 1.2 }
   display:
     fontFamily: Geist Sans
-    fontSize: clamp(3rem, 1.25rem + 5.5vw, 5.25rem)
+    step: 9
     fontWeight: 700
     lineHeight: 1
     letterSpacing: -0.02em
   title:
     fontFamily: Geist Sans
-    fontSize: clamp(2.25rem, 1.25rem + 3.5vw, 3.75rem)
+    step: 7
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: -0.02em
   heading:
     fontFamily: Geist Sans
-    fontSize: clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem)
+    step: 3
     fontWeight: 700
     lineHeight: 1.25
     letterSpacing: -0.015em
   subheading:
     fontFamily: Geist Sans
-    fontSize: 1.25rem
+    step: 2
     fontWeight: 700
     lineHeight: 1.3
     letterSpacing: -0.01em
   lead:
     fontFamily: Geist Sans
-    fontSize: 1.125rem
+    step: 1
     fontWeight: 400
     lineHeight: 1.55
   body:
     fontFamily: Geist Sans
-    fontSize: 1rem
+    step: 0
     fontWeight: 400
     lineHeight: 1.6
   ui:
     fontFamily: Geist Sans
-    fontSize: 0.875rem
+    step: -1
     fontWeight: 500
     lineHeight: 1.5
   label:
     fontFamily: Geist Sans
-    fontSize: 0.75rem
+    step: -2
     fontWeight: 500
     lineHeight: 1.4
   weight-normal:
@@ -175,6 +181,8 @@ The Tailwind v4 preflight default border uses `border` (`--color-border`).
 ## Typography
 
 Geist Sans for UI and reading. Geist Mono for labels and code. Line height and tracking come from the role.
+
+Body is the 16px base; each role is a whole step on a 1.125 scale, and heading/title/display grow to a 1.2 ratio at 1440px. Line height and tracking stay per-role values because they are not a scale.
 
 `display`, `title`, and `heading` are fluid. `heading` is fluid so project and lab detail `h1`s stay below list-page titles.
 
