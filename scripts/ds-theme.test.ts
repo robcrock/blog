@@ -130,7 +130,9 @@ describe("type modular scale", () => {
     const rule = readTypeScale(parseDesignMd(designMd));
     const tokens = generateTokensCss(designMd);
 
-    expect(rule.ratio).toBe(1.125);
+    expect(rule.base).toBe("1rem");
+    expect(rule.min.ratio).toBe(1.125);
+    expect(rule.max.ratio).toBe(1.2);
     expect(rule.roles.map((role) => role.name)).toEqual([
       "display",
       "title",
@@ -141,26 +143,32 @@ describe("type modular scale", () => {
       "ui",
       "label",
     ]);
+    expect(
+      Object.fromEntries(rule.roles.map((role) => [role.name, role.step]))
+    ).toEqual({
+      display: 9,
+      title: 7,
+      heading: 3,
+      subheading: 2,
+      lead: 1,
+      body: 0,
+      ui: -1,
+      label: -2,
+    });
 
     for (const role of rule.roles) {
       const fluid =
         role.name === "display" ||
         role.name === "title" ||
         role.name === "heading";
-      const minRem = fluid
-        ? typeSizeRem(rule.min.baseRem, rule.min.ratio, role.step)
-        : typeSizeRem(rule.baseRem, rule.ratio, role.step);
+      const minRem = typeSizeRem(rule.baseRem, rule.min.ratio, role.step);
       const maxRem = fluid
-        ? typeSizeRem(rule.max.baseRem, rule.max.ratio, role.step)
+        ? typeSizeRem(rule.baseRem, rule.max.ratio, role.step)
         : minRem;
       expect(role.minRem).toBe(minRem);
       expect(role.maxRem).toBe(maxRem);
       expect(role.minRem).toBe(
-        Math.round(
-          (fluid ? rule.min.baseRem : rule.baseRem) *
-            (fluid ? rule.min.ratio : rule.ratio) ** role.step *
-            10000
-        ) / 10000
+        Math.round(rule.baseRem * rule.min.ratio ** role.step * 10000) / 10000
       );
       const expected = fluid
         ? fluidTypeSize(
@@ -169,7 +177,7 @@ describe("type modular scale", () => {
             rule.min.viewportPx,
             rule.max.viewportPx
           )
-        : typeSize(rule.baseRem, rule.ratio, role.step);
+        : typeSize(rule.baseRem, rule.min.ratio, role.step);
       expect(role.size).toBe(expected);
       expect(tokens).toContain(`--text-${role.name}: ${expected};`);
     }
@@ -177,7 +185,7 @@ describe("type modular scale", () => {
 
   it("rejects hand-written role sizes", () => {
     const handwritten = designMd.replace(
-      "    step: 2\n    fontWeight: 400\n    lineHeight: 1.6",
+      "    step: 0\n    fontWeight: 400\n    lineHeight: 1.6",
       "    fontSize: 1rem\n    fontWeight: 400\n    lineHeight: 1.6"
     );
     expect(handwritten).not.toBe(designMd);
@@ -186,5 +194,44 @@ describe("type modular scale", () => {
     );
     expect(() => generateTokensCss(handwritten)).toThrow(/hand-written size/);
     expect(() => generateScaleTs(handwritten)).toThrow(/hand-written size/);
+  });
+
+  it("rejects per-anchor bases", () => {
+    const fitted = designMd.replace(
+      "      min: { viewport: 390px, ratio: 1.125 }",
+      "      min: { viewport: 390px, base: 0.73rem, ratio: 1.125 }"
+    );
+    expect(fitted).not.toBe(designMd);
+    expect(() => readTypeScale(parseDesignMd(fitted))).toThrow(
+      /must not declare a base/
+    );
+    expect(() => generateTokensCss(fitted)).toThrow(/must not declare a base/);
+  });
+
+  it("rejects a non-integer step", () => {
+    const fractional = designMd.replace(
+      "    step: 0\n    fontWeight: 400\n    lineHeight: 1.6",
+      "    step: 0.5\n    fontWeight: 400\n    lineHeight: 1.6"
+    );
+    expect(fractional).not.toBe(designMd);
+    expect(() => readTypeScale(parseDesignMd(fractional))).toThrow(
+      /must be an integer/
+    );
+  });
+
+  it("rejects misordered fluid roles", () => {
+    const swapped = designMd
+      .replace(
+        "    step: 9\n    fontWeight: 700\n    lineHeight: 1",
+        "    step: 7\n    fontWeight: 700\n    lineHeight: 1"
+      )
+      .replace(
+        "    step: 7\n    fontWeight: 700\n    lineHeight: 1.1",
+        "    step: 9\n    fontWeight: 700\n    lineHeight: 1.1"
+      );
+    expect(swapped).not.toBe(designMd);
+    expect(() => readTypeScale(parseDesignMd(swapped))).toThrow(
+      /heading must stay below title|distinct and ordered/
+    );
   });
 });

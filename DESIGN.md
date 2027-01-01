@@ -28,59 +28,52 @@ colors:
 typography:
   scale:
     rule: modular
-    base: 0.781rem
-    ratio: 1.125
-    fluid:
-      min:
-        viewport: 390px
-        base: 0.73rem
-        ratio: 1.125
-      max:
-        viewport: 1440px
-        base: 0.605rem
-        ratio: 1.2
+    base: 1rem
+    ratio:
+      min: { viewport: 390px, ratio: 1.125 }
+      max: { viewport: 1440px, ratio: 1.2 }
   display:
     fontFamily: Geist Sans
-    step: 12
+    step: 9
     fontWeight: 700
     lineHeight: 1
     letterSpacing: -0.02em
   title:
     fontFamily: Geist Sans
-    step: 10
+    step: 7
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: -0.02em
   heading:
     fontFamily: Geist Sans
-    step: 6
+    step: 3
     fontWeight: 700
     lineHeight: 1.25
     letterSpacing: -0.015em
   subheading:
     fontFamily: Geist Sans
-    step: 4
+    step: 2
     fontWeight: 700
     lineHeight: 1.3
     letterSpacing: -0.01em
   lead:
     fontFamily: Geist Sans
-    step: 3
+    step: 1
     fontWeight: 400
     lineHeight: 1.55
   body:
     fontFamily: Geist Sans
-    step: 2
+    step: 0
     fontWeight: 400
     lineHeight: 1.6
   ui:
     fontFamily: Geist Sans
-    step: 1
+    step: -1
     fontWeight: 500
     lineHeight: 1.5
   label:
     fontFamily: Geist Sans
-    step: 0
+    step: -2
     fontWeight: 500
     lineHeight: 1.4
   weight-normal:
@@ -189,7 +182,7 @@ The Tailwind v4 preflight default border uses `border` (`--color-border`).
 
 Geist Sans for UI and reading. Geist Mono for labels and code. Line height and tracking come from the role.
 
-Each type size is the modular base times the ratio raised to the role's integer step, and fluid roles use that rule at 390px and 1440px so the generated `clamp()` interpolates between those anchors. Line height and tracking stay per-role values because they are not a scale.
+Body is the 16px base; each role is a whole step on a 1.125 scale, and heading/title/display grow to a 1.2 ratio at 1440px. Line height and tracking stay per-role values because they are not a scale.
 
 `display`, `title`, and `heading` are fluid. `heading` is fluid so project and lab detail `h1`s stay below list-page titles.
 

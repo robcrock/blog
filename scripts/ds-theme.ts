@@ -69,8 +69,6 @@ export type RoundedRule = {
 export type TypeAnchor = {
   viewport: string;
   viewportPx: number;
-  base: string;
-  baseRem: number;
   ratio: number;
 };
 
@@ -85,7 +83,6 @@ export type TypeRoleSize = {
 export type TypeScaleRule = {
   base: string;
   baseRem: number;
-  ratio: number;
   min: TypeAnchor;
   max: TypeAnchor;
   roles: TypeRoleSize[];
@@ -98,10 +95,12 @@ const ROUNDED_SHAPE_MESSAGE =
   "DESIGN.md rounded must be { unit, names, steps, none, full }. Declare the unit and the doubling steps so every named radius is step × unit.";
 const ROUNDED_KEYS = ["unit", "names", "steps", "none", "full"] as const;
 const TYPE_SCALE_SHAPE_MESSAGE =
-  "DESIGN.md typography.scale must be { rule, base, ratio, fluid }. Declare the modular base and ratio so every type size is base × ratio^step.";
-const TYPE_SCALE_KEYS = ["rule", "base", "ratio", "fluid"] as const;
-const TYPE_FLUID_KEYS = ["min", "max"] as const;
-const TYPE_ANCHOR_KEYS = ["viewport", "base", "ratio"] as const;
+  "DESIGN.md typography.scale must be { rule, base, ratio }. Declare one base and the min/max ratios so every type size is base × ratio^step.";
+const TYPE_SCALE_KEYS = ["rule", "base", "ratio"] as const;
+const TYPE_RATIO_KEYS = ["min", "max"] as const;
+const TYPE_ANCHOR_KEYS = ["viewport", "ratio"] as const;
+const TYPE_ANCHOR_BASE_MESSAGE =
+  "DESIGN.md typography.scale.ratio anchors must not declare a base. Use the single typography.scale.base.";
 const TYPE_SIZE_DECIMALS = 4;
 const TYPE_HAND_SIZE_MESSAGE =
   "hand-written size. Assign an integer step and let ds-theme generate the size from the modular scale.";
@@ -349,7 +348,7 @@ export function fluidTypeSize(
   }
   if (!(maxViewportPx > minViewportPx)) {
     throw new Error(
-      "DESIGN.md typography.scale.fluid max viewport must be wider than min."
+      "DESIGN.md typography.scale.ratio max viewport must be wider than min."
     );
   }
   const slope = (maxRem - minRem) / (maxViewportPx - minViewportPx);
@@ -385,28 +384,27 @@ export function readTypeScale(doc: Yaml): TypeScaleRule {
   }
 
   const base = readRemLength(scale.base, "typography.scale.base");
-  const ratio = readRatio(scale.ratio, "typography.scale.ratio");
-  const fluid = scale.fluid;
-  if (!fluid || typeof fluid === "string" || Array.isArray(fluid)) {
+  const ratio = scale.ratio;
+  if (!ratio || typeof ratio === "string" || Array.isArray(ratio)) {
     throw new Error(
-      "DESIGN.md typography.scale.fluid must be { min, max } viewport anchors."
+      "DESIGN.md typography.scale.ratio must be { min, max } viewport anchors."
     );
   }
-  const fluidKeys = Object.keys(fluid);
+  const ratioKeys = Object.keys(ratio);
   if (
-    fluidKeys.length !== TYPE_FLUID_KEYS.length ||
-    TYPE_FLUID_KEYS.some((key) => !fluidKeys.includes(key))
+    ratioKeys.length !== TYPE_RATIO_KEYS.length ||
+    TYPE_RATIO_KEYS.some((key) => !ratioKeys.includes(key))
   ) {
     throw new Error(
-      "DESIGN.md typography.scale.fluid must be { min, max } viewport anchors."
+      "DESIGN.md typography.scale.ratio must be { min, max } viewport anchors."
     );
   }
 
-  const min = readTypeAnchor(fluid.min, "typography.scale.fluid.min");
-  const max = readTypeAnchor(fluid.max, "typography.scale.fluid.max");
+  const min = readTypeAnchor(ratio.min, "typography.scale.ratio.min");
+  const max = readTypeAnchor(ratio.max, "typography.scale.ratio.max");
   if (!(max.viewportPx > min.viewportPx)) {
     throw new Error(
-      "DESIGN.md typography.scale.fluid max viewport must be wider than min."
+      "DESIGN.md typography.scale.ratio max viewport must be wider than min."
     );
   }
 
@@ -423,11 +421,9 @@ export function readTypeScale(doc: Yaml): TypeScaleRule {
     const step = readInteger(token.step, `typography.${role}.step`);
     const fluidRole =
       role === "display" || role === "title" || role === "heading";
-    const minRem = fluidRole
-      ? typeSizeRem(min.baseRem, min.ratio, step)
-      : typeSizeRem(base.amount, ratio, step);
+    const minRem = typeSizeRem(base.amount, min.ratio, step);
     const maxRem = fluidRole
-      ? typeSizeRem(max.baseRem, max.ratio, step)
+      ? typeSizeRem(base.amount, max.ratio, step)
       : minRem;
     return {
       name: role,
@@ -450,7 +446,6 @@ export function readTypeScale(doc: Yaml): TypeScaleRule {
   return {
     base: base.value,
     baseRem: base.amount,
-    ratio,
     min,
     max,
     roles,
@@ -459,26 +454,22 @@ export function readTypeScale(doc: Yaml): TypeScaleRule {
 
 function readTypeAnchor(node: Yaml | undefined, pathLabel: string): TypeAnchor {
   if (!node || typeof node === "string" || Array.isArray(node)) {
-    throw new Error(
-      `DESIGN.md ${pathLabel} must be { viewport, base, ratio }.`
-    );
+    throw new Error(`DESIGN.md ${pathLabel} must be { viewport, ratio }.`);
+  }
+  if ("base" in node) {
+    throw new Error(TYPE_ANCHOR_BASE_MESSAGE);
   }
   const keys = Object.keys(node);
   if (
     keys.length !== TYPE_ANCHOR_KEYS.length ||
     TYPE_ANCHOR_KEYS.some((key) => !keys.includes(key))
   ) {
-    throw new Error(
-      `DESIGN.md ${pathLabel} must be { viewport, base, ratio }.`
-    );
+    throw new Error(`DESIGN.md ${pathLabel} must be { viewport, ratio }.`);
   }
   const viewport = readViewportPx(node.viewport, `${pathLabel}.viewport`);
-  const base = readRemLength(node.base, `${pathLabel}.base`);
   return {
     viewport: viewport.value,
     viewportPx: viewport.px,
-    base: base.value,
-    baseRem: base.amount,
     ratio: readRatio(node.ratio, `${pathLabel}.ratio`),
   };
 }
@@ -941,6 +932,17 @@ function parseYamlValue(rest: string): Yaml {
     const inner = trimmed.slice(1, -1).trim();
     if (!inner) return [];
     return inner.split(",").map((item) => unquote(item.trim()));
+  }
+  if (trimmed.startsWith("{") && trimmed.endsWith("}")) {
+    const inner = trimmed.slice(1, -1).trim();
+    const map: { [key: string]: Yaml } = {};
+    if (!inner) return map;
+    for (const part of inner.split(",")) {
+      const pair = /^([^:]+):\s*(.*)$/.exec(part.trim());
+      if (!pair?.[1]) throw new Error(`Cannot parse YAML map: ${trimmed}`);
+      map[unquote(pair[1].trim())] = parseYamlValue(pair[2] ?? "");
+    }
+    return map;
   }
   return unquote(trimmed);
 }

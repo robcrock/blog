@@ -337,13 +337,22 @@ describe("ds-validate rules", () => {
 
   it("rejects hand-written type role sizes", () => {
     const handwritten = designMd.replace(
-      "    step: 2\n    fontWeight: 400\n    lineHeight: 1.6",
+      "    step: 0\n    fontWeight: 400\n    lineHeight: 1.6",
       "    fontSize: 1rem\n    fontWeight: 400\n    lineHeight: 1.6"
     );
     expect(handwritten).not.toBe(designMd);
     expect(() => readDesignTokens(handwritten)).toThrow(/hand-written size/);
     expect(() => generateTokensCss(handwritten)).toThrow(/hand-written size/);
     expect(() => generateScaleTs(handwritten)).toThrow(/hand-written size/);
+  });
+
+  it("rejects per-anchor type bases", () => {
+    const fitted = designMd.replace(
+      "      min: { viewport: 390px, ratio: 1.125 }",
+      "      min: { viewport: 390px, base: 0.73rem, ratio: 1.125 }"
+    );
+    expect(fitted).not.toBe(designMd);
+    expect(() => readDesignTokens(fitted)).toThrow(/must not declare a base/);
   });
 
   it("rejects a key-to-value spacing map", () => {
