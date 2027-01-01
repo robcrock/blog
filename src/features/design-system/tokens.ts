@@ -62,7 +62,7 @@ export const typeRoles = [
     size: "clamp(2.25rem, 1.25rem + 3.5vw, 3.75rem)",
     lineHeight: "1.1",
     letterSpacing: "-0.02em",
-    use: "Page h1 on list and article pages",
+    use: "Page h1 on list and article pages, plus MDX h1",
   },
   {
     ...typeRole("heading"),
@@ -83,14 +83,14 @@ export const typeRoles = [
     size: "1.125rem",
     lineHeight: "1.55",
     letterSpacing: "0",
-    use: "Intro paragraphs and card titles",
+    use: "Intro paragraphs, MDX body, craft list card titles, CardTitle, home section labels",
   },
   {
     ...typeRole("body"),
     size: "1rem",
     lineHeight: "1.6",
     letterSpacing: "0",
-    use: "Default reading text",
+    use: "Default reading text, project card titles, home craft card titles, lab exhibit tile titles",
   },
   {
     ...typeRole("ui"),

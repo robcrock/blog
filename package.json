@@ -9,6 +9,8 @@
     "lint": "eslint .",
     "lint:systomic": "node scripts/lint-systomic.mjs && stylelint --config stylelint.config.mjs \"src/**/*.css\" && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/lint-scale.mjs",
     "check": "vp check",
+    "ds:theme": "tsx scripts/ds-theme.ts",
+    "ds:theme:check": "tsx scripts/ds-theme.ts --check",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
@@ -72,6 +74,7 @@
     "stylelint": "^18.2.0",
     "systomic": "^0.5.0",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.18",
     "typescript": "^5.9.3",
     "vite": "^7.0.0",
     "vite-plus": "1.8.0",

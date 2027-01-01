@@ -7,7 +7,7 @@ export const colorUsage = [
 
 export const typographyUsage = [
   "Use display only for the home hero name. Use title for a page h1, and heading for section titles, the header name, and project or lab detail h1s.",
-  "Use subheading when a heading must stay smaller than a section title, such as an MDX h3. Use lead for intros and card titles, body for reading text, ui for controls, and label for tags.",
+  "Use subheading when a heading must stay smaller than a section title, such as an MDX h3. Use lead for intros, MDX body, and craft list card titles. Use body for reading text, project card titles, home craft card titles, and lab exhibit tile titles. Use ui for controls, and label for tags.",
   "Use bold for titles, medium for controls, and normal for body copy. Line height and tracking come from the role. Uppercase mono labels pick up wider tracking from the design system.",
 ] as const;
 
