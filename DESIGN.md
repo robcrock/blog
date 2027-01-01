@@ -3,7 +3,6 @@ version: alpha
 name: robcrock.com
 description: Personal site. tokens.css is the only theme file, generated from this document.
 colors:
-  gray-200: "#e5e7eb"
   light:
     background: "hsl(0 0% 98%)"
     foreground: "hsl(0 0% 10%)"
@@ -112,16 +111,24 @@ Calm personal site: writing, craft essays, and a lab. Light and dark. Neutrals p
 
 `src/design-system/tokens.css` is the only theme file. `scripts/ds-theme.ts` writes it from this document. Playground colors stay in `src/features/craft/playground-tokens.css`. Lab exhibits keep the colors of the product they recreate.
 
+Light is the default theme. The header toggle switches to dark. There is no system-setting follow: `ThemeProvider` sets `defaultTheme` to `light` and `enableSystem` to false.
+
 ## Colors
+
+Ten semantic colors. Light `link` equals light `primary` (`hsl(7 57% 50%)`), so inline links and primary fills share one red. That pair is 4.53:1 on the light page background and 4.73:1 for white `primary-foreground` on `primary`, both WCAG AA for normal text.
+
+Dark `primary` lightness is `48.8%` so white `primary-foreground` clears WCAG AA at 4.61:1. Dark `primary` on the dark page background is 3.98:1, which misses AA for text, so dark `link` is lighter (`56.4%`) and clears AA on that background at 4.77:1. Dark `ring` is brighter than dark `primary` (`60%` vs `48.8%`) so focus stays visible on dark surfaces: 5.24:1 on the page background and 4.73:1 on `card`. Dark `primary` on `card` is 3.59:1.
+
+The Tailwind v4 preflight default border uses `border` (`--color-border`).
 
 - **background**: Page canvas.
   - Use: `body`, the header bar, outline button fill.
 - **foreground**: Default text.
   - Use: Headings, MDX paragraphs, card titles.
 - **card**: Raised surface.
-  - Use: `Card`, exhibit code chrome.
+  - Use: `Card`, exhibit tiles, exhibit code chrome.
 - **muted**: Subtle fill.
-  - Use: Tags, secondary button, blockquote, image placeholders.
+  - Use: Tags, secondary button, blockquote, image placeholders, inline code.
 - **muted-foreground**: Secondary text.
   - Use: Dates, descriptions, captions, inactive nav.
 - **primary**: Accent fill.
@@ -132,27 +139,29 @@ Calm personal site: writing, craft essays, and a lab. Light and dark. Neutrals p
 - **link**: Inline text links.
   - Use: MDX anchors, hover on nav and card titles.
 - **border**: Default stroke.
-  - Use: Cards, lists, section rules, code chrome.
-- **ring**: Focus stroke on code tabs and playground ranges.
-  - Use: `exhibit-code`, range controls.
-- **gray-200**: Unstyled default border in `globals.css`.
-  - Use: The preflight fallback when no border color class is set.
-  - Avoid: `border-gray-200` on components. Use `border`.
+  - Use: Cards, lists, section rules, code chrome, and the unstyled default border.
+- **ring**: Focus stroke.
+  - Use: Exhibit code tabs, exhibit tile titles, playground range and select controls.
 
 ## Typography
 
-Geist Sans for UI and reading. Geist Mono for labels and code. Line height and tracking come from the role. Uppercase mono labels pick up `0.05em` from the theme.
+Geist Sans for UI and reading. Geist Mono for labels and code. Line height and tracking come from the role.
+
+`display`, `title`, and `heading` are fluid. `heading` is fluid so project and lab detail `h1`s stay below list-page titles.
+
+Uppercase mono labels pick up `0.05em` tracking from `.font-mono.uppercase`. Tags, captions, and other `label` text stay at the default spacing.
 
 - **display**: Home hero name only.
   - Use: The `h1` in `HeroSection`.
   - Avoid: Any other heading. Use `title` or `heading`.
 - **title**: Page `h1` on list and article pages.
-- **heading**: Section titles, the header name, project and lab detail `h1`s.
+  - Use: Posts, craft, lab, projects, and design-system `h1`s, plus MDX `h1`.
+- **heading**: Section titles, post titles on the posts index, the header name, MDX `h2`, project and lab detail `h1`s.
 - **subheading**: MDX `h3`, playground titles, design-system section titles.
-- **lead**: Intro paragraphs, card titles, MDX body.
-- **body**: Default reading text, project and craft card titles.
-- **ui**: Buttons, navigation, descriptions.
-- **label**: Tags, captions, mono labels.
+- **lead**: Intro paragraphs, MDX body, craft list card titles, `CardTitle`, home section labels, lab chapter titles.
+- **body**: Default reading text. Project card titles, home craft card titles, lab exhibit tile titles, large `Button` label.
+- **ui**: Buttons, navigation, descriptions, dates.
+- **label**: Tags, captions, mono labels, small `Button` label.
 - **normal** (400): Body copy.
 - **medium** (500): Controls, tags, nav.
 - **bold** (700): Titles.

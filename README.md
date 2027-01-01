@@ -20,9 +20,11 @@ Robert Crocker's personal site and blog. The same Next.js app also has lab, craf
 - `pnpm lint` runs `eslint .`.
 - `pnpm lint:systomic` is a report-only systomic dry run. It is not part of CI.
 - `pnpm check` typechecks with vite-plus.
+- `pnpm ds:theme` regenerates `src/design-system/tokens.css` from `DESIGN.md`.
+- `pnpm ds:theme:check` fails when `tokens.css` does not match `DESIGN.md`.
 - `pnpm storybook` starts Storybook on port 6006.
 - `pnpm exec vitest run` runs the Storybook browser tests. `package.json` has no `test` script.
-- Pull requests and pushes to `main` run `.github/workflows/ci.yml`, which runs lint, check, build, and the Storybook browser tests.
+- Pull requests and pushes to `main` run `.github/workflows/ci.yml`, which runs lint, check, the design-token drift check, build, and the Storybook browser tests.
 
 ## Posts
 
