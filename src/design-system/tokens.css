@@ -48,9 +48,11 @@
   --text-label: 0.75rem;
   --text-label--line-height: 1.4;
 
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-sm: calc(var(--radius) - 4px);
+  --radius-lg: 8px;
+  --radius-md: 4px;
+  --radius-sm: 2px;
+  --radius-none: 0px;
+  --radius-full: 9999px;
 
   --shadow-subtle: 0px 0px 0px 1px rgba(9, 9, 11, 0.08), 0px 1px 2px -1px rgba(9, 9, 11, 0.08), 0px 2px 4px 0px rgba(9, 9, 11, 0.04);
 
@@ -82,7 +84,7 @@
     --card: 0 0% 100%;
     --ring: 7 57% 53%;
 
-    --radius: 0.25rem;
+    --radius: 4px;
 
     --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
   }

@@ -47,9 +47,31 @@ export type SpacingRule = {
   steps: number[];
 };
 
-const SPACING_UNIT_RE = /^(\d+(?:\.\d+)?)(px|rem|em)$/;
+export type RoundedSize = {
+  name: string;
+  step: number;
+  length: string;
+};
+
+export type RoundedRule = {
+  unit: string;
+  unitAmount: number;
+  unitSuffix: string;
+  names: string[];
+  steps: number[];
+  sizes: RoundedSize[];
+  none: string;
+  full: string;
+  defaultName: string;
+  defaultLength: string;
+};
+
+const LENGTH_UNIT_RE = /^(\d+(?:\.\d+)?)(px|rem|em)$/;
 const SPACING_SHAPE_MESSAGE =
   "DESIGN.md spacing must be { unit, steps }. Declare the unit and the steps so every spacing value is step × unit.";
+const ROUNDED_SHAPE_MESSAGE =
+  "DESIGN.md rounded must be { unit, names, steps, none, full }. Declare the unit and the doubling steps so every named radius is step × unit.";
+const ROUNDED_KEYS = ["unit", "names", "steps", "none", "full"] as const;
 
 export function parseDesignMd(source: string): Yaml {
   const match = /^---\n([\s\S]*?)\n---/.exec(source);
@@ -74,34 +96,144 @@ export function readSpacingRule(doc: Yaml): SpacingRule {
     throw new Error(SPACING_SHAPE_MESSAGE);
   }
 
-  const unit = spacing.unit;
-  if (typeof unit !== "string") {
-    throw new Error("DESIGN.md spacing.unit must be a single positive length");
-  }
-  const unitMatch = SPACING_UNIT_RE.exec(unit.trim());
-  const unitAmount = unitMatch?.[1] ? Number(unitMatch[1]) : NaN;
-  const unitSuffix = unitMatch?.[2];
-  if (!unitMatch || !unitSuffix || !(unitAmount > 0)) {
-    throw new Error("DESIGN.md spacing.unit must be a single positive length");
-  }
+  const unit = readPositiveLength(spacing.unit, "spacing.unit");
 
   return {
-    unit: unit.trim(),
-    unitAmount,
-    unitSuffix,
-    steps: readDoublingSteps(spacing.steps),
+    unit: unit.value,
+    unitAmount: unit.amount,
+    unitSuffix: unit.suffix,
+    steps: [0, ...readDoublingSteps(spacing.steps, "spacing.steps")],
   };
 }
 
-function readDoublingSteps(stepsNode: Yaml | undefined): number[] {
+export function readRoundedRule(doc: Yaml): RoundedRule {
+  if (typeof doc === "string" || Array.isArray(doc)) {
+    throw new Error("DESIGN.md front matter must be a map");
+  }
+  const rounded = doc.rounded;
+  if (!rounded || typeof rounded === "string" || Array.isArray(rounded)) {
+    throw new Error(ROUNDED_SHAPE_MESSAGE);
+  }
+  const keys = Object.keys(rounded);
+  if (
+    keys.length !== ROUNDED_KEYS.length ||
+    ROUNDED_KEYS.some((key) => !keys.includes(key))
+  ) {
+    throw new Error(ROUNDED_SHAPE_MESSAGE);
+  }
+
+  const unit = readPositiveLength(rounded.unit, "rounded.unit");
+  const names = readRoundedNames(rounded.names);
+  const steps = readDoublingSteps(rounded.steps, "rounded.steps");
+  if (names.length !== steps.length) {
+    throw new Error(
+      "DESIGN.md rounded.names must list one name for each doubling step."
+    );
+  }
+
+  const sizes = names.map((name, index) => {
+    const step = steps[index]!;
+    return {
+      name,
+      step,
+      length: unitLength(step, unit.amount, unit.suffix),
+    };
+  });
+  const lengths = sizes.map((size) => size.length);
+  if (new Set(lengths).size !== lengths.length) {
+    throw new Error("DESIGN.md rounded named sizes must be distinct.");
+  }
+  if (sizes.some((size) => size.length === "0px" || size.step <= 0)) {
+    throw new Error("DESIGN.md rounded named sizes must be non-zero.");
+  }
+
+  const none = readFixedEnd(rounded.none, "rounded.none");
+  const full = readFixedEnd(rounded.full, "rounded.full");
+  if (none !== "0px") {
+    throw new Error("DESIGN.md rounded.none must be 0px.");
+  }
+  if (full === "0px") {
+    throw new Error("DESIGN.md rounded.full must be a positive length.");
+  }
+
+  const defaultSize =
+    sizes.find((size) => size.name === "md") ?? sizes[Math.floor(sizes.length / 2)];
+  if (!defaultSize) {
+    throw new Error("DESIGN.md rounded.names must include at least one size.");
+  }
+
+  return {
+    unit: unit.value,
+    unitAmount: unit.amount,
+    unitSuffix: unit.suffix,
+    names,
+    steps,
+    sizes,
+    none,
+    full,
+    defaultName: defaultSize.name,
+    defaultLength: defaultSize.length,
+  };
+}
+
+function readRoundedNames(namesNode: Yaml | undefined): string[] {
+  if (!Array.isArray(namesNode) || namesNode.length === 0) {
+    throw new Error(
+      "DESIGN.md rounded.names must be a list of named sizes such as [sm, md, lg]."
+    );
+  }
+  const names = namesNode.map((name, index) => {
+    if (typeof name !== "string" || !/^[a-z][a-z0-9]*$/.test(name)) {
+      throw new Error(
+        `DESIGN.md rounded.names[${index}] must be a lowercase size name.`
+      );
+    }
+    return name;
+  });
+  if (new Set(names).size !== names.length) {
+    throw new Error("DESIGN.md rounded.names must be unique.");
+  }
+  return names;
+}
+
+function readPositiveLength(
+  value: Yaml | undefined,
+  pathLabel: string
+): { value: string; amount: number; suffix: string } {
+  if (typeof value !== "string") {
+    throw new Error(`DESIGN.md ${pathLabel} must be a single positive length`);
+  }
+  const unitMatch = LENGTH_UNIT_RE.exec(value.trim());
+  const amount = unitMatch?.[1] ? Number(unitMatch[1]) : NaN;
+  const suffix = unitMatch?.[2];
+  if (!unitMatch || !suffix || !(amount > 0)) {
+    throw new Error(`DESIGN.md ${pathLabel} must be a single positive length`);
+  }
+  return { value: value.trim(), amount, suffix };
+}
+
+function readFixedEnd(value: Yaml | undefined, pathLabel: string): string {
+  if (typeof value !== "string") {
+    throw new Error(`DESIGN.md ${pathLabel} must be a length`);
+  }
+  const trimmed = value.trim();
+  if (trimmed === "0" || trimmed === "0px") return "0px";
+  const parsed = readPositiveLength(trimmed, pathLabel);
+  return parsed.value;
+}
+
+function readDoublingSteps(
+  stepsNode: Yaml | undefined,
+  pathLabel: string
+): number[] {
   if (Array.isArray(stepsNode)) {
     throw new Error(
-      "DESIGN.md spacing.steps must be a doubling rule { rule, from, to }, not a typed list."
+      `DESIGN.md ${pathLabel} must be a doubling rule { rule, from, to }, not a typed list.`
     );
   }
   if (!stepsNode || typeof stepsNode === "string") {
     throw new Error(
-      "DESIGN.md spacing.steps must be a doubling rule { rule, from, to }."
+      `DESIGN.md ${pathLabel} must be a doubling rule { rule, from, to }.`
     );
   }
   const keys = Object.keys(stepsNode);
@@ -112,32 +244,30 @@ function readDoublingSteps(stepsNode: Yaml | undefined): number[] {
     !keys.includes("to")
   ) {
     throw new Error(
-      "DESIGN.md spacing.steps must be a doubling rule { rule, from, to }."
+      `DESIGN.md ${pathLabel} must be a doubling rule { rule, from, to }.`
     );
   }
   if (stepsNode.rule !== "double") {
-    throw new Error('DESIGN.md spacing.steps.rule must be "double".');
+    throw new Error(`DESIGN.md ${pathLabel}.rule must be "double".`);
   }
-  const from = readPositiveInteger(stepsNode.from, "from");
-  const to = readPositiveInteger(stepsNode.to, "to");
+  const from = readPositiveInteger(stepsNode.from, `${pathLabel}.from`);
+  const to = readPositiveInteger(stepsNode.to, `${pathLabel}.to`);
   if (!landsOnDoubling(from, to)) {
     throw new Error(
-      "DESIGN.md spacing.steps.to must equal from × 2^n so doubling from `from` lands exactly on `to`."
+      `DESIGN.md ${pathLabel}.to must equal from × 2^n so doubling from \`from\` lands exactly on \`to\`.`
     );
   }
 
-  const steps = [0];
+  const steps: number[] = [];
   for (let step = from; step <= to; step *= 2) {
     steps.push(step);
   }
   return steps;
 }
 
-function readPositiveInteger(value: Yaml | undefined, field: string): number {
+function readPositiveInteger(value: Yaml | undefined, pathLabel: string): number {
   if (typeof value !== "string" || !/^[1-9]\d*$/.test(value)) {
-    throw new Error(
-      `DESIGN.md spacing.steps.${field} must be a positive integer.`
-    );
+    throw new Error(`DESIGN.md ${pathLabel} must be a positive integer.`);
   }
   return Number(value);
 }
@@ -153,8 +283,20 @@ function landsOnDoubling(from: number, to: number): boolean {
 
 export function spacingLength(step: number, rule: SpacingRule): string {
   if (step === 0) return "0px";
-  const amount = Math.round(step * rule.unitAmount * 1000) / 1000;
-  return `${amount}${rule.unitSuffix}`;
+  return unitLength(step, rule.unitAmount, rule.unitSuffix);
+}
+
+export function radiusLength(step: number, rule: RoundedRule): string {
+  return unitLength(step, rule.unitAmount, rule.unitSuffix);
+}
+
+function unitLength(
+  step: number,
+  unitAmount: number,
+  unitSuffix: string
+): string {
+  const amount = Math.round(step * unitAmount * 1000) / 1000;
+  return `${amount}${unitSuffix}`;
 }
 
 export function generateTokensCss(source: string): string {
@@ -166,7 +308,7 @@ export function generateTokensCss(source: string): string {
   const light = asMap(colors.light, "colors.light");
   const dark = asMap(colors.dark, "colors.dark");
   const type = asMap(doc.typography, "typography");
-  const rounded = asMap(doc.rounded, "rounded");
+  const rounded = readRoundedRule(doc);
   const motion = asMap(doc.motion, "motion");
   const shadow = asMap(doc.shadow, "shadow");
   const ease = asMap(motion["ease-out-quart"], "motion.ease-out-quart");
@@ -200,10 +342,15 @@ export function generateTokensCss(source: string): string {
   ).join("\n");
 
   const spacing = readSpacingRule(doc);
-  const radius = asString(rounded.DEFAULT, "rounded.DEFAULT");
-  const radiusSm = asString(rounded.sm, "rounded.sm");
-  const radiusMd = asString(rounded.md, "rounded.md");
-  const radiusLg = asString(rounded.lg, "rounded.lg");
+  const radius = rounded.defaultLength;
+  const radiusTokens = [
+    ...rounded.sizes
+      .slice()
+      .reverse()
+      .map((size) => `  --radius-${size.name}: ${size.length};`),
+    `  --radius-none: ${rounded.none};`,
+    `  --radius-full: ${rounded.full};`,
+  ].join("\n");
   const easeValue = asString(
     ease.timingFunction,
     "motion.ease-out-quart.timingFunction"
@@ -231,9 +378,7 @@ ${colorTheme}
   /* Type roles. display, title, and heading are fluid. heading stays below title. */
 ${typeTheme}
 
-  --radius-lg: ${radiusLg === radius ? "var(--radius)" : radiusLg};
-  --radius-md: ${radiusMd === "calc(0.25rem - 2px)" ? "calc(var(--radius) - 2px)" : radiusMd};
-  --radius-sm: ${radiusSm === "calc(0.25rem - 4px)" ? "calc(var(--radius) - 4px)" : radiusSm};
+${radiusTokens}
 
   --shadow-subtle: ${shadowSubtle};
 

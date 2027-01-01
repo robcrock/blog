@@ -80,10 +80,14 @@ typography:
     fontFamily: Geist Sans
     fontWeight: 700
 rounded:
-  DEFAULT: 0.25rem
-  sm: calc(0.25rem - 4px)
-  md: calc(0.25rem - 2px)
-  lg: 0.25rem
+  unit: 2px
+  names: [sm, md, lg]
+  steps:
+    rule: double
+    from: 1
+    to: 4
+  none: 0px
+  full: 9999px
 spacing:
   unit: 0.25rem
   steps:
@@ -203,7 +207,7 @@ Lab exhibits (`src/features/lab/exhibits/`) and craft playgrounds (`src/features
 
 - **shadow-subtle**: Named shadow in the theme. Use on the popover exhibit.
 - **shadow-sm** / **shadow-xs**: Current `Button`, `Card`, and card-hover classes.
-- **rounded** / **rounded-lg**: `0.25rem`. **rounded-sm** and **rounded-md** derive from `--radius`. **rounded-full**: pills and tags.
+- **rounded**: Named radii double from `sm` to `lg`, each size is its step times the 2px unit, `rounded` uses the `md` length, and `none` and `full` are the fixed ends.
 - **hover**: `color`, `background-color`, and `opacity` at `200ms ease`.
 - **ease-out-quart**: Entering and moving elements. Class `ease-(--ease-out-quart)`.
 - **fade-in-up**: `0.4s` enter animation.
