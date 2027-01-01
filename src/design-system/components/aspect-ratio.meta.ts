@@ -4,7 +4,7 @@ export const aspectRatioMeta = {
   component: "AspectRatio",
   whenNotToUse: [],
   aliases: ["MDX image frame"],
-  replaces: ["div"],
+  replaces: [],
   example: `<AspectRatio ratio={16 / 9}>`,
   allowedClasses: [],
   allowedStyles: [],

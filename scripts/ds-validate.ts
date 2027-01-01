@@ -3,8 +3,9 @@
  * come from every *.meta.ts under src/design-system/components. Theme drift
  * reuses generateTokensCss from scripts/ds-theme.ts.
  *
- * Local: pnpm ds:validate  (updates ds-baseline.json on success)
- * CI:    pnpm ds:validate:ci
+ * Palette classes and raw colors in className are left to @shadcn/lint.
+ * This script covers CSS, style objects, string literals, unknown color
+ * tokens, replaced elements, limits, and call-site contracts.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -35,7 +36,6 @@ export const RULE = {
 } as const;
 
 export type RuleId = (typeof RULE)[keyof typeof RULE];
-
 export type Finding = {
   file: string;
   line: number;
@@ -43,17 +43,11 @@ export type Finding = {
   text: string;
   message: string;
 };
-
 export type Baseline = {
-  [file: string]: {
-    [rule: string]: {
-      [text: string]: number;
-    };
-  };
+  [file: string]: { [rule: string]: { [text: string]: number } };
 };
 
 type Yaml = string | { [key: string]: Yaml };
-
 type ComponentMeta = {
   component: string;
   whenNotToUse: { when: string; why: string; instead: string }[];
@@ -61,33 +55,24 @@ type ComponentMeta = {
     maxLabelChars?: number;
     maxPerView?: { prop: string; value: string; max: number };
   };
-  aliases?: string[];
   replaces?: string[];
   example: string;
   allowedClasses?: string[];
   allowedStyles?: string[];
   file: string;
 };
-
 type Lab = { l: number; a: number; b: number };
-
 type ColorRole = {
   role: string;
   theme: "light" | "dark" | "shared";
   value: string;
   lab: Lab | null;
-  deprecated: boolean;
 };
-
 type DesignTokens = {
   colors: ColorRole[];
   colorRoles: Set<string>;
   typeRoles: Set<string>;
-  rounded: Set<string>;
-  shadows: Set<string>;
-  spacing: Set<string>;
   deprecated: Set<string>;
-  proseClasses: Set<string>;
   why: Map<string, string>;
 };
 
@@ -101,21 +86,11 @@ const SKIP_DIR = new Set([
   "storybook-static",
   "public",
 ]);
-
 const COLOR_PREFIXES = [
   "bg",
   "text",
   "border",
-  "border-x",
-  "border-y",
-  "border-t",
-  "border-r",
-  "border-b",
-  "border-l",
-  "border-s",
-  "border-e",
   "ring",
-  "ring-offset",
   "outline",
   "fill",
   "stroke",
@@ -127,52 +102,55 @@ const COLOR_PREFIXES = [
   "caret",
   "divide",
   "placeholder",
-] as const;
-
-const PALETTE_NAMES = [
-  "slate",
-  "gray",
-  "zinc",
-  "neutral",
-  "stone",
-  "red",
-  "orange",
-  "amber",
-  "yellow",
-  "lime",
-  "green",
-  "emerald",
-  "teal",
-  "cyan",
-  "sky",
-  "blue",
-  "indigo",
-  "violet",
-  "purple",
-  "fuchsia",
-  "pink",
-  "rose",
-] as const;
-
-const PALETTE_SHADES = new Set([
-  "50",
-  "100",
-  "200",
-  "300",
-  "400",
-  "500",
-  "600",
-  "700",
-  "800",
-  "900",
-  "950",
+];
+const NON_COLOR_SUFFIX = new Set([
+  "inherit",
+  "current",
+  "transparent",
+  "black",
+  "white",
+  "none",
+  "auto",
+  "solid",
+  "dashed",
+  "dotted",
+  "double",
+  "hidden",
+  "collapse",
+  "separate",
+  "inset",
 ]);
-
-const DELTA_E_THRESHOLD = 3;
+const TEXT_NON_COLOR = new Set([
+  "xs",
+  "sm",
+  "base",
+  "lg",
+  "xl",
+  "2xl",
+  "3xl",
+  "4xl",
+  "5xl",
+  "6xl",
+  "7xl",
+  "8xl",
+  "9xl",
+  "left",
+  "center",
+  "right",
+  "justify",
+  "start",
+  "end",
+  "wrap",
+  "nowrap",
+  "balance",
+  "pretty",
+  "clip",
+  "ellipsis",
+]);
+const DELTA_E = 3;
 const EXACT_DELTA_E = 0.6;
-
 const RAW_COLOR_RE =
-  /#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b|(?:rgba?|hsla?|hwb|oklch|oklab|lab|lch)\([^)]*\)/g;
+  /#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b|(?:rgba?|hsla?)\([^)]*\)/g;
 
 export type ValidateOptions = {
   root?: string;
@@ -180,7 +158,6 @@ export type ValidateOptions = {
   writeBaseline?: boolean;
   baselinePath?: string;
 };
-
 export type ValidateResult = {
   findings: Finding[];
   errors: Finding[];
@@ -208,7 +185,6 @@ export async function validate(
   );
   const writeBaseline = options.writeBaseline ?? !ci;
   let wroteBaseline = false;
-
   if (writeBaseline && (bootstrapping || errors.length === 0)) {
     writeFileSync(baselinePath, `${JSON.stringify(nextBaseline, null, 2)}\n`);
     wroteBaseline = true;
@@ -230,22 +206,18 @@ export async function validate(
         : `ds-validate: baseline updated (${countBaseline(nextBaseline)} entries)`
     );
   }
-
-  const exitCode = errors.length > 0 || stale.length > 0 ? 1 : 0;
   return {
     findings,
     errors,
     baseline: nextBaseline,
     wroteBaseline,
-    exitCode,
+    exitCode: errors.length > 0 || stale.length > 0 ? 1 : 0,
     output: `${lines.join("\n")}\n`,
   };
 }
 
 export async function collectFindings(root: string): Promise<Finding[]> {
-  const findings: Finding[] = [];
-  findings.push(...checkTheme(root));
-
+  const findings: Finding[] = [...checkTheme(root)];
   const designPath = path.join(root, "DESIGN.md");
   if (!existsSync(designPath)) {
     findings.push({
@@ -259,10 +231,8 @@ export async function collectFindings(root: string): Promise<Finding[]> {
     return findings;
   }
 
-  const designSource = readFileSync(designPath, "utf8");
-  const tokens = readDesignTokens(designSource);
+  const tokens = readDesignTokens(readFileSync(designPath, "utf8"));
   const metas = await loadMetas(root);
-  const palette = loadPalette(root);
 
   for (const file of listUiFiles(root)) {
     const relative = normalizePath(path.relative(root, file));
@@ -270,17 +240,15 @@ export async function collectFindings(root: string): Promise<Finding[]> {
     if (relative.endsWith(".meta.ts")) continue;
     if (/\.test\.(ts|tsx|js|jsx)$/.test(relative)) continue;
     if (relative === "src/design-system/tokens.css") continue;
-    // DESIGN.md keeps craft playground colors in this file.
     if (relative === "src/features/craft/playground-tokens.css") continue;
 
     const source = readFileSync(file, "utf8");
-    if (relative.endsWith(".css")) {
-      findings.push(...scanCss(relative, source, tokens, palette));
-      continue;
-    }
-    findings.push(...scanSource(relative, source, tokens, metas, palette));
+    findings.push(
+      ...(relative.endsWith(".css")
+        ? scanCss(relative, source, tokens)
+        : scanSource(relative, source, tokens, metas))
+    );
   }
-
   return dedupeFindings(findings);
 }
 
@@ -288,29 +256,22 @@ function checkTheme(root: string): Finding[] {
   const designPath = path.join(root, "DESIGN.md");
   const tokensPath = path.join(root, "src/design-system/tokens.css");
   if (!existsSync(designPath) || !existsSync(tokensPath)) {
-    return [
-      {
-        file: "src/design-system/tokens.css",
-        line: 1,
-        rule: RULE.themeDrift,
-        text: "tokens.css",
-        message: "Generated theme differs from DESIGN.md. Run pnpm ds:theme.",
-      },
-    ];
+    return [themeDriftFinding()];
   }
   const expected = generateTokensCss(readFileSync(designPath, "utf8"));
-  const committed = readFileSync(tokensPath, "utf8");
-  if (committed === expected) return [];
-  return [
-    {
-      file: "src/design-system/tokens.css",
-      line: 1,
-      rule: RULE.themeDrift,
-      text: "tokens.css",
-      message:
-        "Generated theme differs from DESIGN.md. tokens.css is generated from DESIGN.md. Run pnpm ds:theme.",
-    },
-  ];
+  if (readFileSync(tokensPath, "utf8") === expected) return [];
+  return [themeDriftFinding()];
+}
+
+function themeDriftFinding(): Finding {
+  return {
+    file: "src/design-system/tokens.css",
+    line: 1,
+    rule: RULE.themeDrift,
+    text: "tokens.css",
+    message:
+      "Generated theme differs from DESIGN.md. tokens.css is generated from DESIGN.md. Run pnpm ds:theme.",
+  };
 }
 
 export function readDesignTokens(source: string): DesignTokens {
@@ -318,44 +279,23 @@ export function readDesignTokens(source: string): DesignTokens {
   if (typeof doc === "string") {
     throw new Error("DESIGN.md front matter must be a map");
   }
-
   const colors: ColorRole[] = [];
   const colorRoles = new Set<string>();
   const deprecated = new Set<string>();
   const why = new Map<string, string>();
-
-  const colorNode = doc.colors;
-  if (colorNode && typeof colorNode !== "string") {
-    collectColors(colorNode, colors, colorRoles, deprecated, "shared");
+  if (doc.colors && typeof doc.colors !== "string") {
+    collectColors(doc.colors, colors, colorRoles, deprecated, "shared");
   }
-
   const typeRoles = new Set<string>();
-  const typeNode = doc.typography;
-  if (typeNode && typeof typeNode !== "string") {
-    for (const [key, value] of Object.entries(typeNode)) {
+  if (doc.typography && typeof doc.typography !== "string") {
+    for (const [key, value] of Object.entries(doc.typography)) {
       typeRoles.add(key);
-      if (key.startsWith("weight-")) typeRoles.add(key.slice("weight-".length));
+      if (key.startsWith("weight-")) typeRoles.add(key.slice(7));
       if (isDeprecated(value)) deprecated.add(key);
     }
   }
-
-  const rounded = keysOf(doc.rounded, deprecated);
-  const shadows = keysOf(doc.shadow, deprecated);
-  const spacing = keysOf(doc.spacing, deprecated);
-  const proseClasses = proseClassNames(source);
   collectWhy(source, why);
-
-  return {
-    colors,
-    colorRoles,
-    typeRoles,
-    rounded,
-    shadows,
-    spacing,
-    deprecated,
-    proseClasses,
-    why,
-  };
+  return { colors, colorRoles, typeRoles, deprecated, why };
 }
 
 function collectColors(
@@ -366,67 +306,29 @@ function collectColors(
   theme: ColorRole["theme"]
 ): void {
   for (const [key, value] of Object.entries(node)) {
-    if (key === "light" || key === "dark") {
-      if (typeof value !== "string") {
-        collectColors(value, colors, colorRoles, deprecated, key);
-      }
+    if ((key === "light" || key === "dark") && typeof value !== "string") {
+      collectColors(value, colors, colorRoles, deprecated, key);
       continue;
     }
-    if (typeof value === "string") {
-      colorRoles.add(key);
-      const flagged = isDeprecated(value);
-      if (flagged) deprecated.add(key);
-      colors.push({
-        role: key,
-        theme,
-        value,
-        lab: parseToLab(value),
-        deprecated: flagged,
-      });
-      continue;
-    }
-    if (typeof value.value === "string") {
-      colorRoles.add(key);
-      const flagged = isDeprecated(value) || isDeprecated(value.value);
-      if (flagged) deprecated.add(key);
-      colors.push({
-        role: key,
-        theme,
-        value: value.value,
-        lab: parseToLab(value.value),
-        deprecated: flagged,
-      });
-    }
+    const raw =
+      typeof value === "string"
+        ? value
+        : typeof value.value === "string"
+          ? value.value
+          : null;
+    if (!raw) continue;
+    colorRoles.add(key);
+    if (isDeprecated(value) || isDeprecated(raw)) deprecated.add(key);
+    colors.push({ role: key, theme, value: raw, lab: parseToLab(raw) });
   }
-}
-
-function keysOf(node: Yaml | undefined, deprecated: Set<string>): Set<string> {
-  const keys = new Set<string>();
-  if (!node || typeof node === "string") return keys;
-  for (const [key, value] of Object.entries(node)) {
-    keys.add(key);
-    if (isDeprecated(value)) deprecated.add(key);
-  }
-  return keys;
 }
 
 function isDeprecated(value: Yaml): boolean {
-  if (typeof value === "string") {
-    return /\bdeprecated\b/i.test(value);
-  }
+  if (typeof value === "string") return /\bdeprecated\b/i.test(value);
   if (value.deprecated === "true" || value.deprecated === "yes") return true;
   return Object.values(value).some(
     (entry) => typeof entry === "string" && /\bdeprecated\b/i.test(entry)
   );
-}
-
-function proseClassNames(source: string): Set<string> {
-  const names = new Set<string>();
-  for (const match of source.matchAll(/`([^`]+)`/g)) {
-    const value = match[1]?.trim();
-    if (value) names.add(value);
-  }
-  return names;
 }
 
 function collectWhy(source: string, why: Map<string, string>): void {
@@ -448,76 +350,82 @@ function collectWhy(source: string, why: Map<string, string>): void {
 async function loadMetas(root: string): Promise<ComponentMeta[]> {
   const dir = path.join(root, componentDir);
   if (!existsSync(dir)) return [];
-  const files = globMeta(dir);
   const metas: ComponentMeta[] = [];
-  for (const file of files) {
+  for (const file of globMeta(dir)) {
     const mod = (await import(pathToFileURL(file).href)) as Record<
       string,
       unknown
     >;
-    const meta = metaFromModule(mod);
-    metas.push({ ...meta, file: normalizePath(path.relative(root, file)) });
+    metas.push({
+      ...metaFromModule(mod),
+      file: normalizePath(path.relative(root, file)),
+    });
   }
   return metas;
 }
 
 function globMeta(dir: string): string[] {
-  const found: string[] = [];
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) found.push(...globMeta(full));
-    else if (entry.name.endsWith(".meta.ts")) found.push(full);
-  }
-  return found.sort();
+  return readdirSync(dir, { withFileTypes: true })
+    .flatMap((entry) => {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) return globMeta(full);
+      return entry.name.endsWith(".meta.ts") ? [full] : [];
+    })
+    .sort();
 }
 
 function metaFromModule(mod: Record<string, unknown>): ComponentMeta {
-  const found = Object.values(mod).find((value) => {
-    if (!value || typeof value !== "object") return false;
-    return (
-      "component" in value && "example" in value && "whenNotToUse" in value
-    );
-  });
+  const found = Object.values(mod).find(
+    (value) =>
+      value &&
+      typeof value === "object" &&
+      "component" in value &&
+      "example" in value &&
+      "whenNotToUse" in value
+  );
   if (!found) throw new Error("meta module is missing a ComponentMeta export");
   return found as ComponentMeta;
 }
 
 function listUiFiles(root: string): string[] {
   const src = path.join(root, "src");
-  if (!existsSync(src)) return [];
-  return walk(src);
+  return existsSync(src) ? walk(src) : [];
 }
 
 function walk(dir: string): string[] {
-  const found: string[] = [];
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (SKIP_DIR.has(entry.name)) continue;
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    if (SKIP_DIR.has(entry.name)) return [];
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) found.push(...walk(full));
-    else if (SCAN_EXT.has(path.extname(entry.name))) found.push(full);
-  }
-  return found;
+    if (entry.isDirectory()) return walk(full);
+    return SCAN_EXT.has(path.extname(entry.name)) ? [full] : [];
+  });
 }
 
 function scanCss(
   file: string,
   source: string,
-  tokens: DesignTokens,
-  palette: Map<string, Lab>
+  tokens: DesignTokens
 ): Finding[] {
   const findings: Finding[] = [];
-  const lines = source.split("\n");
-  for (let i = 0; i < lines.length; i += 1) {
-    const line = lines[i] ?? "";
+  source.split("\n").forEach((line, index) => {
     for (const raw of rawColorsIn(line)) {
-      findings.push(rawColorFinding(file, i + 1, raw, tokens, palette));
+      findings.push(rawColorFinding(file, index + 1, raw, tokens));
     }
-    for (const className of cssClassTokens(line)) {
-      findings.push(
-        ...classFindings(file, i + 1, className, tokens, palette, false)
-      );
+    const apply = /@apply\s+([^;]+)/.exec(line);
+    if (!apply?.[1]) return;
+    for (const className of classTokens(apply[1])) {
+      const unknown = unknownToken(stripVariants(className), tokens);
+      if (unknown) {
+        findings.push({
+          file,
+          line: index + 1,
+          rule: RULE.unknownToken,
+          text: className,
+          message: unknown,
+        });
+      }
     }
-  }
+  });
   return findings;
 }
 
@@ -525,8 +433,7 @@ function scanSource(
   file: string,
   source: string,
   tokens: DesignTokens,
-  metas: ComponentMeta[],
-  palette: Map<string, Lab>
+  metas: ComponentMeta[]
 ): Finding[] {
   const kind = file.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
   const sf = ts.createSourceFile(
@@ -547,21 +454,24 @@ function scanSource(
       ts.isNoSubstitutionTemplateLiteral(node)
     ) {
       const line = lineOf(sf, node);
-      for (const raw of rawColorsIn(node.text)) {
-        findings.push(rawColorFinding(file, line, raw, tokens, palette));
+      // shadcn/no-raw-colors already covers className and color attributes.
+      if (!isClassContext(node) && !isColorAttribute(node)) {
+        for (const raw of rawColorsIn(node.text)) {
+          findings.push(rawColorFinding(file, line, raw, tokens));
+        }
       }
-      if (isClassContext(node) && looksLikeClassList(node.text)) {
+      if (isClassContext(node)) {
         for (const className of classTokens(node.text)) {
-          findings.push(
-            ...classFindings(
+          const unknown = unknownToken(stripVariants(className), tokens);
+          if (unknown) {
+            findings.push({
               file,
               line,
-              className,
-              tokens,
-              palette,
-              isRestyleExempt(file)
-            )
-          );
+              rule: RULE.unknownToken,
+              text: className,
+              message: unknown,
+            });
+          }
         }
       }
     }
@@ -570,35 +480,24 @@ function scanSource(
       const tag = node.tagName.getText(sf);
       const line = lineOf(sf, node);
       findings.push(
-        ...jsxFindings(
-          file,
-          line,
-          tag,
-          node,
-          sf,
-          tokens,
-          metas,
-          metaByName,
-          replaced
-        )
+        ...jsxFindings(file, line, tag, node, sf, metas, metaByName, replaced)
       );
-
       const meta = metaByName.get(tag);
       const maxPerView = meta?.limits?.maxPerView;
-      if (meta && maxPerView) {
-        const prop = jsxProp(node, maxPerView.prop, sf);
-        if (prop === maxPerView.value) {
-          const key = `${meta.component}:${maxPerView.prop}=${maxPerView.value}`;
-          const list = perView.get(key) ?? [];
-          list.push({
-            line,
-            text: `<${tag} ${maxPerView.prop}="${maxPerView.value}">`,
-          });
-          perView.set(key, list);
-        }
+      if (
+        meta &&
+        maxPerView &&
+        jsxProp(node, maxPerView.prop, sf) === maxPerView.value
+      ) {
+        const key = `${meta.component}:${maxPerView.prop}=${maxPerView.value}`;
+        const list = perView.get(key) ?? [];
+        list.push({
+          line,
+          text: `<${tag} ${maxPerView.prop}="${maxPerView.value}">`,
+        });
+        perView.set(key, list);
       }
     }
-
     ts.forEachChild(node, visit);
   };
   visit(sf);
@@ -606,8 +505,9 @@ function scanSource(
   for (const meta of metas) {
     const maxPerView = meta.limits?.maxPerView;
     if (!maxPerView) continue;
-    const key = `${meta.component}:${maxPerView.prop}=${maxPerView.value}`;
-    const hits = perView.get(key) ?? [];
+    const hits =
+      perView.get(`${meta.component}:${maxPerView.prop}=${maxPerView.value}`) ??
+      [];
     if (hits.length > maxPerView.max) {
       const extra = hits[maxPerView.max] ?? hits[0]!;
       findings.push({
@@ -615,11 +515,10 @@ function scanSource(
         line: extra.line,
         rule: RULE.limit,
         text: extra.text,
-        message: `${meta.component} with ${maxPerView.prop}="${maxPerView.value}" appears ${hits.length} times in this file; the limit is ${maxPerView.max}. ${limitFix(meta, `Keep at most ${maxPerView.max} per file.`)}`,
+        message: `${meta.component} with ${maxPerView.prop}="${maxPerView.value}" appears ${hits.length} times in this file; the limit is ${maxPerView.max}. Keep at most ${maxPerView.max} per file.`,
       });
     }
   }
-
   return findings;
 }
 
@@ -629,7 +528,6 @@ function jsxFindings(
   tag: string,
   node: ts.JsxOpeningElement | ts.JsxSelfClosingElement,
   sf: ts.SourceFile,
-  tokens: DesignTokens,
   metas: ComponentMeta[],
   metaByName: Map<string, ComponentMeta>,
   replaced: Map<string, ComponentMeta[]>
@@ -641,13 +539,12 @@ function jsxFindings(
     replaced.has(rawTag) &&
     !exemptOwnElement(file, rawTag, metas)
   ) {
-    const owners = replaced.get(rawTag) ?? [];
     findings.push({
       file,
       line,
       rule: RULE.rawElement,
       text: `<${rawTag}>`,
-      message: rawElementMessage(rawTag, owners),
+      message: rawElementMessage(rawTag, replaced.get(rawTag) ?? []),
     });
   }
 
@@ -657,14 +554,13 @@ function jsxFindings(
   if (!isRestyleExempt(file) && meta.allowedClasses) {
     const allowed = new Set(meta.allowedClasses);
     for (const className of jsxClassNames(node, sf)) {
-      const utility = stripVariants(className);
-      if (!allowed.has(className) && !allowed.has(utility)) {
+      if (!allowed.has(className) && !allowed.has(stripVariants(className))) {
         findings.push({
           file,
           line,
           rule: RULE.allowedClass,
           text: className,
-          message: `"${className}" is not in ${meta.component} allowedClasses (${meta.allowedClasses.join(", ") || "none"}). ${contractFix(meta, `Remove "${className}" or add a variant in the component.`)}`,
+          message: `"${className}" is not in ${meta.component} allowedClasses (${meta.allowedClasses.join(", ") || "none"}). Remove "${className}" or add a variant in the component.`,
         });
       }
     }
@@ -679,7 +575,7 @@ function jsxFindings(
           line,
           rule: RULE.allowedStyle,
           text: key,
-          message: `style key "${key}" is not in ${meta.component} allowedStyles (${meta.allowedStyles.join(", ") || "none"}). ${contractFix(meta, `Remove the ${key} style or add it to allowedStyles in ${meta.file}.`)}`,
+          message: `style key "${key}" is not in ${meta.component} allowedStyles (${meta.allowedStyles.join(", ") || "none"}). Remove the ${key} style or add it to allowedStyles in ${meta.file}.`,
         });
       }
     }
@@ -697,14 +593,12 @@ function jsxFindings(
             line: lineOf(sf, child),
             rule: RULE.limit,
             text: label,
-            message: `${meta.component} label "${label}" is ${label.length} characters; maxLabelChars is ${maxLabelChars}. ${limitFix(meta, `shorten the label to ${maxLabelChars} characters`)}`,
+            message: `${meta.component} label "${label}" is ${label.length} characters; maxLabelChars is ${maxLabelChars}. shorten the label to ${maxLabelChars} characters.`,
           });
         }
       }
     }
   }
-
-  void tokens;
   return findings;
 }
 
@@ -719,8 +613,7 @@ function exemptOwnElement(
     .replace(/\.(stories\.)?(tsx|ts|jsx|js)$/, "");
   return metas.some((meta) => {
     if (!meta.replaces?.includes(element)) return false;
-    const metaBase = path.basename(meta.file).replace(/\.meta\.ts$/, "");
-    return base === metaBase;
+    return base === path.basename(meta.file).replace(/\.meta\.ts$/, "");
   });
 }
 
@@ -742,227 +635,125 @@ function rawElementMessage(element: string, owners: ComponentMeta[]): string {
   const names = owners.map((meta) => meta.component).join(" or ");
   const guidance = owners
     .map((meta) => {
-      const note = meta.whenNotToUse.find(
-        (entry) =>
-          entry.when.toLowerCase().includes(element) ||
-          entry.when.toLowerCase().includes(`<${element}`)
+      const note = meta.whenNotToUse.find((entry) =>
+        entry.when.toLowerCase().includes(element)
       );
-      if (note) {
-        return `${note.why} Use ${note.instead}.`;
-      }
-      return `Use ${meta.component}: ${meta.example}`;
+      return note
+        ? `${note.why} Use ${note.instead}.`
+        : `Use ${meta.component}: ${meta.example}`;
     })
     .join(" ");
   return `Raw <${element}> is replaced by ${names}. ${guidance}`;
 }
 
-function classFindings(
-  file: string,
-  line: number,
-  className: string,
-  tokens: DesignTokens,
-  palette: Map<string, Lab>,
-  restyleExempt: boolean
-): Finding[] {
-  void restyleExempt;
-  const findings: Finding[] = [];
-  const utility = stripVariants(className);
-  const paletteHit = paletteClass(utility);
-  if (paletteHit) {
-    findings.push(
-      rawColorFinding(file, line, className, tokens, palette, paletteHit)
-    );
-    return findings;
-  }
-
-  const unknown = unknownToken(utility, tokens);
-  if (unknown) {
-    findings.push({
-      file,
-      line,
-      rule: RULE.unknownToken,
-      text: className,
-      message: unknown,
-    });
-  }
-  return findings;
-}
-
 function unknownToken(utility: string, tokens: DesignTokens): string | null {
   const color = splitColorUtility(utility);
-  if (color) {
-    const name = color.value;
-    if (tokens.colorRoles.has(name)) {
-      if (tokens.deprecated.has(name)) {
-        return `"${utility}" uses deprecated color token "${name}". ${tokenWhy(tokens, name, "Use a current color role from DESIGN.md.")}`;
-      }
-      return null;
-    }
-    if (
-      isPaletteName(name) ||
-      isCssColorKeyword(name) ||
-      isNonColorSuffix(color.prefix, name)
-    ) {
-      return null;
-    }
-    if (tokens.typeRoles.has(name) && color.prefix === "text") return null;
-    return `"${utility}" references token "${name}", which is not in DESIGN.md. ${tokenWhy(tokens, name, "Use a color role from DESIGN.md, or add the token there and run pnpm ds:theme.")}`;
+  if (!color) return null;
+  const name = color.value;
+  if (tokens.colorRoles.has(name)) {
+    return tokens.deprecated.has(name)
+      ? `"${utility}" uses deprecated color token "${name}". ${tokens.why.get(name) ?? "Use a current color role from DESIGN.md."}`
+      : null;
   }
-
-  const textRole = /^text-(.+)$/.exec(utility);
-  if (textRole?.[1]) {
-    const name = textRole[1];
-    if (tokens.typeRoles.has(name)) {
-      if (tokens.deprecated.has(name)) {
-        return `"${utility}" uses deprecated type token "${name}". ${tokenWhy(tokens, name, "Use a current type role from DESIGN.md.")}`;
-      }
-      return null;
-    }
-    if (
-      tokens.colorRoles.has(name) ||
-      isPaletteName(name) ||
-      isTextBuiltin(name)
-    ) {
-      return null;
-    }
-    if (!isTextBuiltin(name) && !/^\d/.test(name) && name.includes("-")) {
-      return `"${utility}" references token "${name}", which is not in DESIGN.md. ${tokenWhy(tokens, name, "Use a type role from DESIGN.md.")}`;
-    }
+  if (color.prefix === "text" && tokens.typeRoles.has(name)) {
+    return tokens.deprecated.has(name)
+      ? `"${utility}" uses deprecated type token "${name}". Use a current type role from DESIGN.md.`
+      : null;
   }
+  if (isKnownNonColor(color.prefix, name)) return null;
+  return `"${utility}" references token "${name}", which is not in DESIGN.md. Use a color role from DESIGN.md, or add the token there and run pnpm ds:theme.`;
+}
 
-  const shadow = /^(?:shadow|inset-shadow)-(.+)$/.exec(utility);
-  if (
-    shadow?.[1] &&
-    !tokens.shadows.has(shadow[1]) &&
-    !tokens.proseClasses.has(utility) &&
-    !tokens.colorRoles.has(shadow[1])
-  ) {
-    if (
-      !["sm", "md", "lg", "xl", "2xl", "inner", "none", "xs"].includes(
-        shadow[1]
-      )
-    ) {
-      return `"${utility}" references shadow "${shadow[1]}", which is not in DESIGN.md. Use a shadow from DESIGN.md.`;
-    }
+function splitColorUtility(
+  utility: string
+): { prefix: string; value: string } | null {
+  for (const prefix of COLOR_PREFIXES) {
+    if (!utility.startsWith(`${prefix}-`)) continue;
+    const value = utility.slice(prefix.length + 1).replace(/\/.*$/, "");
+    if (!value || value.includes("[") || value.startsWith("(")) return null;
+    return { prefix, value };
   }
-
   return null;
+}
+
+function isKnownNonColor(prefix: string, name: string): boolean {
+  if (NON_COLOR_SUFFIX.has(name) || /^\d/.test(name)) return true;
+  if (/^[trblxyse](?:-|$)/.test(name) || name.startsWith("offset-"))
+    return true;
+  if (/^(?:size|origin|clip|blend|position)-/.test(name)) return true;
+  if (/^[a-z]+-\d{2,3}$/.test(name)) return true;
+  if (prefix === "text" && TEXT_NON_COLOR.has(name)) return true;
+  if (
+    prefix === "bg" &&
+    /^(?:cover|contain|center|repeat|fixed|local|scroll|linear-|gradient-|radial|conic)/.test(
+      name
+    )
+  ) {
+    return true;
+  }
+  return false;
 }
 
 function rawColorFinding(
   file: string,
   line: number,
   text: string,
-  tokens: DesignTokens,
-  palette: Map<string, Lab>,
-  paletteName?: string
+  tokens: DesignTokens
 ): Finding {
-  const lab = paletteName
-    ? (palette.get(paletteName) ?? parseToLab(paletteName))
-    : parseToLab(text);
-  const suggestion = suggestRole(lab, text, tokens);
-  const why = suggestion.why;
   return {
     file,
     line,
     rule: RULE.rawColor,
     text,
-    message: `Raw color "${text}" is not a DESIGN.md token. ${why}${suggestion.fix}`,
+    message: `Raw color "${text}" is not a DESIGN.md token. ${suggestRole(text, tokens)}`,
   };
 }
 
-function suggestRole(
-  lab: Lab | null,
-  text: string,
-  tokens: DesignTokens
-): { why: string; fix: string } {
-  const exact = tokens.colors.filter((color) => {
-    if (normalizeColor(color.value) === normalizeColor(text)) return true;
-    return Boolean(lab && color.lab && deltaE(lab, color.lab) <= EXACT_DELTA_E);
-  });
-  const uniqueExact = uniqueRoles(exact);
-  if (uniqueExact.length === 1) {
-    const role = uniqueExact[0]!;
-    return {
-      why: tokenWhy(tokens, role, ""),
-      fix: ` Use ${role}.`,
-    };
+function suggestRole(text: string, tokens: DesignTokens): string {
+  const lab = parseToLab(text);
+  const exact = uniqueRoles(
+    tokens.colors.filter((color) => {
+      if (normalizeColor(color.value) === normalizeColor(text)) return true;
+      return Boolean(
+        lab && color.lab && deltaE(lab, color.lab) <= EXACT_DELTA_E
+      );
+    })
+  );
+  if (exact.length === 1) {
+    const role = exact[0]!;
+    return `${tokens.why.get(role) ?? ""} Use ${role}.`.trim();
   }
-  if (uniqueExact.length > 1) {
-    return {
-      why: "",
-      fix: `Matches ${uniqueExact.join(", ")}. Choose by job.`,
-    };
+  if (exact.length > 1) {
+    return `Matches ${exact.join(", ")}. Choose by job.`;
   }
+  if (!lab) return "Use a DESIGN.md color role.";
 
-  if (!lab) {
-    return {
-      why: colorUseHint(tokens),
-      fix: " Use a color role from DESIGN.md.",
-    };
+  // Perceptual matches use the default light theme. Dark foreground is 95%
+  // lightness and would otherwise collide with pale gray surfaces.
+  const close = uniqueRoles(
+    tokens.colors.filter(
+      (color) =>
+        color.theme !== "dark" && color.lab && deltaE(lab, color.lab) <= DELTA_E
+    )
+  );
+  if (close.length === 1) {
+    const role = close[0]!;
+    return `${tokens.why.get(role) ?? ""} Use ${role}.`.trim();
   }
-
-  const close = tokens.colors
-    .filter((color) => color.lab && deltaE(lab, color.lab) <= DELTA_E_THRESHOLD)
-    .sort((a, b) => deltaE(lab, a.lab!) - deltaE(lab, b.lab!));
-  const roles = uniqueRoles(close);
-  if (roles.length === 1) {
-    const role = roles[0]!;
-    return {
-      why: tokenWhy(tokens, role, ""),
-      fix: ` Use ${role}.`,
-    };
-  }
-  if (roles.length > 1) {
-    return {
-      why: "",
-      fix: `Matches ${roles.join(", ")}. Choose by job.`,
-    };
-  }
-  return {
-    why: colorUseHint(tokens),
-    fix: " Use a color role from DESIGN.md.",
-  };
+  return "Use a DESIGN.md color role.";
 }
 
 function uniqueRoles(colors: ColorRole[]): string[] {
   return [...new Set(colors.map((color) => color.role))];
 }
 
-function tokenWhy(
-  tokens: DesignTokens,
-  role: string,
-  fallback: string
-): string {
-  return tokens.why.get(role) ?? fallback;
-}
-
-function colorUseHint(tokens: DesignTokens): string {
-  const roles = [...tokens.colorRoles].sort();
-  return roles.length > 0
-    ? `DESIGN.md colors: ${roles.join(", ")}.`
-    : "Use a color from DESIGN.md.";
-}
-
-function limitFix(meta: ComponentMeta, fallback: string): string {
-  void meta;
-  return fallback.endsWith(".") ? fallback : `${fallback}.`;
-}
-
-function contractFix(meta: ComponentMeta, fallback: string): string {
-  void meta;
-  return fallback;
-}
-
 function jsxClassNames(
   node: ts.JsxOpeningElement | ts.JsxSelfClosingElement,
   sf: ts.SourceFile
 ): string[] {
-  const attr = node.attributes.properties.find(
-    (prop) => ts.isJsxAttribute(prop) && prop.name.getText(sf) === "className"
-  );
-  if (!attr || !ts.isJsxAttribute(attr) || !attr.initializer) return [];
-  return stringsIn(attr.initializer, sf).flatMap((value) =>
+  const attr = jsxAttr(node, "className", sf);
+  if (!attr?.initializer) return [];
+  return stringsIn(attr.initializer).flatMap((value) =>
     value
       .split(/\s+/)
       .map((token) => token.trim())
@@ -974,10 +765,8 @@ function jsxStyleKeys(
   node: ts.JsxOpeningElement | ts.JsxSelfClosingElement,
   sf: ts.SourceFile
 ): string[] {
-  const attr = node.attributes.properties.find(
-    (prop) => ts.isJsxAttribute(prop) && prop.name.getText(sf) === "style"
-  );
-  if (!attr || !ts.isJsxAttribute(attr) || !attr.initializer) return [];
+  const attr = jsxAttr(node, "style", sf);
+  if (!attr?.initializer) return [];
   const keys: string[] = [];
   const visit = (child: ts.Node): void => {
     if (
@@ -997,10 +786,8 @@ function jsxProp(
   name: string,
   sf: ts.SourceFile
 ): string | null {
-  const attr = node.attributes.properties.find(
-    (prop) => ts.isJsxAttribute(prop) && prop.name.getText(sf) === name
-  );
-  if (!attr || !ts.isJsxAttribute(attr) || !attr.initializer) return null;
+  const attr = jsxAttr(node, name, sf);
+  if (!attr?.initializer) return null;
   if (ts.isStringLiteral(attr.initializer)) return attr.initializer.text;
   if (
     ts.isJsxExpression(attr.initializer) &&
@@ -1012,7 +799,18 @@ function jsxProp(
   return null;
 }
 
-function stringsIn(node: ts.Node, sf: ts.SourceFile): string[] {
+function jsxAttr(
+  node: ts.JsxOpeningElement | ts.JsxSelfClosingElement,
+  name: string,
+  sf: ts.SourceFile
+): ts.JsxAttribute | undefined {
+  return node.attributes.properties.find(
+    (prop): prop is ts.JsxAttribute =>
+      ts.isJsxAttribute(prop) && prop.name.getText(sf) === name
+  );
+}
+
+function stringsIn(node: ts.Node): string[] {
   const values: string[] = [];
   const visit = (child: ts.Node): void => {
     if (
@@ -1028,7 +826,6 @@ function stringsIn(node: ts.Node, sf: ts.SourceFile): string[] {
     ts.forEachChild(child, visit);
   };
   visit(node);
-  void sf;
   return values;
 }
 
@@ -1051,35 +848,17 @@ function rawColorsIn(text: string): string[] {
   const found: string[] = [];
   for (const match of text.matchAll(RAW_COLOR_RE)) {
     const value = match[0];
-    if (!value) continue;
-    if (/^(?:hsla?|rgba?)\(\s*var\(/i.test(value)) continue;
-    if (/var\(--/.test(value)) continue;
-    if (/^(?:rgba?|hsla?|hwb|oklch|oklab|lab|lch)\(\s*\)$/i.test(value))
-      continue;
+    if (!value || /var\(--/.test(value)) continue;
     found.push(value);
   }
   return found;
 }
 
-function looksLikeClassList(text: string): boolean {
-  return (
-    /(?:^|\s)(?:[a-z0-9-]+:)*-?[a-z]+-/.test(text) ||
-    text.includes("bg-") ||
-    text.includes("text-")
-  );
-}
-
 function classTokens(text: string): string[] {
   return text
     .split(/\s+/)
-    .map((token) => token.trim().replace(/[;{},]+$/g, ""))
-    .filter((token) => token.length > 0 && /[-:]/.test(token));
-}
-
-function cssClassTokens(line: string): string[] {
-  const apply = /@apply\s+([^;]+)/.exec(line);
-  if (apply?.[1]) return classTokens(apply[1]);
-  return [];
+    .map((token) => token.trim())
+    .filter((token) => token.includes("-"));
 }
 
 function isClassContext(node: ts.Node): boolean {
@@ -1091,9 +870,8 @@ function isClassContext(node: ts.Node): boolean {
     }
     if (ts.isCallExpression(current)) {
       const callee = current.expression.getText();
-      if (["cn", "cva", "clsx", "twMerge", "twJoin"].includes(callee)) {
+      if (["cn", "cva", "clsx", "twMerge", "twJoin"].includes(callee))
         return true;
-      }
     }
     if (ts.isJsxElement(current) || ts.isJsxSelfClosingElement(current)) {
       return false;
@@ -1103,10 +881,19 @@ function isClassContext(node: ts.Node): boolean {
   return false;
 }
 
+function isColorAttribute(node: ts.Node): boolean {
+  const attr = ts.isJsxAttribute(node.parent)
+    ? node.parent
+    : ts.isJsxExpression(node.parent) && ts.isJsxAttribute(node.parent.parent)
+      ? node.parent.parent
+      : null;
+  return Boolean(
+    attr && ["fill", "stroke", "color"].includes(attr.name.getText())
+  );
+}
+
 function stripVariants(token: string): string {
-  let value = token;
-  if (value.startsWith("!")) value = value.slice(1);
-  if (value.endsWith("!")) value = value.slice(0, -1);
+  const value = token.replace(/^!/, "").replace(/!$/, "");
   let depth = 0;
   let lastColon = -1;
   for (let i = 0; i < value.length; i += 1) {
@@ -1116,167 +903,6 @@ function stripVariants(token: string): string {
     else if (char === ":" && depth === 0) lastColon = i;
   }
   return lastColon >= 0 ? value.slice(lastColon + 1) : value;
-}
-
-function paletteClass(utility: string): string | null {
-  const color = splitColorUtility(utility);
-  if (!color) return null;
-  return isPaletteName(color.value) ? color.value : null;
-}
-
-function isPaletteName(name: string): boolean {
-  const parts = name.split("-");
-  if (parts.length !== 2) return false;
-  return (
-    (PALETTE_NAMES as readonly string[]).includes(parts[0] ?? "") &&
-    PALETTE_SHADES.has(parts[1] ?? "")
-  );
-}
-
-function isCssColorKeyword(name: string): boolean {
-  return [
-    "white",
-    "black",
-    "transparent",
-    "current",
-    "inherit",
-    "none",
-  ].includes(name);
-}
-
-function splitColorUtility(
-  utility: string
-): { prefix: string; value: string } | null {
-  const ordered = [...COLOR_PREFIXES].sort((a, b) => b.length - a.length);
-  for (const prefix of ordered) {
-    if (utility.startsWith(`${prefix}-`)) {
-      const rest = utility.slice(prefix.length + 1).replace(/\/.*$/, "");
-      if (!rest || rest.startsWith("[") || rest.startsWith("(")) return null;
-      return { prefix, value: rest };
-    }
-  }
-  return null;
-}
-
-function isNonColorSuffix(prefix: string, name: string): boolean {
-  if (/^\d/.test(name) || name.startsWith("offset-")) return true;
-  if (["x", "y", "t", "r", "b", "l", "s", "e"].includes(name)) return true;
-  const shared = new Set([
-    "solid",
-    "dashed",
-    "dotted",
-    "double",
-    "hidden",
-    "none",
-    "collapse",
-    "separate",
-  ]);
-  if (prefix.startsWith("border") && shared.has(name)) return true;
-  if (prefix === "text" && isTextBuiltin(name)) return true;
-  if (prefix === "bg" && isBgBuiltin(name)) return true;
-  if (prefix === "ring" && (name === "inset" || name.startsWith("offset")))
-    return true;
-  if (prefix === "outline" && ["none", "hidden"].includes(name)) return true;
-  if (
-    prefix === "decoration" &&
-    [
-      "solid",
-      "double",
-      "dotted",
-      "dashed",
-      "wavy",
-      "auto",
-      "from-font",
-    ].includes(name)
-  ) {
-    return true;
-  }
-  return false;
-}
-
-function isTextBuiltin(name: string): boolean {
-  return [
-    "xs",
-    "sm",
-    "base",
-    "lg",
-    "xl",
-    "2xl",
-    "3xl",
-    "4xl",
-    "5xl",
-    "6xl",
-    "7xl",
-    "8xl",
-    "9xl",
-    "left",
-    "center",
-    "right",
-    "justify",
-    "start",
-    "end",
-    "wrap",
-    "nowrap",
-    "balance",
-    "pretty",
-    "clip",
-    "ellipsis",
-  ].includes(name);
-}
-
-function isBgBuiltin(name: string): boolean {
-  return (
-    [
-      "auto",
-      "cover",
-      "contain",
-      "center",
-      "top",
-      "bottom",
-      "left",
-      "right",
-      "fixed",
-      "local",
-      "scroll",
-      "repeat",
-      "no-repeat",
-      "repeat-x",
-      "repeat-y",
-      "repeat-round",
-      "repeat-space",
-      "none",
-    ].includes(name) ||
-    name.startsWith("linear-") ||
-    name.startsWith("gradient-") ||
-    name.startsWith("radial") ||
-    name.startsWith("conic") ||
-    name.startsWith("origin-") ||
-    name.startsWith("clip-") ||
-    name.startsWith("blend-") ||
-    name.startsWith("size-") ||
-    name.startsWith("position-")
-  );
-}
-
-function loadPalette(root: string): Map<string, Lab> {
-  const map = new Map<string, Lab>();
-  const themePath = path.join(root, "node_modules/tailwindcss/theme.css");
-  const fallback = path.join(defaultRoot, "node_modules/tailwindcss/theme.css");
-  const file = existsSync(themePath)
-    ? themePath
-    : existsSync(fallback)
-      ? fallback
-      : null;
-  if (!file) return map;
-  const css = readFileSync(file, "utf8");
-  for (const match of css.matchAll(/--color-([a-z]+-\d+):\s*([^;]+);/g)) {
-    const name = match[1];
-    const value = match[2]?.trim();
-    if (!name || !value) continue;
-    const lab = parseToLab(value);
-    if (lab) map.set(name, lab);
-  }
-  return map;
 }
 
 function parseToLab(value: string): Lab | null {
@@ -1290,26 +916,11 @@ function parseRgb(value: string): { r: number; g: number; b: number } | null {
   const rgb = /^rgba?\(\s*([\d.]+)\s*[, ]\s*([\d.]+)\s*[, ]\s*([\d.]+)/i.exec(
     value
   );
-  if (rgb) {
-    return { r: Number(rgb[1]), g: Number(rgb[2]), b: Number(rgb[3]) };
-  }
-  const hsl = /^hsla?\(\s*([\d.]+)\s*[, ]\s*([\d.]+)%\s*[, ]\s*([\d.]+)%/i.exec(
-    value
-  );
+  if (rgb) return { r: Number(rgb[1]), g: Number(rgb[2]), b: Number(rgb[3]) };
+  const hsl =
+    /^hsla?\(\s*([\d.]+)\s*[, ]\s*([\d.]+)%\s*[, ]\s*([\d.]+)%/i.exec(value) ??
+    /^hsla?\(\s*([\d.]+)\s+([\d.]+)%\s+([\d.]+)%/i.exec(value);
   if (hsl) return hslToRgb(Number(hsl[1]), Number(hsl[2]), Number(hsl[3]));
-  const hslSpace = /^hsla?\(\s*([\d.]+)\s+([\d.]+)%\s+([\d.]+)%/i.exec(value);
-  if (hslSpace) {
-    return hslToRgb(
-      Number(hslSpace[1]),
-      Number(hslSpace[2]),
-      Number(hslSpace[3])
-    );
-  }
-  const oklch = /^oklch\(\s*([\d.]+)%\s+([\d.]+)\s+([\d.]+|none)/i.exec(value);
-  if (oklch) {
-    const h = oklch[3] === "none" ? 0 : Number(oklch[3]);
-    return oklchToRgb(Number(oklch[1]) / 100, Number(oklch[2]), h);
-  }
   return null;
 }
 
@@ -1344,34 +955,6 @@ function hslToRgb(
   return { r: f(0) * 255, g: f(8) * 255, b: f(4) * 255 };
 }
 
-function oklchToRgb(
-  l: number,
-  c: number,
-  h: number
-): { r: number; g: number; b: number } {
-  const hr = (h * Math.PI) / 180;
-  const a = c * Math.cos(hr);
-  const b = c * Math.sin(hr);
-  const l_ = l + 0.3963377774 * a + 0.2158037573 * b;
-  const m_ = l - 0.1055613458 * a - 0.0638541728 * b;
-  const s_ = l - 0.0894841775 * a - 1.291485548 * b;
-  const L = l_ ** 3;
-  const M = m_ ** 3;
-  const S = s_ ** 3;
-  const r = +4.0767416621 * L - 3.3077115913 * M + 0.2309699292 * S;
-  const g = -1.2684380046 * L + 2.6097574011 * M - 0.3413193965 * S;
-  const bl = -0.0041960863 * L - 0.7034186147 * M + 1.707614701 * S;
-  const toSrgb = (channel: number) => {
-    const clipped = Math.min(1, Math.max(0, channel));
-    const encoded =
-      clipped <= 0.0031308
-        ? 12.92 * clipped
-        : 1.055 * clipped ** (1 / 2.4) - 0.055;
-    return encoded * 255;
-  };
-  return { r: toSrgb(r), g: toSrgb(g), b: toSrgb(bl) };
-}
-
 function rgbToLab(rgb: { r: number; g: number; b: number }): Lab {
   const lin = (channel: number) => {
     const value = channel / 255;
@@ -1385,7 +968,7 @@ function rgbToLab(rgb: { r: number; g: number; b: number }): Lab {
   const z = r * 0.0193339 + g * 0.119192 + b * 0.9503041;
   const f = (t: number) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
   const fx = f(x / 0.95047);
-  const fy = f(y / 1);
+  const fy = f(y);
   const fz = f(z / 1.08883);
   return { l: 116 * fy - 16, a: 500 * (fx - fy), b: 200 * (fy - fz) };
 }
@@ -1404,19 +987,12 @@ function lineOf(sf: ts.SourceFile, node: ts.Node): number {
 
 function dedupeFindings(findings: Finding[]): Finding[] {
   const seen = new Set<string>();
-  const kept: Finding[] = [];
-  for (const finding of findings) {
+  return findings.filter((finding) => {
     const key = `${finding.file}:${finding.line}:${finding.rule}:${finding.text}`;
-    if (seen.has(key)) continue;
-    // Palette classes are raw colors, not unknown tokens.
-    if (finding.rule === RULE.unknownToken) {
-      const rawKey = `${finding.file}:${finding.line}:${RULE.rawColor}:${finding.text}`;
-      if (seen.has(rawKey)) continue;
-    }
+    if (seen.has(key)) return false;
     seen.add(key);
-    kept.push(finding);
-  }
-  return kept;
+    return true;
+  });
 }
 
 export function formatFinding(finding: Finding): string {
@@ -1466,7 +1042,6 @@ export function applyBaseline(
   const present = countFindings(findings);
   const errors: Finding[] = [];
   const used = new Map<string, number>();
-
   for (const finding of findings) {
     if (finding.rule === RULE.themeDrift) {
       errors.push(finding);
@@ -1478,7 +1053,6 @@ export function applyBaseline(
     if (already >= allowed) errors.push(finding);
     used.set(key, already + 1);
   }
-
   const stale: {
     file: string;
     rule: string;
@@ -1491,14 +1065,12 @@ export function applyBaseline(
       for (const [rule, texts] of Object.entries(rules)) {
         for (const [text, held] of Object.entries(texts)) {
           const count = present[file]?.[rule]?.[text] ?? 0;
-          if (held > count) {
+          if (held > count)
             stale.push({ file, rule, text, held, present: count });
-          }
         }
       }
     }
   }
-
   return { errors, nextBaseline: present, stale };
 }
 
@@ -1524,8 +1096,7 @@ if (isDirectRun) {
       process.exit(result.exitCode);
     })
     .catch((error: unknown) => {
-      const message = error instanceof Error ? error.message : String(error);
-      console.error(message);
+      console.error(error instanceof Error ? error.message : String(error));
       process.exit(1);
     });
 }

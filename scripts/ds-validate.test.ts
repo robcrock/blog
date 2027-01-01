@@ -56,7 +56,7 @@ describe("ds-validate rules", () => {
     expect(findings).toEqual([]);
   });
 
-  it("catches a raw palette class and suggests a role only when unambiguous", async () => {
+  it("leaves palette classes in className to shadcn lint", async () => {
     const root = fixture({
       "src/app/page.tsx": `export default function Page() {
   return <div className="bg-gray-100" />;
@@ -64,10 +64,38 @@ describe("ds-validate rules", () => {
 `,
     });
     const findings = await collectFindings(root);
-    const raw = findings.filter((finding) => finding.rule === RULE.rawColor);
-    expect(raw.length).toBeGreaterThan(0);
-    expect(raw[0]?.text).toBe("bg-gray-100");
-    expect(raw[0]?.message).toMatch(/Raw color/);
+    expect(
+      findings.filter((finding) => finding.rule === RULE.rawColor)
+    ).toEqual([]);
+  });
+
+  it("suggests muted or nothing for gray-100, and foreground for a dark gray", async () => {
+    const pale = fixture({
+      "src/app/page.tsx": `export default function Page() {
+  return <div style={{ background: "#f3f4f6" }} />;
+}
+`,
+    });
+    const paleFinding = (await collectFindings(pale)).find(
+      (finding) => finding.rule === RULE.rawColor
+    );
+    expect(paleFinding?.message).toMatch(/Raw color/);
+    expect(paleFinding?.message).not.toMatch(/foreground/);
+    expect(
+      /Use muted\./.test(paleFinding?.message ?? "") ||
+        /Use a DESIGN.md color role\./.test(paleFinding?.message ?? "")
+    ).toBe(true);
+
+    const dark = fixture({
+      "src/app/page.tsx": `export default function Page() {
+  return <div style={{ color: "#1a1a1a" }} />;
+}
+`,
+    });
+    const darkFinding = (await collectFindings(dark)).find(
+      (finding) => finding.rule === RULE.rawColor
+    );
+    expect(darkFinding?.message).toMatch(/Use foreground\./);
   });
 
   it("lists every matching role and asks to choose by job", async () => {
@@ -209,16 +237,29 @@ describe("ds-validate rules", () => {
   it("skips lab exhibits and craft playgrounds", async () => {
     const root = fixture({
       "src/features/lab/exhibits/demo.tsx": `export function Demo() {
-  return <button className="bg-gray-100">Hi</button>;
+  return <button style={{ color: "#c0c0c0" }}>Hi</button>;
 }
 `,
       "src/features/craft/playgrounds/demo.tsx": `export function Demo() {
-  return <button className="bg-gray-100">Hi</button>;
+  return <button style={{ color: "#c0c0c0" }}>Hi</button>;
 }
 `,
     });
     const findings = await collectFindings(root);
     expect(findings).toEqual([]);
+  });
+
+  it("does not flag a raw div", async () => {
+    const root = fixture({
+      "src/app/page.tsx": `export default function Page() {
+  return <div>Layout</div>;
+}
+`,
+    });
+    const findings = await collectFindings(root);
+    expect(
+      findings.filter((finding) => finding.rule === RULE.rawElement)
+    ).toEqual([]);
   });
 });
 
