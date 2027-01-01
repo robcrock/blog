@@ -44,7 +44,7 @@ const eslintConfig = defineConfig([
   },
   {
     files: [
-      // Same groups as scaleGroupExemptions in src/design-system/spacing.ts.
+      // Same groups as scale-exemptions in DESIGN.md.
       labExhibitsGlob,
       craftPlaygroundsGlob,
     ],

@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "lint:systomic": "node scripts/lint-systomic.mjs && stylelint --config stylelint.config.mjs \"src/**/*.css\" && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/lint-scale.mjs",
+    "lint:systomic": "node scripts/lint-systomic.mjs && stylelint --config stylelint.config.mjs \"src/**/*.css\"",
     "check": "vp check",
     "ds:theme": "tsx scripts/ds-theme.ts",
     "ds:theme:check": "tsx scripts/ds-theme.ts --check",

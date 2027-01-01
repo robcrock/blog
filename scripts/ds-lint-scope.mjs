@@ -2,8 +2,7 @@
  * Shared lint and validator scope. eslint.config.mjs and scripts/ds-validate.ts
  * both read these paths so exemptions stay in one place.
  *
- * Lab exhibits and craft playgrounds match scaleGroupExemptions in
- * src/design-system/spacing.ts.
+ * Lab exhibits and craft playgrounds match scale-exemptions in DESIGN.md.
  */
 
 export const componentDir = "src/design-system/components";

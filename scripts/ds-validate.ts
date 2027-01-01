@@ -1,11 +1,13 @@
 /**
  * Design-system validator. Tokens come from DESIGN.md. Component contracts
  * come from every *.meta.ts under src/design-system/components. Theme drift
- * reuses generateTokensCss from scripts/ds-theme.ts.
+ * reuses generateTokensCss and generateScaleTs from scripts/ds-theme.ts.
  *
  * Palette classes and raw colors in className are left to @shadcn/lint.
  * This script covers CSS, style objects, string literals, unknown color
- * tokens, replaced elements, limits, and call-site contracts.
+ * tokens, replaced elements, limits, call-site contracts, and the spacing
+ * and type scale. Allowed spacing steps, type roles, weights, and documented
+ * exceptions are read from DESIGN.md.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -20,7 +22,7 @@ import {
   isRestyleExempt,
   normalizePath,
 } from "./ds-lint-scope.mjs";
-import { generateTokensCss, parseDesignMd } from "./ds-theme";
+import { generateScaleTs, generateTokensCss, parseDesignMd } from "./ds-theme";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const defaultRoot = path.join(here, "..");
@@ -33,6 +35,8 @@ export const RULE = {
   themeDrift: "theme-drift",
   allowedClass: "allowed-class",
   allowedStyle: "allowed-style",
+  offScaleSpacing: "off-scale-spacing",
+  offScaleType: "off-scale-type",
 } as const;
 
 export type RuleId = (typeof RULE)[keyof typeof RULE];
@@ -68,10 +72,19 @@ type ColorRole = {
   value: string;
   lab: Lab | null;
 };
+type SpacingException = {
+  className: string;
+  where: string;
+  reason: string;
+};
 type DesignTokens = {
   colors: ColorRole[];
   colorRoles: Set<string>;
   typeRoles: Set<string>;
+  typeRoleNames: string[];
+  fontWeights: string[];
+  spacingSteps: string[];
+  spacingExceptions: SpacingException[];
   deprecated: Set<string>;
   why: Map<string, string>;
 };
@@ -240,6 +253,7 @@ export async function collectFindings(root: string): Promise<Finding[]> {
     if (relative.endsWith(".meta.ts")) continue;
     if (/\.test\.(ts|tsx|js|jsx)$/.test(relative)) continue;
     if (relative === "src/design-system/tokens.css") continue;
+    if (relative === "src/design-system/scale.ts") continue;
     if (relative === "src/features/craft/playground-tokens.css") continue;
 
     const source = readFileSync(file, "utf8");
@@ -255,12 +269,22 @@ export async function collectFindings(root: string): Promise<Finding[]> {
 function checkTheme(root: string): Finding[] {
   const designPath = path.join(root, "DESIGN.md");
   const tokensPath = path.join(root, "src/design-system/tokens.css");
+  const scalePath = path.join(root, "src/design-system/scale.ts");
   if (!existsSync(designPath) || !existsSync(tokensPath)) {
     return [themeDriftFinding()];
   }
-  const expected = generateTokensCss(readFileSync(designPath, "utf8"));
-  if (readFileSync(tokensPath, "utf8") === expected) return [];
-  return [themeDriftFinding()];
+  const source = readFileSync(designPath, "utf8");
+  const findings: Finding[] = [];
+  if (readFileSync(tokensPath, "utf8") !== generateTokensCss(source)) {
+    findings.push(themeDriftFinding());
+  }
+  if (
+    !existsSync(scalePath) ||
+    readFileSync(scalePath, "utf8") !== generateScaleTs(source)
+  ) {
+    findings.push(scaleDriftFinding());
+  }
+  return findings;
 }
 
 function themeDriftFinding(): Finding {
@@ -271,6 +295,17 @@ function themeDriftFinding(): Finding {
     text: "tokens.css",
     message:
       "Generated theme differs from DESIGN.md. tokens.css is generated from DESIGN.md. Run pnpm ds:theme.",
+  };
+}
+
+function scaleDriftFinding(): Finding {
+  return {
+    file: "src/design-system/scale.ts",
+    line: 1,
+    rule: RULE.themeDrift,
+    text: "scale.ts",
+    message:
+      "Generated scale data differs from DESIGN.md. scale.ts is generated from DESIGN.md. Run pnpm ds:theme.",
   };
 }
 
@@ -287,15 +322,56 @@ export function readDesignTokens(source: string): DesignTokens {
     collectColors(doc.colors, colors, colorRoles, deprecated, "shared");
   }
   const typeRoles = new Set<string>();
+  const typeRoleNames: string[] = [];
+  const fontWeights: string[] = [];
   if (doc.typography && typeof doc.typography !== "string") {
     for (const [key, value] of Object.entries(doc.typography)) {
       typeRoles.add(key);
-      if (key.startsWith("weight-")) typeRoles.add(key.slice(7));
+      if (key.startsWith("weight-")) {
+        const weight = key.slice(7);
+        typeRoles.add(weight);
+        fontWeights.push(weight);
+      } else {
+        typeRoleNames.push(key);
+      }
       if (isDeprecated(value)) deprecated.add(key);
     }
   }
+  const spacingSteps =
+    doc.spacing && typeof doc.spacing !== "string"
+      ? Object.keys(doc.spacing)
+      : [];
+  const spacingExceptions = readSpacingExceptions(doc["spacing-exceptions"]);
   collectWhy(source, why);
-  return { colors, colorRoles, typeRoles, deprecated, why };
+  return {
+    colors,
+    colorRoles,
+    typeRoles,
+    typeRoleNames,
+    fontWeights,
+    spacingSteps,
+    spacingExceptions,
+    deprecated,
+    why,
+  };
+}
+
+function readSpacingExceptions(node: Yaml | undefined): SpacingException[] {
+  if (!node || typeof node === "string") return [];
+  return Object.values(node).flatMap((entry) => {
+    if (!entry || typeof entry === "string") return [];
+    const className = entry.className;
+    const where = entry.where;
+    const reason = entry.reason;
+    if (
+      typeof className !== "string" ||
+      typeof where !== "string" ||
+      typeof reason !== "string"
+    ) {
+      return [];
+    }
+    return [{ className, where, reason }];
+  });
 }
 
 function collectColors(
@@ -411,8 +487,14 @@ function scanCss(
     for (const raw of rawColorsIn(line)) {
       findings.push(rawColorFinding(file, index + 1, raw, tokens));
     }
+    for (const quoted of line.matchAll(/(["'`])((?:\\.|(?!\1)[\s\S])*?)\1/g)) {
+      findings.push(
+        ...scaleFindingsIn(file, index + 1, quoted[2] ?? "", tokens)
+      );
+    }
     const apply = /@apply\s+([^;]+)/.exec(line);
     if (!apply?.[1]) return;
+    findings.push(...scaleFindingsIn(file, index + 1, apply[1], tokens));
     for (const className of classTokens(apply[1])) {
       const unknown = unknownToken(stripVariants(className), tokens);
       if (unknown) {
@@ -473,6 +555,22 @@ function scanSource(
             });
           }
         }
+      }
+      findings.push(...scaleFindingsIn(file, line, node.text, tokens));
+    }
+
+    if (ts.isTemplateExpression(node)) {
+      const line = lineOf(sf, node);
+      findings.push(...scaleFindingsIn(file, line, node.head.text, tokens));
+      for (const span of node.templateSpans) {
+        findings.push(
+          ...scaleFindingsIn(
+            file,
+            lineOf(sf, span.literal),
+            span.literal.text,
+            tokens
+          )
+        );
       }
     }
 
@@ -644,6 +742,269 @@ function rawElementMessage(element: string, owners: ComponentMeta[]): string {
     })
     .join(" ");
   return `Raw <${element}> is replaced by ${names}. ${guidance}`;
+}
+
+const DEFAULT_FONT_SIZES = new Set([
+  "text-xs",
+  "text-sm",
+  "text-base",
+  "text-lg",
+  "text-xl",
+  "text-2xl",
+  "text-3xl",
+  "text-4xl",
+  "text-5xl",
+  "text-6xl",
+  "text-7xl",
+  "text-8xl",
+  "text-9xl",
+]);
+const FONT_WEIGHT_KEYWORDS = new Set([
+  "thin",
+  "extralight",
+  "light",
+  "normal",
+  "medium",
+  "semibold",
+  "bold",
+  "extrabold",
+  "black",
+]);
+const SPACING_PREFIXES = [
+  "scroll-mx",
+  "scroll-my",
+  "scroll-mt",
+  "scroll-mr",
+  "scroll-mb",
+  "scroll-ml",
+  "scroll-ms",
+  "scroll-me",
+  "scroll-m",
+  "space-x",
+  "space-y",
+  "gap-x",
+  "gap-y",
+  "px",
+  "py",
+  "pt",
+  "pr",
+  "pb",
+  "pl",
+  "ps",
+  "pe",
+  "mx",
+  "my",
+  "mt",
+  "mr",
+  "mb",
+  "ml",
+  "ms",
+  "me",
+  "gap",
+  "p",
+  "m",
+] as const;
+
+function scaleFindingsIn(
+  file: string,
+  line: number,
+  text: string,
+  tokens: DesignTokens
+): Finding[] {
+  const findings: Finding[] = [];
+  for (const className of scaleClassTokens(text)) {
+    const issue = findScaleIssue(className, tokens);
+    if (issue) findings.push(scaleFinding(file, line, className, issue));
+  }
+  return findings;
+}
+
+function scaleFinding(
+  file: string,
+  line: number,
+  className: string,
+  issue: { rule: RuleId; message: string }
+): Finding {
+  return {
+    file,
+    line,
+    rule: issue.rule,
+    text: className,
+    message: issue.message,
+  };
+}
+
+function scaleClassTokens(text: string): string[] {
+  return text
+    .split(/\s+/)
+    .map((token) => token.replace(/,$/, "").trim())
+    .filter(Boolean);
+}
+
+function allowedTypeRoles(tokens: DesignTokens): string {
+  return tokens.typeRoleNames.map((role) => `text-${role}`).join(", ");
+}
+
+function allowedWeights(tokens: DesignTokens): string {
+  return tokens.fontWeights.map((weight) => `font-${weight}`).join(", ");
+}
+
+function allowedSpacing(tokens: DesignTokens): string {
+  return tokens.spacingSteps.join(", ");
+}
+
+function exceptionFor(
+  className: string,
+  tokens: DesignTokens
+): SpacingException | undefined {
+  const utility = stripVariants(className);
+  return tokens.spacingExceptions.find(
+    (exception) =>
+      exception.className === className ||
+      exception.className === utility ||
+      stripVariants(exception.className) === utility
+  );
+}
+
+function looksLikeFontSize(value: string): boolean {
+  const inner = value.trim();
+  if (
+    inner.startsWith("color:") ||
+    inner.startsWith("#") ||
+    inner.startsWith("rgb") ||
+    inner.startsWith("hsl") ||
+    inner.startsWith("oklch") ||
+    inner.startsWith("lab(")
+  ) {
+    return false;
+  }
+  if (inner.startsWith("length:")) return true;
+  return /^-?[\d.]+(px|rem|em|%|vw|vh|ch|ex|lh|rlh)?$/.test(inner);
+}
+
+function spacingValue(utility: string): string | null {
+  const negative = utility.startsWith("-");
+  const body = negative ? utility.slice(1) : utility;
+  for (const prefix of SPACING_PREFIXES) {
+    if (body === prefix) return null;
+    if (!body.startsWith(`${prefix}-`)) continue;
+    return body.slice(prefix.length + 1);
+  }
+  return null;
+}
+
+function isSpacingValue(value: string): boolean {
+  if (value === "auto" || value === "px" || value === "reverse") return true;
+  if (value.startsWith("[") && value.endsWith("]")) return true;
+  if (value.startsWith("(") && value.endsWith(")")) return true;
+  return /^\d+(?:\.\d+)?$/.test(value);
+}
+
+function isAllowedSpacingValue(value: string, tokens: DesignTokens): boolean {
+  if (value === "auto" || value === "reverse") return true;
+  if (value === "px") return false;
+  if (value.startsWith("[") && value.endsWith("]")) return false;
+  if (value.startsWith("(") && value.endsWith(")")) return false;
+  return tokens.spacingSteps.includes(value);
+}
+
+function findScaleIssue(
+  className: string,
+  tokens: DesignTokens
+): { rule: RuleId; message: string } | null {
+  const allowedException = exceptionFor(className, tokens);
+  if (
+    allowedException &&
+    (allowedException.className === className ||
+      allowedException.className === stripVariants(className))
+  ) {
+    return null;
+  }
+
+  const utility = stripVariants(className);
+  const bare = utility.startsWith("-") ? utility.slice(1) : utility;
+  const [head, slash] = bare.split("/", 2);
+  const roles = allowedTypeRoles(tokens);
+  const weights = allowedWeights(tokens);
+  const steps = allowedSpacing(tokens);
+
+  if (head && DEFAULT_FONT_SIZES.has(head)) {
+    return {
+      rule: RULE.offScaleType,
+      message: `"${className}" is not a type role. Use ${roles}.`,
+    };
+  }
+
+  if (
+    head &&
+    tokens.typeRoleNames.some((role) => head === `text-${role}`) &&
+    slash
+  ) {
+    return {
+      rule: RULE.offScaleType,
+      message: `"${className}" overrides a type role. Line height comes from the role.`,
+    };
+  }
+
+  const arbitrarySize = /^text-\[(.+)\]$/.exec(head ?? "");
+  if (
+    arbitrarySize?.[1] &&
+    looksLikeFontSize(arbitrarySize[1].split("/")[0] ?? "")
+  ) {
+    return {
+      rule: RULE.offScaleType,
+      message: `"${className}" is not a type role. Use ${roles}.`,
+    };
+  }
+
+  if (/^text-\(length:/.test(head ?? "")) {
+    return {
+      rule: RULE.offScaleType,
+      message: `"${className}" is not a type role. Use ${roles}.`,
+    };
+  }
+
+  const weight = /^font-(.+)$/.exec(bare);
+  if (
+    (weight?.[1] &&
+      FONT_WEIGHT_KEYWORDS.has(weight[1]) &&
+      !tokens.fontWeights.includes(weight[1])) ||
+    /^font-\[.+\]$/.test(bare) ||
+    /^font-\(--/.test(bare)
+  ) {
+    return {
+      rule: RULE.offScaleType,
+      message: `"${className}" is not an allowed weight. Use ${weights}.`,
+    };
+  }
+
+  if (tokens.fontWeights.some((name) => bare === `font-${name}`)) return null;
+
+  if (/^leading-/.test(bare)) {
+    return {
+      rule: RULE.offScaleType,
+      message: `"${className}" overrides a type role. Line height comes from the role.`,
+    };
+  }
+
+  if (/^tracking-/.test(bare)) {
+    return {
+      rule: RULE.offScaleType,
+      message: `"${className}" overrides a type role. Tracking comes from the role.`,
+    };
+  }
+
+  const value = spacingValue(utility);
+  if (value === null || !isSpacingValue(value)) return null;
+  if (isAllowedSpacingValue(value, tokens)) return null;
+  const related = exceptionFor(className, tokens);
+  const reason = related
+    ? ` "${related.className}" is a documented exception (${related.where}): ${related.reason}`
+    : "";
+  return {
+    rule: RULE.offScaleSpacing,
+    message: `"${className}" is off the spacing scale. Use ${steps}.${reason}`,
+  };
 }
 
 function unknownToken(utility: string, tokens: DesignTokens): string | null {
