@@ -55,8 +55,10 @@ codesandboxes/_extracted
 /design-system/
 /scripts/ds-extract/
 
+# local Claude Code files; agent instructions live in AGENTS.md
+.claude/
+
 # Emil Kowalski course skills belong at user level, not in this public repo
-.claude/skills/emil-*
 .cursor/skills/emil-*
 .codex/skills/emil-*
 .gemini/skills/emil-*

@@ -44,7 +44,7 @@ The site defaults to light mode. `ThemeProvider` in `src/shared/theme/theme-prov
 
 `.cursor/skills/verify-robcrock` launches this site and drives it with Playwright.
 
-Storybook agent skills are in `.claude/skills`.
+Storybook agent skills are in `.agents/skills`.
 
 - `component-docs`
 - `write-stories`
