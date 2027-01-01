@@ -183,4 +183,12 @@ Documented spacing exceptions: `md:pt-44` (home hero), `pr-9` (header social row
 
 ## Components
 
-Reusable components live in `src/design-system/components/`. Button, Card, and AspectRatio each have a metadata file next to the component: `button.meta.ts`, `card.meta.ts`, and `aspect-ratio.meta.ts`.
+Reusable components live in `src/design-system/components/`. Button, Card, and AspectRatio each have a metadata file next to the component: `button.meta.ts`, `card.meta.ts`, and `aspect-ratio.meta.ts`. Read that file for when not to use the component, limits, allowed classes, and the example.
+
+Button `variant` is `default`, `outline`, `secondary`, `ghost`, or `link`. `size` is `default`, `sm`, `lg`, `icon`, or `icon-lg`. `icon` is 36×36px with a 20px icon. `icon-lg` is 40×40px with a 24px icon. Add a variant in `button.tsx`. Header, footer, and hero icon links, the theme toggle, and the MDX copy control use Button. An icon link that should look like Button passes `render={<Link href="..." />}` from `next/link`. `ButtonControl` is the labeled `<button>` inside a craft playground.
+
+Card `interaction` is `none`, `hover`, or `hoverShadow`. Craft cards use `hover`. Project cards use `hoverShadow`. Both pass children. The file also exports `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, and `CardFooter`. Stories assemble those parts. No page imports them.
+
+AspectRatio is a `relative w-full` div with an `aspectRatio` style. Default `ratio` is `16 / 9`. `PostImage` sets `ratio={16 / 9}`. `ProjectCard` uses `aspect-video` and does not use this component.
+
+`ThemeProvider` uses `attribute="class"` and is mounted in `src/app/layout.tsx`.
