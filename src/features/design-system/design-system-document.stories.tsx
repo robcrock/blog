@@ -20,9 +20,8 @@ export const About = meta.story({
   render: () => (
     <DesignSystemDocument path="/design-system">
       <p>
-        This is the small design system behind my site, robcrock.com. It covers
-        the foundations (tokens and styles), the components, and the patterns I
-        use.
+        The whole system on one page, rendered from the live components and
+        tokens.
       </p>
     </DesignSystemDocument>
   ),
@@ -30,10 +29,24 @@ export const About = meta.story({
     await expect(
       canvas.getByRole("heading", { level: 1, name: "Design system" })
     ).toBeVisible();
+    await expect(canvas.getByText(/whole system on one page/)).toBeVisible();
+    for (const name of [
+      "Color",
+      "Type",
+      "Shape",
+      "Motion",
+      "Icons",
+      "Components",
+      "Together",
+    ]) {
+      await expect(
+        canvas.getByRole("heading", { level: 2, name })
+      ).toBeVisible();
+    }
     await expect(
-      canvas.getByText(/foundations \(tokens and styles\)/)
+      canvas.getAllByText("Hiding Scrollbars in Tailwind")[0]
     ).toBeVisible();
-    await expect(canvas.queryByRole("heading", { level: 2 })).toBeNull();
+    await expect(canvas.getAllByText("Interactive Dot Grid")[0]).toBeVisible();
   },
 });
 

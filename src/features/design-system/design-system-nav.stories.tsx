@@ -41,7 +41,7 @@ export const About = meta.story({
     mocked(usePathname).mockReturnValue("/design-system");
   },
   play: async ({ canvas }) => {
-    await expectCurrent(canvas, "About");
+    await expectCurrent(canvas, "Kitchen sink");
   },
 });
 
