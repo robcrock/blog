@@ -180,3 +180,7 @@ Documented spacing exceptions: `md:pt-44` (home hero), `pr-9` (header social row
 - **hover**: `color`, `background-color`, and `opacity` at `200ms ease`.
 - **ease-out-quart**: Entering and moving elements. Class `ease-(--ease-out-quart)`.
 - **fade-in-up**: `0.4s` enter animation.
+
+## Components
+
+Reusable components live in `src/design-system/components/`. Button, Card, and AspectRatio each have a metadata file next to the component: `button.meta.ts`, `card.meta.ts`, and `aspect-ratio.meta.ts`.
