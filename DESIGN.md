@@ -213,10 +213,9 @@ Lab exhibits (`src/features/lab/exhibits/`) and craft playgrounds (`src/features
 
 ## Elevation, shape, motion
 
-- **shadow-subtle**: Named shadow in the theme. Use on the popover exhibit.
-- **shadow-sm** / **shadow-xs**: Current `Button`, `Card`, and card-hover classes.
+- **shadow-subtle**: Named shadow in the theme. Use on `Button`, `Card`, and the popover exhibit. Ghost and link buttons use no shadow.
 - **rounded**: Named radii double from `sm` to `lg`, each size is its step times the 2px unit, `rounded` uses the `md` length, and `none` and `full` are the fixed ends.
-- **hover**: `color`, `background-color`, and `opacity` at `200ms ease`.
+- **hover**: `color`, `background-color`, `opacity`, and `box-shadow` at `200ms ease`. Classes `duration-(--duration-hover)` and `ease-(--ease-hover)`.
 - **ease-out-quart**: Entering and moving elements. Class `ease-(--ease-out-quart)`.
 - **fade-in-up**: `0.4s` enter animation.
 

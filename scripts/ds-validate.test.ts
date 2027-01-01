@@ -451,6 +451,93 @@ describe("ds-validate rules", () => {
     ).toBe(true);
   });
 
+  it("flags shadow classes that are not defined in DESIGN.md", async () => {
+    const root = fixture({
+      "src/app/page.tsx": `export default function Page() {
+  return <div className="shadow-sm shadow-xs shadow-lg hover:shadow-md shadow-subtle shadow-none" />;
+}
+`,
+    });
+    const findings = await collectFindings(root);
+    const shadows = findings.filter(
+      (finding) => finding.rule === RULE.unknownShadow
+    );
+    expect(shadows.map((finding) => finding.text).sort()).toEqual([
+      "hover:shadow-md",
+      "shadow-lg",
+      "shadow-sm",
+      "shadow-xs",
+    ]);
+    expect(shadows[0]?.message).toContain("shadow-subtle");
+  });
+
+  it("flags transition duration and easing classes that do not match DESIGN.md motion", async () => {
+    const root = fixture({
+      "src/app/page.tsx": `export default function Page() {
+  return <div className="duration-300 duration-200 duration-(--duration-hover) ease-linear ease-in-out ease-(--ease-hover) ease-(--ease-out-quart) duration-[300ms] ease-[ease]" />;
+}
+`,
+    });
+    const findings = await collectFindings(root);
+    const motion = findings.filter(
+      (finding) => finding.rule === RULE.offTokenMotion
+    );
+    expect(motion.map((finding) => finding.text).sort()).toEqual([
+      "duration-300",
+      "duration-[300ms]",
+      "ease-in-out",
+      "ease-linear",
+    ]);
+    expect(
+      motion.find((finding) => finding.text === "duration-300")?.message
+    ).toContain("duration-(--duration-hover)");
+    expect(
+      motion.find((finding) => finding.text === "ease-linear")?.message
+    ).toContain("ease-(--ease-hover)");
+  });
+
+  it("allows DESIGN.md shadow and motion tokens, including variants", async () => {
+    const root = fixture({
+      "src/design-system/components/button.tsx": `export function Button() {
+  return <button className="shadow-subtle transition-colors duration-(--duration-hover) ease-(--ease-hover)">Save</button>;
+}
+`,
+      "src/app/page.tsx": `export default function Page() {
+  return <div className="md:shadow-subtle hover:duration-200 ease-(--ease-out-quart)" />;
+}
+`,
+    });
+    const findings = await collectFindings(root);
+    expect(
+      findings.filter(
+        (finding) =>
+          finding.rule === RULE.unknownShadow ||
+          finding.rule === RULE.offTokenMotion
+      )
+    ).toEqual([]);
+  });
+
+  it("skips shadow and motion findings in lab exhibits and craft playgrounds", async () => {
+    const root = fixture({
+      "src/features/lab/exhibits/demo.tsx": `export function Demo() {
+  return <div className="shadow-lg duration-75 ease-linear" />;
+}
+`,
+      "src/features/craft/playgrounds/demo.tsx": `export function Demo() {
+  return <div className="shadow-lg duration-75 ease-linear" />;
+}
+`,
+    });
+    const findings = await collectFindings(root);
+    expect(
+      findings.filter(
+        (finding) =>
+          finding.rule === RULE.unknownShadow ||
+          finding.rule === RULE.offTokenMotion
+      )
+    ).toEqual([]);
+  });
+
   it("skips scale findings in lab exhibits and craft playgrounds", async () => {
     const root = fixture({
       "src/features/lab/exhibits/demo.tsx": `export function Demo() {

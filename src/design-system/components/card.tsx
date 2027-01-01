@@ -4,15 +4,15 @@ import { cn } from "@/design-system/cn";
 import { cva, type VariantProps } from "class-variance-authority";
 
 const cardVariants = cva(
-  "rounded border border-border bg-card text-foreground shadow-sm",
+  "rounded border border-border bg-card text-foreground shadow-subtle",
   {
     variants: {
       interaction: {
         none: "",
         hover:
-          "overflow-hidden ring-2 ring-transparent transition-all duration-200 focus-within:ring-primary hover:ring-primary",
+          "overflow-hidden ring-2 ring-transparent transition-shadow duration-(--duration-hover) ease-(--ease-hover) focus-within:ring-primary hover:ring-primary",
         hoverShadow:
-          "overflow-hidden ring-2 ring-transparent transition-shadow duration-200 ease-(--ease-out-quart) focus-within:ring-primary hover:ring-primary",
+          "overflow-hidden ring-2 ring-transparent transition-shadow duration-(--duration-hover) ease-(--ease-hover) focus-within:ring-primary hover:ring-primary",
       },
     },
     defaultVariants: {

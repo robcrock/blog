@@ -38,7 +38,7 @@ export function Motion() {
             className={cn(
               "bg-foreground mt-4 ml-2 size-8",
               easePlaying &&
-                "translate-x-52 motion-safe:transition-transform motion-safe:duration-700",
+                "translate-x-52 motion-safe:transition-transform motion-safe:duration-(--duration-hover)",
               easePlaying && easeOutQuart.className
             )}
           />

@@ -86,6 +86,8 @@
 
     --radius: 4px;
 
+    --duration-hover: 200ms;
+    --ease-hover: ease;
     --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
   }
 

@@ -579,9 +579,15 @@ export function generateTokensCss(source: string): string {
   const rounded = readRoundedRule(doc);
   const motion = asMap(doc.motion, "motion");
   const shadow = asMap(doc.shadow, "shadow");
+  const hover = asMap(motion.hover, "motion.hover");
   const ease = asMap(motion["ease-out-quart"], "motion.ease-out-quart");
   const fade = asMap(motion["fade-in-up"], "motion.fade-in-up");
-  const shadowSubtle = asString(shadow.subtle, "shadow.subtle");
+  const shadowTokensCss = Object.entries(shadow)
+    .map(
+      ([name, value]) =>
+        `  --shadow-${name}: ${asString(value, `shadow.${name}`)};`
+    )
+    .join("\n");
 
   const colorTheme = COLOR_ROLES.map(
     (role) => `  --color-${role}: hsl(var(--${role}));`
@@ -624,6 +630,11 @@ export function generateTokensCss(source: string): string {
     `  --radius-none: ${rounded.none};`,
     `  --radius-full: ${rounded.full};`,
   ].join("\n");
+  const hoverDuration = asString(hover.duration, "motion.hover.duration");
+  const hoverEase = asString(
+    hover.timingFunction,
+    "motion.hover.timingFunction"
+  );
   const easeValue = asString(
     ease.timingFunction,
     "motion.ease-out-quart.timingFunction"
@@ -653,7 +664,7 @@ ${typeTheme}
 
 ${radiusTokens}
 
-  --shadow-subtle: ${shadowSubtle};
+${shadowTokensCss}
 
   --animate-fade-in-up: fade-in-up ${fadeDuration} ${fadeEase} both;
 
@@ -676,6 +687,8 @@ ${lightVars}
 
     --radius: ${radius};
 
+    --duration-hover: ${hoverDuration};
+    --ease-hover: ${hoverEase};
     --ease-out-quart: ${easeValue};
   }
 

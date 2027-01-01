@@ -132,6 +132,12 @@ export const shadowTokens = [
   },
 ] as const;
 
+export const hoverEase = {
+  name: "--ease-hover",
+  value: "ease",
+  className: "ease-(--ease-hover)",
+} as const;
+
 export const easeOutQuart = {
   name: "--ease-out-quart",
   value: "cubic-bezier(0.165, 0.84, 0.44, 1)",
@@ -144,7 +150,7 @@ export const fadeInUp = {
   className: "animate-fade-in-up",
 } as const;
 
-export const motionTokens = [easeOutQuart, fadeInUp] as const;
+export const motionTokens = [hoverEase, easeOutQuart, fadeInUp] as const;
 
 export const buttonVariantNames = [
   "default",
