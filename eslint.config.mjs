@@ -72,7 +72,11 @@ const eslintConfig = defineConfig([
     },
     rules: {
       ...outtrue.configs.base.rules,
-      "design-system/no-raw-values": "error",
+      // Covered by shadcn/no-restyle and meta allowedClasses/allowedStyles.
+      "design-system/layout-only-classname": "off",
+      // Covered by shadcn/no-raw-colors, shadcn/no-arbitrary-values, and
+      // validator raw-color.
+      "design-system/no-raw-values": "off",
       "design-system/one-way-imports": [
         "error",
         {
@@ -84,15 +88,6 @@ const eslintConfig = defineConfig([
           ],
         },
       ],
-    },
-  },
-  {
-    files: [labExhibitsGlob],
-    plugins: { "design-system": outtrue },
-    rules: {
-      // Lab exhibits recreate another product's UI. Those hex values are
-      // the recreated design. The like-button hsl(${...}) is computed.
-      "design-system/no-raw-values": "off",
     },
   },
   // Override default ignores of eslint-config-next.
