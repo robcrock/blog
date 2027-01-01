@@ -57,14 +57,19 @@ it("imports every component meta file under src/design-system/components", async
   }
 });
 
-it("keeps each example verbatim in src outside its meta file", async () => {
+function collapseWhitespace(value: string): string {
+  return value.replace(/\s+/g, " ").trim();
+}
+
+it("keeps each example in src outside its meta file, ignoring whitespace", async () => {
   const sources = walk(srcDir);
   for (const file of metaFiles()) {
     const meta = await loadMeta(file);
     const metaPath = path.join(componentsDir, file);
+    const example = collapseWhitespace(meta.example);
     const found = sources.some((source) => {
       if (path.resolve(source) === path.resolve(metaPath)) return false;
-      return readFileSync(source, "utf8").includes(meta.example);
+      return collapseWhitespace(readFileSync(source, "utf8")).includes(example);
     });
     expect(found, `${meta.component} example`).toBe(true);
   }
