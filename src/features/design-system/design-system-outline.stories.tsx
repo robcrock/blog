@@ -16,8 +16,14 @@ export const About = meta.story({
     mocked(usePathname).mockReturnValue("/design-system");
   },
   play: async ({ canvas }) => {
-    await expect(canvas.queryByText("On this page")).toBeNull();
-    await expect(canvas.queryByRole("link")).toBeNull();
+    await expect(canvas.getByText("On this page")).toBeVisible();
+    await expect(canvas.getByRole("link", { name: "Color" })).toHaveAttribute(
+      "href",
+      "#color"
+    );
+    await expect(
+      canvas.getByRole("link", { name: "Together" })
+    ).toHaveAttribute("href", "#together");
   },
 });
 

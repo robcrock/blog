@@ -10,6 +10,13 @@ import {
   type DesignSystemSectionId,
 } from "./catalog";
 import { ColorPalette } from "./color-palette";
+import { KitchenColor } from "./kitchen-color";
+import { KitchenComponents } from "./kitchen-components";
+import { KitchenIcons } from "./kitchen-icons";
+import { KitchenMotion } from "./kitchen-motion";
+import { KitchenShape } from "./kitchen-shape";
+import { KitchenTogether } from "./kitchen-together";
+import { KitchenType } from "./kitchen-type";
 import { LogoSpecimen } from "./logo-specimen";
 import { Motion } from "./motion";
 import { RadiusAndShadow } from "./radius-and-shadow";
@@ -26,6 +33,13 @@ const specimens = {
   button: ButtonSpecimen,
   card: CardSpecimen,
   content: Content,
+  color: KitchenColor,
+  type: KitchenType,
+  shape: KitchenShape,
+  "motion-pairs": KitchenMotion,
+  icons: KitchenIcons,
+  "components-grid": KitchenComponents,
+  together: KitchenTogether,
 } as const satisfies Record<
   DesignSystemSectionId,
   ComponentType | (() => Promise<ReactNode>)
@@ -45,9 +59,7 @@ export function DesignSystemDocument({
   return (
     <>
       <header>
-        <h1 className="text-title font-bold text-balance">
-          {page.heading}
-        </h1>
+        <h1 className="text-title font-bold text-balance">{page.heading}</h1>
       </header>
       {children}
       {page.sections.length > 0 ? (

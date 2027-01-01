@@ -3,12 +3,21 @@ import type { Metadata } from "next";
 
 export const designSystemPages = [
   {
-    title: "About",
+    title: "Kitchen sink",
     heading: "Design system",
     documentTitle: "Design system",
     path: "/design-system",
-    description: "The small design system behind this site.",
-    sections: [],
+    description:
+      "The whole system on one page: color, type, shape, motion, icons, components, and a real screen.",
+    sections: [
+      { id: "color", title: "Color" },
+      { id: "type", title: "Type" },
+      { id: "shape", title: "Shape" },
+      { id: "motion-pairs", title: "Motion" },
+      { id: "icons", title: "Icons" },
+      { id: "components-grid", title: "Components" },
+      { id: "together", title: "Together" },
+    ],
   },
   {
     title: "Foundations",

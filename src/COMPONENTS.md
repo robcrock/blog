@@ -93,7 +93,7 @@ Playground colors stay in `src/features/craft/playground-tokens.css`. `src/featu
 
 ## Design system
 
-`/design-system` is About. `/design-system/foundations`, `/design-system/components`, and `/design-system/patterns` render the sections below. Token and usage rationale live in `DESIGN.md`.
+`/design-system` is the kitchen sink: color, type, shape, motion, icons, components, and one real screen. `/design-system/foundations`, `/design-system/components`, and `/design-system/patterns` keep the earlier docs sections. Token and usage rationale live in `DESIGN.md`.
 
 - LogoSpecimen: the site mark with a mono label. Use `Logo` for the mark itself. `@/features/design-system/logo-specimen`
 - ColorPalette: one swatch per semantic color token, usage guidance, and the WCAG 2.x contrast of the foreground and background pairs the site paints. `@/features/design-system/color-palette`
