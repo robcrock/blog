@@ -86,7 +86,10 @@ rounded:
   lg: 0.25rem
 spacing:
   unit: 0.25rem
-  steps: [0, 1, 2, 4, 8, 16]
+  steps:
+    rule: double
+    from: 1
+    to: 16
 spacing-exceptions:
   hero:
     className: md:pt-44
@@ -190,7 +193,7 @@ Uppercase mono labels pick up `0.05em` tracking from `.font-mono.uppercase`. Tag
 
 ## Layout
 
-Padding, margin, gap, and space use `0` (reset) plus `1 2 4 8 16`. Each spacing value is its step times the 4px unit; the steps double. Width, height, size, inset, and content widths stay off that list. `pnpm ds:validate` reads those steps, the type roles, the weights, and the documented exceptions from this document.
+Padding, margin, gap, and space use 0 as the reset, then steps that double from 1 to 16, and each value is that step times the 4px unit. Width, height, size, inset, and content widths stay off that list. `pnpm ds:validate` reads those steps, the type roles, the weights, and the documented exceptions from this document.
 
 Documented spacing exceptions and the reason each value stays live in the `spacing-exceptions` frontmatter.
 

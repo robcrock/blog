@@ -38,4 +38,37 @@ describe("spacing unit and steps", () => {
       expect(spacingLength(step, rule)).toBe(expected);
     }
   });
+
+  it("generates steps [0, 1, 2, 4, 8, 16] from the doubling rule", () => {
+    const rule = readSpacingRule(parseDesignMd(designMd));
+    expect(rule.steps).toEqual([0, 1, 2, 4, 8, 16]);
+    expect(generateScaleTs(designMd)).toContain(
+      "export const spacingSteps = [0, 1, 2, 4, 8, 16] as const;"
+    );
+  });
+
+  it("rejects a typed steps list", () => {
+    const listed = designMd.replace(
+      /spacing:\n  unit: 0\.25rem\n  steps:\n    rule: double\n    from: 1\n    to: 16/,
+      `spacing:
+  unit: 0.25rem
+  steps: [0, 1, 2, 4, 8, 16]`
+    );
+    expect(listed).not.toBe(designMd);
+    expect(() => readSpacingRule(parseDesignMd(listed))).toThrow(
+      /typed list/
+    );
+    expect(() => generateTokensCss(listed)).toThrow(/typed list/);
+    expect(() => generateScaleTs(listed)).toThrow(/typed list/);
+  });
+
+  it("rejects a doubling rule whose to is not from × 2^n", () => {
+    const unreachable = designMd.replace("    to: 16", "    to: 12");
+    expect(unreachable).not.toBe(designMd);
+    expect(() => readSpacingRule(parseDesignMd(unreachable))).toThrow(
+      /from × 2\^n/
+    );
+    expect(() => generateTokensCss(unreachable)).toThrow(/from × 2\^n/);
+    expect(() => generateScaleTs(unreachable)).toThrow(/from × 2\^n/);
+  });
 });

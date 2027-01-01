@@ -319,7 +319,7 @@ describe("ds-validate rules", () => {
 
   it("rejects a key-to-value spacing map", () => {
     const mapped = designMd.replace(
-      /spacing:\n  unit: 0\.25rem\n  steps: \[0, 1, 2, 4, 8, 16\]/,
+      /spacing:\n  unit: 0\.25rem\n  steps:\n    rule: double\n    from: 1\n    to: 16/,
       `spacing:
   "0": 0px
   "1": 0.25rem
@@ -332,6 +332,23 @@ describe("ds-validate rules", () => {
     expect(() => readDesignTokens(mapped)).toThrow(/\{ unit, steps \}/);
     expect(() => generateTokensCss(mapped)).toThrow(/\{ unit, steps \}/);
     expect(() => generateScaleTs(mapped)).toThrow(/\{ unit, steps \}/);
+  });
+
+  it("rejects a typed spacing steps list", () => {
+    const listed = designMd.replace(
+      /spacing:\n  unit: 0\.25rem\n  steps:\n    rule: double\n    from: 1\n    to: 16/,
+      `spacing:
+  unit: 0.25rem
+  steps: [0, 1, 2, 4, 8, 16]`
+    );
+    expect(listed).not.toBe(designMd);
+    expect(() => readDesignTokens(listed)).toThrow(/typed list/);
+  });
+
+  it("rejects a doubling rule whose to is not from × 2^n", () => {
+    const unreachable = designMd.replace("    to: 16", "    to: 12");
+    expect(unreachable).not.toBe(designMd);
+    expect(() => readDesignTokens(unreachable)).toThrow(/from × 2\^n/);
   });
 
   it("honors documented spacing exceptions and quotes the reason for a near miss", async () => {

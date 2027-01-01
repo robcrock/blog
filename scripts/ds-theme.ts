@@ -85,40 +85,70 @@ export function readSpacingRule(doc: Yaml): SpacingRule {
     throw new Error("DESIGN.md spacing.unit must be a single positive length");
   }
 
-  const stepsNode = spacing.steps;
-  if (!Array.isArray(stepsNode) || stepsNode.length === 0) {
-    throw new Error(
-      "DESIGN.md spacing.steps must be a non-empty list of non-negative integers"
-    );
-  }
-  const steps = stepsNode.map((entry, index) => {
-    if (typeof entry !== "string" || !/^\d+$/.test(entry)) {
-      throw new Error(
-        `DESIGN.md spacing.steps[${index}] must be a non-negative integer`
-      );
-    }
-    return Number(entry);
-  });
-  if (steps[0] !== 0) {
-    throw new Error("DESIGN.md spacing.steps must include 0");
-  }
-  for (let i = 1; i < steps.length; i += 1) {
-    const previous = steps[i - 1]!;
-    const current = steps[i]!;
-    if (current === previous) {
-      throw new Error("DESIGN.md spacing.steps must be unique");
-    }
-    if (current < previous) {
-      throw new Error("DESIGN.md spacing.steps must be sorted");
-    }
-  }
-
   return {
     unit: unit.trim(),
     unitAmount,
     unitSuffix,
-    steps,
+    steps: readDoublingSteps(spacing.steps),
   };
+}
+
+function readDoublingSteps(stepsNode: Yaml | undefined): number[] {
+  if (Array.isArray(stepsNode)) {
+    throw new Error(
+      "DESIGN.md spacing.steps must be a doubling rule { rule, from, to }, not a typed list."
+    );
+  }
+  if (!stepsNode || typeof stepsNode === "string") {
+    throw new Error(
+      "DESIGN.md spacing.steps must be a doubling rule { rule, from, to }."
+    );
+  }
+  const keys = Object.keys(stepsNode);
+  if (
+    keys.length !== 3 ||
+    !keys.includes("rule") ||
+    !keys.includes("from") ||
+    !keys.includes("to")
+  ) {
+    throw new Error(
+      "DESIGN.md spacing.steps must be a doubling rule { rule, from, to }."
+    );
+  }
+  if (stepsNode.rule !== "double") {
+    throw new Error('DESIGN.md spacing.steps.rule must be "double".');
+  }
+  const from = readPositiveInteger(stepsNode.from, "from");
+  const to = readPositiveInteger(stepsNode.to, "to");
+  if (!landsOnDoubling(from, to)) {
+    throw new Error(
+      "DESIGN.md spacing.steps.to must equal from × 2^n so doubling from `from` lands exactly on `to`."
+    );
+  }
+
+  const steps = [0];
+  for (let step = from; step <= to; step *= 2) {
+    steps.push(step);
+  }
+  return steps;
+}
+
+function readPositiveInteger(value: Yaml | undefined, field: string): number {
+  if (typeof value !== "string" || !/^[1-9]\d*$/.test(value)) {
+    throw new Error(
+      `DESIGN.md spacing.steps.${field} must be a positive integer.`
+    );
+  }
+  return Number(value);
+}
+
+function landsOnDoubling(from: number, to: number): boolean {
+  if (to < from) return false;
+  let current = from;
+  while (current < to) {
+    current *= 2;
+  }
+  return current === to;
 }
 
 export function spacingLength(step: number, rule: SpacingRule): string {
