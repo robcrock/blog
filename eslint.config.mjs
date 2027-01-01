@@ -1,3 +1,4 @@
+import { plugin as shadcn } from "@shadcn/lint";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 import prettier from "eslint-config-prettier/flat";
@@ -10,6 +11,45 @@ const eslintConfig = defineConfig([
   ...nextTs,
   ...storybook.configs["flat/recommended"],
   prettier,
+  {
+    files: ["**/*.{js,jsx,ts,tsx}"],
+    plugins: { shadcn },
+    settings: {
+      shadcn: {
+        // No components.json. Call sites import from this directory.
+        ui: "@/design-system/components",
+        note: "See DESIGN.md and the component's .meta.ts for what to use instead.",
+      },
+    },
+    rules: {
+      "shadcn/no-restyle": ["error", { allow: ["layout"], contracts: [] }],
+      "shadcn/no-raw-colors": "error",
+      "shadcn/no-arbitrary-values": "error",
+    },
+  },
+  {
+    files: ["src/design-system/components/**"],
+    plugins: { shadcn },
+    rules: {
+      // Components own their appearance and may use structural values.
+      "shadcn/no-restyle": "off",
+      "shadcn/no-arbitrary-values": "off",
+    },
+  },
+  {
+    files: [
+      // Same groups as scaleGroupExemptions in src/design-system/spacing.ts.
+      "src/features/lab/exhibits/**",
+      "src/features/craft/playgrounds/**",
+    ],
+    plugins: { shadcn },
+    rules: {
+      // Exhibits recreate another product. Playgrounds are essay demos.
+      "shadcn/no-restyle": "off",
+      "shadcn/no-raw-colors": "off",
+      "shadcn/no-arbitrary-values": "off",
+    },
+  },
   {
     files: ["**/*.{js,jsx,ts,tsx}"],
     ignores: [
