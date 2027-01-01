@@ -26,6 +26,7 @@ export const colorGroups = [
     title: "Accent",
     tokens: [
       { name: "primary", className: "bg-primary" },
+      { name: "primary-hover", className: "bg-primary-hover" },
       { name: "link", className: "bg-link" },
       { name: "ring", className: "bg-ring" },
     ],

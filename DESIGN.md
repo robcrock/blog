@@ -9,6 +9,7 @@ colors:
     card: "hsl(0 0% 100%)"
     primary: "hsl(7 57% 50%)"
     primary-foreground: "hsl(0 0% 100%)"
+    primary-hover: "hsl(7 57% 45%)"
     link: "hsl(7 57% 50%)"
     muted: "hsl(0 0% 96%)"
     muted-foreground: "hsl(0 0% 43.5%)"
@@ -20,7 +21,8 @@ colors:
     card: "hsl(0 0% 12%)"
     primary: "hsl(6 80% 48.8%)"
     primary-foreground: "hsl(0 0% 100%)"
-    link: "hsl(6 80% 56.4%)"
+    primary-hover: "hsl(6 80% 45%)"
+    link: "hsl(6 80% 59%)"
     muted: "hsl(0 0% 18%)"
     muted-foreground: "hsl(0 0% 60%)"
     border: "hsl(0 0% 20%)"
@@ -150,9 +152,11 @@ Light is the default theme. The header toggle switches to dark. There is no syst
 
 ## Colors
 
-Ten semantic colors. Light `link` equals light `primary` (`hsl(7 57% 50%)`), so inline links and primary fills share one red. That pair is 4.53:1 on the light page background and 4.73:1 for white `primary-foreground` on `primary`, both WCAG AA for normal text.
+Eleven semantic colors. Light `link` equals light `primary` (`hsl(7 57% 50%)`), so inline links and primary fills share one red. That pair is 4.53:1 on the light page background and 4.73:1 on `card`. White `primary-foreground` on `primary` is 4.73:1. Both clear WCAG AA for normal text.
 
-Dark `primary` lightness is `48.8%` so white `primary-foreground` clears WCAG AA at 4.61:1. Dark `primary` on the dark page background is 3.98:1, which misses AA for text, so dark `link` is lighter (`56.4%`) and clears AA on that background at 4.77:1. Dark `ring` is brighter than dark `primary` (`60%` vs `48.8%`) so focus stays visible on dark surfaces: 5.24:1 on the page background and 4.73:1 on `card`. Dark `primary` on `card` is 3.59:1.
+Default `Button` hover used `primary` at 90% opacity. Composited on the light page that fill lightens, and white label text drops to 4.07:1. No existing token is a darker primary that still reads as the same red, so `primary-hover` is a solid darker fill: light `hsl(7 57% 45%)` keeps white text at 5.62:1, and dark `hsl(6 80% 45%)` keeps white text at 5.28:1. Dark `primary-hover` on `card` stays at 3.13:1, above the 3:1 UI-component floor.
+
+Dark `primary` lightness is `48.8%` so white `primary-foreground` clears WCAG AA at 4.61:1. Dark `primary` on the dark page background is 3.98:1, which misses AA for text, so dark `link` is lighter. At `56.4%` it cleared AA on the page background at 4.77:1 and missed on `card` at 4.30:1. Dark `link` is now `59%`: 5.10:1 on `background` and 4.60:1 on `card`. Dark `ring` is brighter than dark `primary` (`60%` vs `48.8%`) so focus stays visible on dark surfaces: 5.24:1 on the page background and 4.73:1 on `card`. Dark `primary` on `card` is 3.59:1.
 
 The Tailwind v4 preflight default border uses `border` (`--color-border`).
 
@@ -167,10 +171,13 @@ The Tailwind v4 preflight default border uses `border` (`--color-border`).
 - **muted-foreground**: Secondary text.
   - Use: Dates, descriptions, captions, inactive nav.
 - **primary**: Accent fill.
-  - Use: Primary button, hover fills, `Button` and `Card` focus ring.
+  - Use: Primary button rest fill, outline and ghost hover fills, `Button` and `Card` focus ring.
   - Avoid: Inline text and the copy-button icon. Use `link` for text, `primary-foreground` on a primary fill.
-- **primary-foreground**: Text and icons on `primary`.
+- **primary-foreground**: Text and icons on `primary` and `primary-hover`.
   - Use: Default `Button`, hover states on primary fills.
+- **primary-hover**: Darker primary fill for default `Button` hover.
+  - Use: Default `Button` hover. Keep `primary-foreground` on this fill.
+  - Avoid: Rest-state fills and inline text. Use `primary` at rest, `link` for text.
 - **link**: Inline text links.
   - Use: MDX anchors, hover on nav and card titles.
 - **border**: Default stroke.
