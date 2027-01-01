@@ -6,7 +6,13 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 import { generateScaleTs, generateTokensCss } from "./ds-theme";
-import { collectFindings, countBaseline, RULE, validate } from "./ds-validate";
+import {
+  collectFindings,
+  countBaseline,
+  readDesignTokens,
+  RULE,
+  validate,
+} from "./ds-validate";
 
 const repoRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const designMd = readFileSync(path.join(repoRoot, "DESIGN.md"), "utf8");
@@ -309,6 +315,23 @@ describe("ds-validate rules", () => {
     expect(
       spacing.find((finding) => finding.text === "p-5")?.message
     ).toContain("0, 1, 2, 4, 8, 16");
+  });
+
+  it("rejects a key-to-value spacing map", () => {
+    const mapped = designMd.replace(
+      /spacing:\n  unit: 0\.25rem\n  steps: \[0, 1, 2, 4, 8, 16\]/,
+      `spacing:
+  "0": 0px
+  "1": 0.25rem
+  "2": 0.5rem
+  "4": 1rem
+  "8": 2rem
+  "16": 4rem`
+    );
+    expect(mapped).not.toBe(designMd);
+    expect(() => readDesignTokens(mapped)).toThrow(/\{ unit, steps \}/);
+    expect(() => generateTokensCss(mapped)).toThrow(/\{ unit, steps \}/);
+    expect(() => generateScaleTs(mapped)).toThrow(/\{ unit, steps \}/);
   });
 
   it("honors documented spacing exceptions and quotes the reason for a near miss", async () => {

@@ -22,7 +22,12 @@ import {
   isRestyleExempt,
   normalizePath,
 } from "./ds-lint-scope.mjs";
-import { generateScaleTs, generateTokensCss, parseDesignMd } from "./ds-theme";
+import {
+  generateScaleTs,
+  generateTokensCss,
+  parseDesignMd,
+  readSpacingRule,
+} from "./ds-theme";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const defaultRoot = path.join(here, "..");
@@ -51,7 +56,7 @@ export type Baseline = {
   [file: string]: { [rule: string]: { [text: string]: number } };
 };
 
-type Yaml = string | { [key: string]: Yaml };
+type Yaml = string | Yaml[] | { [key: string]: Yaml };
 type ComponentMeta = {
   component: string;
   whenNotToUse: { when: string; why: string; instead: string }[];
@@ -311,20 +316,24 @@ function scaleDriftFinding(): Finding {
 
 export function readDesignTokens(source: string): DesignTokens {
   const doc = parseDesignMd(source);
-  if (typeof doc === "string") {
+  if (typeof doc === "string" || Array.isArray(doc)) {
     throw new Error("DESIGN.md front matter must be a map");
   }
   const colors: ColorRole[] = [];
   const colorRoles = new Set<string>();
   const deprecated = new Set<string>();
   const why = new Map<string, string>();
-  if (doc.colors && typeof doc.colors !== "string") {
+  if (doc.colors && typeof doc.colors !== "string" && !Array.isArray(doc.colors)) {
     collectColors(doc.colors, colors, colorRoles, deprecated, "shared");
   }
   const typeRoles = new Set<string>();
   const typeRoleNames: string[] = [];
   const fontWeights: string[] = [];
-  if (doc.typography && typeof doc.typography !== "string") {
+  if (
+    doc.typography &&
+    typeof doc.typography !== "string" &&
+    !Array.isArray(doc.typography)
+  ) {
     for (const [key, value] of Object.entries(doc.typography)) {
       typeRoles.add(key);
       if (key.startsWith("weight-")) {
@@ -337,10 +346,7 @@ export function readDesignTokens(source: string): DesignTokens {
       if (isDeprecated(value)) deprecated.add(key);
     }
   }
-  const spacingSteps =
-    doc.spacing && typeof doc.spacing !== "string"
-      ? Object.keys(doc.spacing)
-      : [];
+  const spacingSteps = readSpacingRule(doc).steps.map(String);
   const spacingExceptions = readSpacingExceptions(doc["spacing-exceptions"]);
   collectWhy(source, why);
   return {
@@ -357,9 +363,9 @@ export function readDesignTokens(source: string): DesignTokens {
 }
 
 function readSpacingExceptions(node: Yaml | undefined): SpacingException[] {
-  if (!node || typeof node === "string") return [];
+  if (!node || typeof node === "string" || Array.isArray(node)) return [];
   return Object.values(node).flatMap((entry) => {
-    if (!entry || typeof entry === "string") return [];
+    if (!entry || typeof entry === "string" || Array.isArray(entry)) return [];
     const className = entry.className;
     const where = entry.where;
     const reason = entry.reason;
@@ -382,14 +388,18 @@ function collectColors(
   theme: ColorRole["theme"]
 ): void {
   for (const [key, value] of Object.entries(node)) {
-    if ((key === "light" || key === "dark") && typeof value !== "string") {
+    if (
+      (key === "light" || key === "dark") &&
+      typeof value !== "string" &&
+      !Array.isArray(value)
+    ) {
       collectColors(value, colors, colorRoles, deprecated, key);
       continue;
     }
     const raw =
       typeof value === "string"
         ? value
-        : typeof value.value === "string"
+        : !Array.isArray(value) && typeof value.value === "string"
           ? value.value
           : null;
     if (!raw) continue;
@@ -401,6 +411,7 @@ function collectColors(
 
 function isDeprecated(value: Yaml): boolean {
   if (typeof value === "string") return /\bdeprecated\b/i.test(value);
+  if (Array.isArray(value)) return false;
   if (value.deprecated === "true" || value.deprecated === "yes") return true;
   return Object.values(value).some(
     (entry) => typeof entry === "string" && /\bdeprecated\b/i.test(entry)

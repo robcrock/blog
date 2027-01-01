@@ -85,12 +85,8 @@ rounded:
   md: calc(0.25rem - 2px)
   lg: 0.25rem
 spacing:
-  "0": 0px
-  "1": 0.25rem
-  "2": 0.5rem
-  "4": 1rem
-  "8": 2rem
-  "16": 4rem
+  unit: 0.25rem
+  steps: [0, 1, 2, 4, 8, 16]
 spacing-exceptions:
   hero:
     className: md:pt-44
@@ -135,7 +131,7 @@ motion:
 
 Calm personal site: writing, craft essays, and a lab. Light and dark. Neutrals plus one red.
 
-`src/design-system/tokens.css` is the only theme file. `scripts/ds-theme.ts` writes it from this document, and writes `src/design-system/scale.ts` from the spacing steps, type roles, weights, and documented exceptions. Playground colors stay in `src/features/craft/playground-tokens.css`. Lab exhibits keep the colors of the product they recreate.
+`src/design-system/tokens.css` is the only theme file. `scripts/ds-theme.ts` writes it from this document, and writes `src/design-system/scale.ts` from the spacing unit and steps, type roles, weights, and documented exceptions. Playground colors stay in `src/features/craft/playground-tokens.css`. Lab exhibits keep the colors of the product they recreate.
 
 Light is the default theme. The header toggle switches to dark. There is no system-setting follow: `ThemeProvider` sets `defaultTheme` to `light` and `enableSystem` to false.
 
@@ -194,14 +190,9 @@ Uppercase mono labels pick up `0.05em` tracking from `.font-mono.uppercase`. Tag
 
 ## Layout
 
-Padding, margin, gap, and space use `0` (reset) plus `1 2 4 8 16`. Width, height, size, inset, and content widths stay off that list. `pnpm ds:validate` reads those steps, the type roles, the weights, and the documented exceptions from this document.
+Padding, margin, gap, and space use `0` (reset) plus `1 2 4 8 16`. Each spacing value is its step times the 4px unit; the steps double. Width, height, size, inset, and content widths stay off that list. `pnpm ds:validate` reads those steps, the type roles, the weights, and the documented exceptions from this document.
 
-Documented spacing exceptions, with the reason each value stays:
-
-- `md:pt-44` (home hero): Places the name in the right column against the dot grid. Step 16 would pull the name up by 112px.
-- `pr-9` (header social row): Reserves the 36px width of the overlay theme button (`size="icon"` is 36×36). Step 8 would collide; step 16 would open a larger gap.
-- `scroll-mt-28` (design-system sections): Clears the fixed header (84px from `md`) with room for the section heading. The outline activation line uses the same 112px offset.
-- `scroll-mt-20` (home sections): Clears the fixed header on small screens (70px). Step 16 is 64px and would hide the section heading under the header.
+Documented spacing exceptions and the reason each value stays live in the `spacing-exceptions` frontmatter.
 
 Lab exhibits (`src/features/lab/exhibits/`) and craft playgrounds (`src/features/craft/playgrounds/`) keep their recreated classes as groups.
 
