@@ -58,3 +58,15 @@ export const Components = meta.story({
     );
   },
 });
+
+export const Patterns = meta.story({
+  beforeEach: () => {
+    mocked(usePathname).mockReturnValue("/design-system/patterns");
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("link", { name: "Article" })).toHaveAttribute(
+      "href",
+      "#content"
+    );
+  },
+});

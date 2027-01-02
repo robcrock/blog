@@ -62,3 +62,12 @@ export const Components = meta.story({
     await expectCurrent(canvas, "Components");
   },
 });
+
+export const Patterns = meta.story({
+  beforeEach: () => {
+    mocked(usePathname).mockReturnValue("/design-system/patterns");
+  },
+  play: async ({ canvas }) => {
+    await expectCurrent(canvas, "Patterns");
+  },
+});

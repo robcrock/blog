@@ -81,7 +81,7 @@ it("imports the real Button, Card, and AspectRatio", () => {
   expect(components).not.toMatch(/<button[\s>]/);
 });
 
-it("does not keep a Together section or Patterns page", () => {
+it("does not keep a Together section", () => {
   expect(
     designSystemPage("/design-system").sections.map((section) => section.id)
   ).not.toContain("together");
@@ -89,7 +89,18 @@ it("does not keep a Together section or Patterns page", () => {
     "Kitchen sink",
     "Foundations",
     "Components",
+    "Patterns",
   ]);
   expect(readdirSync(here)).not.toContain("kitchen-together.tsx");
-  expect(readdirSync(here)).not.toContain("content.tsx");
+});
+
+it("keeps Patterns samples self-describing", () => {
+  const source = readFileSync(path.join(here, "content-view.tsx"), "utf8");
+  expect(source).toContain("Heading level 2");
+  expect(source).toContain("Body paragraph with a");
+  expect(source).toContain("List item");
+  expect(source).not.toContain("A custom utility");
+  expect(source).not.toContain("Drop the plugin");
+  expect(source).not.toContain("The scrollbar stays hidden");
+  expect(source).not.toContain("/posts/hiding-scrollbars-in-tailwind");
 });

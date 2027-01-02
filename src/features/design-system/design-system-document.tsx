@@ -1,5 +1,7 @@
 import type { ComponentType, ReactNode } from "react";
 
+import { Content } from "@/features/design-system/content";
+
 import { ButtonSpecimen } from "./button-specimen";
 import { CardSpecimen } from "./card-specimen";
 import {
@@ -29,13 +31,17 @@ const specimens = {
   motion: Motion,
   button: ButtonSpecimen,
   card: CardSpecimen,
+  content: Content,
   color: KitchenColor,
   type: KitchenType,
   shape: KitchenShape,
   "motion-pairs": KitchenMotion,
   icons: KitchenIcons,
   "components-grid": KitchenComponents,
-} as const satisfies Record<DesignSystemSectionId, ComponentType>;
+} as const satisfies Record<
+  DesignSystemSectionId,
+  ComponentType | (() => Promise<ReactNode>)
+>;
 
 const sectionHeadingClass = "text-subheading font-medium";
 

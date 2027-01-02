@@ -44,6 +44,14 @@ export const designSystemPages = [
       { id: "card", title: "Card" },
     ],
   },
+  {
+    title: "Patterns",
+    heading: "Patterns",
+    documentTitle: "Patterns · Design system",
+    path: "/design-system/patterns",
+    description: "MDX element styles that render posts and craft essays.",
+    sections: [{ id: "content", title: "Article" }],
+  },
 ] as const;
 
 export type DesignSystemPage = (typeof designSystemPages)[number];

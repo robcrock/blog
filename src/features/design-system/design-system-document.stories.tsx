@@ -2,7 +2,7 @@ import { expect } from "storybook/test";
 
 import preview from "../../../.storybook/preview";
 
-// next/link reads process.env while the module loads.
+// The MDX map imports next/image, which reads process.env while the module loads.
 if (typeof globalThis.process === "undefined") {
   globalThis.process = { env: {} } as never;
 }
@@ -67,6 +67,24 @@ export const Foundations = meta.story({
     }
     await expect(
       canvas.getByRole("heading", { level: 3, name: "Family" })
+    ).toBeVisible();
+  },
+});
+
+export const Patterns = meta.story({
+  render: () => <DesignSystemDocument path="/design-system/patterns" />,
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole("heading", { level: 1, name: "Patterns" })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("heading", { level: 2, name: "Article" })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("heading", { level: 2, name: "Heading level 2" })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("heading", { level: 3, name: "Heading level 3" })
     ).toBeVisible();
   },
 });

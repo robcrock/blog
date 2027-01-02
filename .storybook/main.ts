@@ -24,6 +24,13 @@ export default defineMain({
       resolve: {
         alias: [
           {
+            find: "@/features/design-system/content",
+            replacement: path.resolve(
+              __dirname,
+              "../src/features/design-system/content.client.tsx"
+            ),
+          },
+          {
             find: "@",
             replacement: path.resolve(__dirname, "../src"),
           },
