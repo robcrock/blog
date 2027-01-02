@@ -11,7 +11,7 @@ export const siteFooterMeta = {
   ],
   aliases: ["footer", "site chrome"],
   replaces: [],
-  example: "<SiteFooter />",
+  example: "<SiteFooter links={SOCIAL_LINKS} />",
   allowedClasses: [],
   allowedStyles: [],
 } satisfies ComponentMeta;

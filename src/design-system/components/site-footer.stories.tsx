@@ -1,6 +1,7 @@
 import { expect } from "storybook/test";
 
 import preview from "../../../.storybook/preview";
+import type { SocialLink } from "../../social-icons";
 
 if (typeof globalThis.process === "undefined") {
   globalThis.process = { env: {} } as never;
@@ -8,10 +9,17 @@ if (typeof globalThis.process === "undefined") {
 
 const { SiteFooter } = await import("./site-footer");
 
+const placeholderLinks: SocialLink[] = [
+  { label: "Link", href: "#", icon: "GitHub" },
+];
+
 const meta = preview.meta({
   component: SiteFooter,
   parameters: {
     layout: "fullscreen",
+  },
+  args: {
+    links: placeholderLinks,
   },
 });
 

@@ -11,7 +11,7 @@ import "dialkit/styles.css";
 
 import { SiteFooter } from "@/design-system/components/site-footer";
 import { SiteHeader } from "@/design-system/components/site-header";
-import { SITE_URL } from "@/shared/lib/constants";
+import { SITE_URL, SOCIAL_LINKS } from "@/shared/lib/constants";
 import { rssAlternateTypes } from "@/shared/lib/page-alternates";
 import { ThemeProvider } from "@/shared/theme/theme-provider";
 import { Toaster } from "sonner";
@@ -100,9 +100,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </head>
         <body className="container px-4 mx-auto max-w-6xl">
           <ThemeProvider>
-            <SiteHeader />
+            <SiteHeader links={SOCIAL_LINKS} />
             <main className="relative z-10">{children}</main>
-            <SiteFooter />
+            <SiteFooter links={SOCIAL_LINKS} />
             <Toaster />
             <Analytics />
           </ThemeProvider>

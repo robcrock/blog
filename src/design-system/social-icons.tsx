@@ -1,13 +1,18 @@
 import React from "react";
 
-import { SOCIAL_LINKS } from "@/design-system/social-links";
 import { SiGithub, SiX } from "@icons-pack/react-simple-icons";
 import { LucideLinkedin, Mail } from "lucide-react";
 
-type IconName = (typeof SOCIAL_LINKS)[number]["icon"];
+export type SocialIconName = "LinkedIn" | "GitHub" | "X" | "Email";
+
+export type SocialLink = {
+  label: string;
+  href: string;
+  icon: SocialIconName;
+};
 
 interface RenderIconProps {
-  iconName: IconName;
+  iconName: SocialIconName;
   size?: number;
 }
 

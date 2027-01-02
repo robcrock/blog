@@ -19,6 +19,17 @@ export const NAVIGATION_ITEMS = [
   POSTS_NAV_ITEM,
 ] as const;
 
+export const SOCIAL_LINKS = [
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/robertcrocker/",
+    icon: "LinkedIn",
+  },
+  { label: "GitHub", href: "https://github.com/robcrock", icon: "GitHub" },
+  { label: "X", href: "https://x.com/robcrock", icon: "X" },
+  { label: "Email", href: "mailto:robert@robcrock.com", icon: "Email" },
+] as const;
+
 export interface Project {
   title: string;
   description: string;

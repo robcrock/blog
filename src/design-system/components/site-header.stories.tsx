@@ -1,6 +1,7 @@
 import { expect } from "storybook/test";
 
 import preview from "../../../.storybook/preview";
+import type { SocialLink } from "../../social-icons";
 
 if (typeof globalThis.process === "undefined") {
   globalThis.process = { env: {} } as never;
@@ -8,10 +9,17 @@ if (typeof globalThis.process === "undefined") {
 
 const { SiteHeader } = await import("./site-header");
 
+const placeholderLinks: SocialLink[] = [
+  { label: "Link", href: "#", icon: "GitHub" },
+];
+
 const meta = preview.meta({
   component: SiteHeader,
   parameters: {
     layout: "fullscreen",
+  },
+  args: {
+    links: placeholderLinks,
   },
 });
 
@@ -27,11 +35,5 @@ export const Visible = meta.story({
     await expect(
       canvas.getByRole("button", { name: "Toggle theme" })
     ).toBeVisible();
-  },
-});
-
-export const Specimen = meta.story({
-  args: {
-    placement: "static",
   },
 });

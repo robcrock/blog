@@ -1,6 +1,6 @@
 import { Button } from "@/design-system/components/button";
 import { renderSocialIcon } from "@/design-system/social-icons";
-import { SOCIAL_LINKS } from "@/design-system/social-links";
+import { SOCIAL_LINKS } from "@/shared/lib/constants";
 import Link from "next/link";
 
 import InteractiveDotGrid from "../components/interactive-dot-grid";

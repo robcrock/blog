@@ -1,10 +1,13 @@
-import { Button } from "@/design-system/components/button";
-import { Divider } from "@/design-system/components/divider";
-import { renderSocialIcon } from "@/design-system/social-icons";
-import { SOCIAL_LINKS } from "@/design-system/social-links";
 import Link from "next/link";
 
-export function SiteFooter() {
+import { Button } from "@/design-system/components/button";
+import { Divider } from "@/design-system/components/divider";
+import {
+  renderSocialIcon,
+  type SocialLink,
+} from "@/design-system/social-icons";
+
+export function SiteFooter({ links }: { links: readonly SocialLink[] }) {
   return (
     <>
       <Divider />
@@ -17,7 +20,7 @@ export function SiteFooter() {
             Design system
           </Link>
           <div className="flex items-center">
-            {SOCIAL_LINKS.map(({ href, icon }) => (
+            {links.map(({ href, icon }) => (
               <Button
                 key={href}
                 variant="ghost"

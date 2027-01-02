@@ -8,12 +8,12 @@ React components the Next.js app imports. Storybook-only files are not in this l
 
 ## Chrome
 
-- SiteHeader: fixed site header with the logo, social icon buttons, and `ThemeToggle`. `@/design-system/components/site-header`
-- SiteFooter: a Design system link and social icon buttons under a `Divider`. `@/design-system/components/site-footer`
+- SiteHeader: fixed site header with the logo, social icon buttons from `links`, and `ThemeToggle`. `@/design-system/components/site-header`
+- SiteFooter: a Design system link and social icon buttons from `links`, under a `Divider`. `@/design-system/components/site-footer`
 - Logo: the header mark. Use this for the site mark. `@/design-system/components/logo`
 - ThemeProvider: `next-themes` with `attribute="class"`, `defaultTheme="light"`, and `enableSystem={false}`. Mounted in `src/app/layout.tsx`. `@/shared/theme/theme-provider`
 - ThemeToggle: the only theme toggle. Its accessible name is `Toggle theme`. `@/design-system/components/theme-toggle`
-- renderSocialIcon: the LinkedIn, GitHub, X, and email icons for `SOCIAL_LINKS`. Use this for those four icons. `@/design-system/social-icons`
+- renderSocialIcon: the LinkedIn, GitHub, X, and email glyphs. Use this for those four icons. `@/design-system/social-icons`
 
 ## Actions
 

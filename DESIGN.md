@@ -244,10 +244,10 @@ Container is `mx-auto max-w-7xl`. Call sites may add the narrower design-system 
 
 ThemeToggle is the only theme control. Its accessible name is `Toggle theme`.
 
-SiteHeader is the fixed site chrome: Logo, the site name, social icon buttons, and ThemeToggle. The design-system specimen uses `placement="static"` so the bar stays in the page flow. The live site uses the default fixed placement.
+SiteHeader is the fixed site chrome: Logo, the site name, social icon buttons, and ThemeToggle. Call sites pass `links`. The design-system specimen renders SiteHeader inside a relatively positioned, overflow-clipped frame.
 
-SiteFooter is the site-wide footer under a Divider: a Design system link and social icon buttons.
+SiteFooter is the site-wide footer under a Divider: a Design system link and social icon buttons. Call sites pass `links`.
 
-Social icon buttons read `SOCIAL_LINKS` and `renderSocialIcon` from `src/design-system/`.
+`SOCIAL_LINKS` lives in `src/shared/lib/constants.ts`. `renderSocialIcon` lives in `src/design-system/social-icons.tsx` and draws the LinkedIn, GitHub, X, and email glyphs.
 
 `ThemeProvider` uses `attribute="class"` and is mounted in `src/app/layout.tsx`.

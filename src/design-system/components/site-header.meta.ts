@@ -11,7 +11,7 @@ export const siteHeaderMeta = {
   ],
   aliases: ["header", "site chrome"],
   replaces: [],
-  example: "<SiteHeader />",
+  example: "<SiteHeader links={SOCIAL_LINKS} />",
   allowedClasses: [],
   allowedStyles: [],
 } satisfies ComponentMeta;

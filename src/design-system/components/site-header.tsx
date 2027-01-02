@@ -2,32 +2,26 @@
 
 import { useEffect, useState, type MouseEvent } from "react";
 
-import { Button } from "@/design-system/components/button";
-import { Logo } from "@/design-system/components/logo";
-import { ThemeToggle } from "@/design-system/components/theme-toggle";
-import { renderSocialIcon } from "@/design-system/social-icons";
-import { SOCIAL_LINKS } from "@/design-system/social-links";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-/**
- * Site chrome. `placement="static"` is only for the design-system specimen,
- * so the fixed bar does not cover the docs page. The live site uses the default.
- */
-export function SiteHeader({
-  placement = "fixed",
-}: {
-  placement?: "fixed" | "static";
-}) {
+import { Button } from "@/design-system/components/button";
+import { Logo } from "@/design-system/components/logo";
+import { ThemeToggle } from "@/design-system/components/theme-toggle";
+import {
+  renderSocialIcon,
+  type SocialLink,
+} from "@/design-system/social-icons";
+
+export function SiteHeader({ links }: { links: readonly SocialLink[] }) {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const isFixed = placement === "fixed";
 
   const [heroInView, setHeroInView] = useState(true);
 
   useEffect(() => {
-    if (!isHome || !isFixed) return;
+    if (!isHome) return;
     const hero = document.getElementById("hero-section");
     if (!hero) return;
     const observer = new IntersectionObserver(
@@ -36,9 +30,9 @@ export function SiteHeader({
     );
     observer.observe(hero);
     return () => observer.disconnect();
-  }, [isHome, isFixed]);
+  }, [isHome]);
 
-  const headerVisible = !isFixed || !isHome || !heroInView;
+  const headerVisible = !isHome || !heroInView;
 
   const handleLogoClick = (e: MouseEvent<HTMLAnchorElement>) => {
     if (isHome) {
@@ -60,11 +54,7 @@ export function SiteHeader({
           pointerEvents: headerVisible ? "auto" : "none",
         }}
         // @ts-expect-error - Framer Motion 11 + React 19 type compatibility issue
-        className={
-          isFixed
-            ? "bg-background/95 fixed top-0 right-0 left-0 z-100 backdrop-blur-xs"
-            : "bg-background/95 relative backdrop-blur-xs"
-        }
+        className="bg-background/95 fixed top-0 right-0 left-0 z-100 backdrop-blur-xs"
       >
         <div className="relative container mx-auto flex max-w-6xl flex-col items-center px-4 py-2 md:flex-row">
           <div className="-ml-2 flex w-full items-center gap-1 md:w-auto md:gap-4">
@@ -91,7 +81,7 @@ export function SiteHeader({
 
           <div className="relative z-101 flex w-full items-center md:order-3 md:ml-auto md:w-auto">
             <div className="hidden items-center pr-9 md:flex">
-              {SOCIAL_LINKS.map(({ href, icon }) => (
+              {links.map(({ href, icon }) => (
                 <Button
                   key={href}
                   variant="ghost"
@@ -105,22 +95,14 @@ export function SiteHeader({
           </div>
         </div>
       </motion.header>
-      <div
-        className={
-          isFixed
-            ? "pointer-events-none fixed inset-x-0 top-0 z-101"
-            : "pointer-events-none relative"
-        }
-      >
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-101">
         <div className="container mx-auto flex h-17.5 max-w-6xl items-center justify-end px-4 py-2 md:h-21">
           <div className="pointer-events-auto">
             <ThemeToggle />
           </div>
         </div>
       </div>
-      {isFixed && !isHome && (
-        <div className="h-17.5 md:h-21" aria-hidden="true" />
-      )}
+      {!isHome && <div className="h-17.5 md:h-21" aria-hidden="true" />}
     </>
   );
 }
