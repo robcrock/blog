@@ -22,8 +22,8 @@ export const About = meta.story({
       "#color"
     );
     await expect(
-      canvas.getByRole("link", { name: "Together" })
-    ).toHaveAttribute("href", "#together");
+      canvas.getByRole("link", { name: "Components" })
+    ).toHaveAttribute("href", "#components-grid");
   },
 });
 
@@ -55,18 +55,6 @@ export const Components = meta.story({
     await expect(canvas.getByRole("link", { name: "Card" })).toHaveAttribute(
       "href",
       "#card"
-    );
-  },
-});
-
-export const Patterns = meta.story({
-  beforeEach: () => {
-    mocked(usePathname).mockReturnValue("/design-system/patterns");
-  },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole("link", { name: "Article" })).toHaveAttribute(
-      "href",
-      "#content"
     );
   },
 });

@@ -18,14 +18,14 @@ const meta = preview.meta({
 export const Default = meta.story({
   play: async ({ canvas }) => {
     await expect(canvas.getByText("Button variants")).toBeVisible();
-    await expect(canvas.getByText("Card hover")).toBeVisible();
+    await expect(canvas.getByText("Card interactive")).toBeVisible();
     await expect(canvas.getByText("AspectRatio")).toBeVisible();
     await expect(canvas.getByRole("link", { name: "GitHub" })).toBeVisible();
     await expect(
-      canvas.getByRole("button", { name: "Toggle theme" })
+      canvas.getByRole("button", { name: "Outline" })
     ).toBeVisible();
     const disabled = canvas
-      .getAllByRole("button", { name: "See all" })
+      .getAllByRole("button", { name: "Button" })
       .find((button) => button.matches(":disabled"));
     await expect(disabled).toBeDisabled();
   },

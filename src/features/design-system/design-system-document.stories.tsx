@@ -2,7 +2,7 @@ import { expect } from "storybook/test";
 
 import preview from "../../../.storybook/preview";
 
-// The MDX map imports next/image, which reads process.env while the module loads.
+// next/link reads process.env while the module loads.
 if (typeof globalThis.process === "undefined") {
   globalThis.process = { env: {} } as never;
 }
@@ -37,16 +37,13 @@ export const About = meta.story({
       "Motion",
       "Icons",
       "Components",
-      "Together",
     ]) {
       await expect(
         canvas.getByRole("heading", { level: 2, name })
       ).toBeVisible();
     }
-    await expect(
-      canvas.getAllByText("Hiding Scrollbars in Tailwind")[0]
-    ).toBeVisible();
-    await expect(canvas.getAllByText("Interactive Dot Grid")[0]).toBeVisible();
+    await expect(canvas.getAllByText("Card title")[0]).toBeVisible();
+    await expect(canvas.queryByRole("heading", { name: "Together" })).toBeNull();
   },
 });
 
@@ -88,24 +85,6 @@ export const Components = meta.story({
     ).toBeVisible();
     await expect(
       canvas.getByRole("heading", { level: 3, name: "Variant" })
-    ).toBeVisible();
-  },
-});
-
-export const Patterns = meta.story({
-  render: () => <DesignSystemDocument path="/design-system/patterns" />,
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole("heading", { level: 1, name: "Patterns" })
-    ).toBeVisible();
-    await expect(
-      canvas.getByRole("heading", { level: 2, name: "Article" })
-    ).toBeVisible();
-    await expect(
-      canvas.getByRole("heading", { level: 2, name: "A custom utility" })
-    ).toBeVisible();
-    await expect(
-      canvas.getByRole("heading", { level: 3, name: "Why it matters" })
     ).toBeVisible();
   },
 });

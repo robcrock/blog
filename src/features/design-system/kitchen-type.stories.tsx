@@ -12,11 +12,8 @@ const meta = preview.meta({
 
 export const Default = meta.story({
   play: async ({ canvas }) => {
-    await expect(canvas.getByText(/Robert/)).toBeVisible();
-    await expect(canvas.getByText(/Crocker/)).toBeVisible();
-    await expect(
-      canvas.getByText("Hiding Scrollbars in Tailwind")
-    ).toBeVisible();
+    await expect(canvas.getByText("Display")).toBeVisible();
+    await expect(canvas.getByText("Title")).toBeVisible();
     await expect(canvas.getByText("Geist")).toBeVisible();
   },
 });

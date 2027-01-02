@@ -11,7 +11,7 @@ export const cardMeta = {
   ],
   aliases: ["craft card", "project card"],
   replaces: [],
-  example: `<Card interaction="hover">`,
+  example: `<Card interaction="interactive">`,
   allowedClasses: ["w-full"],
   allowedStyles: [],
 } satisfies ComponentMeta;

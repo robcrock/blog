@@ -1,9 +1,4 @@
 {
-  "src/design-system/components/card.stories.tsx": {
-    "shadcn/no-raw-colors": {
-      "count": 6
-    }
-  },
   "src/features/craft/pages/craft-detail-page.tsx": {
     "shadcn/no-arbitrary-values": {
       "count": 1

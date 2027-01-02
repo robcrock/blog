@@ -14,6 +14,6 @@ export const Default = meta.story({
   play: async ({ canvas }) => {
     await expect(canvas.getByText("rounded-sm")).toBeVisible();
     await expect(canvas.getByText("shadow-subtle")).toBeVisible();
-    await expect(canvas.getByText("Interactive Dot Grid")).toBeVisible();
+    await expect(canvas.getByText("Card title")).toBeVisible();
   },
 });

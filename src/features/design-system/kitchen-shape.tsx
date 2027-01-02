@@ -79,7 +79,7 @@ function NestedShape() {
 
   return (
     <div className="bg-background border-border border p-4">
-      <CellLabel>nested as in product</CellLabel>
+      <CellLabel>nested radius</CellLabel>
       <div
         ref={canvasRef}
         className="border-border bg-card mt-4 overflow-hidden rounded-sm border"
@@ -87,21 +87,19 @@ function NestedShape() {
         <div className="bg-muted h-16" />
       </div>
       {canvas ? (
-        <MeasuredLine>lab canvas {canvas.borderRadius}</MeasuredLine>
+        <MeasuredLine>rounded-sm {canvas.borderRadius}</MeasuredLine>
       ) : (
         <MeasuredLine> </MeasuredLine>
       )}
       <div className="mt-4">
         <Card className="w-full">
           <div className="p-4">
-            <p className="text-body font-bold">
-              {kitchenCopy.crafts.interactiveDotGrid.title}
-            </p>
+            <p className="text-body font-bold">{kitchenCopy.cardTitle}</p>
             <span
               ref={tagRef}
               className="bg-muted text-label text-muted-foreground mt-2 inline-flex rounded-full px-2 py-1 font-medium"
             >
-              Cursor Interaction
+              {kitchenCopy.tag}
             </span>
             {tag ? (
               <MeasuredLine>tag {tag.borderRadius}</MeasuredLine>

@@ -17,20 +17,14 @@ import {
 } from "./kitchen-measure";
 
 const sentences = {
-  display: (
-    <>
-      Robert
-      <br />
-      Crocker
-    </>
-  ),
-  title: kitchenCopy.hidingScrollbars.title,
-  heading: kitchenCopy.frontendMentor.title,
-  subheading: kitchenCopy.hidingScrollbars.heading,
-  lead: kitchenCopy.postsLead,
-  body: kitchenCopy.bio,
-  ui: kitchenCopy.hidingScrollbars.description,
-  label: kitchenCopy.hidingScrollbars.topic,
+  display: kitchenCopy.type.display,
+  title: kitchenCopy.type.title,
+  heading: kitchenCopy.type.heading,
+  subheading: kitchenCopy.type.subheading,
+  lead: kitchenCopy.type.lead,
+  body: kitchenCopy.type.body,
+  ui: kitchenCopy.type.ui,
+  label: kitchenCopy.type.label,
 } as const;
 
 const weights = {

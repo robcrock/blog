@@ -24,7 +24,7 @@ export const buttonUsage = [
 ] as const;
 
 export const cardUsage = [
-  "Use hover for a craft card and hoverShadow for a project card.",
+  "Use interactive when the card is a link or otherwise responds to hover and keyboard focus.",
   "Don't use a card for a post row or for the project image.",
   "Focus shows as a primary ring when the link inside the card is focused.",
 ] as const;

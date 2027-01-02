@@ -169,4 +169,4 @@ export const buttonSizeNames = [
   "icon-lg",
 ] as const;
 
-export const cardInteractions = ["none", "hover", "hoverShadow"] as const;
+export const cardInteractions = ["none", "interactive"] as const;
