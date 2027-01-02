@@ -86,16 +86,16 @@ export function KitchenMotion() {
           variant="outline"
           onClick={playHover}
         >
-          {kitchenCopy.seeAll}
+          {kitchenCopy.replay}
         </Button>
       </MotionTile>
 
       <MotionTile
-        name="Card hoverShadow"
+        name="Card interactive"
         targetRef={quartRef}
         revision={quartPlay}
       >
-        <Card interaction="hoverShadow" className="w-full">
+        <Card interaction="interactive" className="w-full">
           <div
             ref={quartRef}
             className={cn(
@@ -103,9 +103,7 @@ export function KitchenMotion() {
               quartOn && "translate-x-4"
             )}
           >
-            <p className="text-body font-bold">
-              {kitchenCopy.crafts.transformExplorer.title}
-            </p>
+            <p className="text-body font-bold">{kitchenCopy.cardTitle}</p>
           </div>
         </Card>
         <Button
@@ -114,7 +112,7 @@ export function KitchenMotion() {
           className="mt-2"
           onClick={playQuart}
         >
-          {kitchenCopy.seeAll}
+          {kitchenCopy.replay}
         </Button>
       </MotionTile>
 
@@ -127,7 +125,7 @@ export function KitchenMotion() {
             fadeOn && "animate-fade-in-up"
           )}
         >
-          <p className="text-body">{kitchenCopy.hidingScrollbars.title}</p>
+          <p className="text-body">{kitchenCopy.cardTitle}</p>
         </div>
         <Button
           type="button"
@@ -135,7 +133,7 @@ export function KitchenMotion() {
           className="mt-2"
           onClick={playFade}
         >
-          {kitchenCopy.seeAll}
+          {kitchenCopy.replay}
         </Button>
       </MotionTile>
     </div>

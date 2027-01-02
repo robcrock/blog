@@ -27,19 +27,19 @@ const textJobs = [
   {
     name: "foreground",
     className: "text-foreground",
-    sentence: kitchenCopy.hidingScrollbars.title,
+    sentence: kitchenCopy.color.foreground,
     surfaces: ["background", "card", "muted"] as const,
   },
   {
     name: "muted-foreground",
     className: "text-muted-foreground",
-    sentence: kitchenCopy.hidingScrollbars.description,
+    sentence: kitchenCopy.color.muted,
     surfaces: ["background", "card", "muted"] as const,
   },
   {
     name: "link",
     className: "text-link",
-    sentence: kitchenCopy.postsLead,
+    sentence: kitchenCopy.color.link,
     surfaces: ["background", "card"] as const,
   },
 ] as const;
@@ -134,16 +134,14 @@ function NestedSurfaces() {
   return (
     <div className="bg-background border-border border p-4">
       <CellLabel>background</CellLabel>
-      <p className="text-body text-foreground mt-2">{kitchenCopy.tagline}</p>
+      <p className="text-body text-foreground mt-2">{kitchenCopy.color.nested}</p>
       <div className="bg-card border-border mt-4 border p-4">
         <CellLabel>card</CellLabel>
-        <p className="text-body text-foreground mt-2">
-          {kitchenCopy.crafts.interactiveDotGrid.title}
-        </p>
+        <p className="text-body text-foreground mt-2">{kitchenCopy.cardTitle}</p>
         <div className="bg-muted mt-4 p-4">
           <CellLabel>muted</CellLabel>
           <p className="text-ui text-muted-foreground mt-2">
-            {kitchenCopy.crafts.interactiveDotGrid.description}
+            {kitchenCopy.supportingText}
           </p>
         </div>
       </div>
@@ -210,31 +208,31 @@ export function KitchenColor() {
         <ContrastSample
           surfaceClass="bg-background"
           textClass="text-primary"
-          sentence={kitchenCopy.tagline}
+          sentence={kitchenCopy.color.primary}
           label="primary as text on background"
         />
         <ContrastSample
           surfaceClass="bg-card"
           textClass="text-primary"
-          sentence={kitchenCopy.crafts.proximityReveal.title}
+          sentence={kitchenCopy.color.primary}
           label="primary as text on card"
         />
         <FillSample
           className="bg-primary"
           textClass="text-primary-foreground"
-          sentence={kitchenCopy.seeAll}
+          sentence={kitchenCopy.color.fill}
           label="primary-foreground on primary fill"
         />
         <FillSample
           className="bg-link"
           textClass="text-primary-foreground"
-          sentence={kitchenCopy.hidingScrollbars.title}
+          sentence={kitchenCopy.color.fill}
           label="primary-foreground on link fill"
         />
         <FillSample
           className="bg-background"
           textClass="text-link"
-          sentence={kitchenCopy.hidingScrollbars.title}
+          sentence={kitchenCopy.color.link}
           label="link as text on background"
         />
       </div>

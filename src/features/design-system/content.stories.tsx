@@ -19,25 +19,29 @@ const meta = preview.meta({
 export const Default = meta.story({
   play: async ({ canvas, userEvent }) => {
     await expect(
-      canvas.getByRole("heading", { level: 2, name: "A custom utility" })
+      canvas.getByRole("heading", { level: 1, name: "Heading level 1" })
     ).toBeVisible();
     await expect(
-      canvas.getByRole("heading", { level: 3, name: "Why it matters" })
+      canvas.getByRole("heading", { level: 2, name: "Heading level 2" })
     ).toBeVisible();
     await expect(
-      canvas.getByRole("link", { name: "the full note" })
-    ).toHaveAttribute("href", "/posts/hiding-scrollbars-in-tailwind");
-    await expect(canvas.getByText("strong")).toBeVisible();
+      canvas.getByRole("heading", { level: 3, name: "Heading level 3" })
+    ).toBeVisible();
+    await expect(canvas.getByRole("link", { name: "link" })).toHaveAttribute(
+      "href",
+      "#content"
+    );
+    await expect(canvas.getByText("strong text")).toBeVisible();
     await expect(canvas.getByText("emphasis.")).toBeVisible();
     await expect(canvas.getAllByRole("list")).toHaveLength(2);
-    await expect(
-      canvas.getByText("The default scrollbar fights the layout.")
-    ).toBeVisible();
-    await expect(canvas.getByText("globals.css")).toBeVisible();
+    await expect(canvas.getByText("List item")).toBeVisible();
+    await expect(canvas.getByText("Blockquote")).toBeVisible();
+    await expect(canvas.getByText("inline code")).toBeVisible();
+    await expect(canvas.getByRole("img", { name: "Article image" })).toBeVisible();
 
     const copy = canvas.getByRole("button", { name: "Copy code" });
     const source = copy.parentElement?.querySelector("pre")?.textContent ?? "";
-    await expect(source).toContain("export function greet");
+    await expect(source).toContain("export function example");
 
     let copied = "";
     Object.defineProperty(navigator, "clipboard", {

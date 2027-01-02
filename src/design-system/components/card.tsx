@@ -9,9 +9,7 @@ const cardVariants = cva(
     variants: {
       interaction: {
         none: "",
-        hover:
-          "overflow-hidden ring-2 ring-transparent transition-shadow duration-(--duration-hover) ease-(--ease-hover) focus-within:ring-primary hover:ring-primary",
-        hoverShadow:
+        interactive:
           "overflow-hidden ring-2 ring-transparent transition-shadow duration-(--duration-hover) ease-(--ease-hover) focus-within:ring-primary hover:ring-primary",
       },
     },
@@ -25,7 +23,7 @@ const cardVariants = cva(
  * Call sites may set width (`w-*`) and mark the card `group` or `group/<name>`
  * so a descendant can use `group-hover`. Project cards pass `group/card`.
  * The image story passes `overflow-hidden` so a full-bleed image clips to the
- * radius; `hover` and `hoverShadow` already include that clip.
+ * radius; `interactive` already includes that clip.
  * Color, radius, border, and shadow stay on the component. `style` is not accepted.
  *
  * @systomic-allow className w-* group group/* overflow-hidden

@@ -14,6 +14,7 @@ function Specimen({ label, children }: { label: string; children: ReactNode }) {
 export function ContentView({ codeSample }: { codeSample: ReactNode }) {
   const components = mdxComponents;
   const {
+    h1: H1,
     h2: H2,
     h3: H3,
     p: P,
@@ -23,49 +24,59 @@ export function ContentView({ codeSample }: { codeSample: ReactNode }) {
     li: Li,
     blockquote: Blockquote,
     code: Code,
+    PostImage,
   } = components;
 
   return (
     <div className="flex min-w-0 flex-col gap-8">
+      <Specimen label="h1">
+        <H1>Heading level 1</H1>
+      </Specimen>
       <Specimen label="h2">
-        <H2>A custom utility</H2>
+        <H2>Heading level 2</H2>
       </Specimen>
       <Specimen label="h3">
-        <H3>Why it matters</H3>
+        <H3>Heading level 3</H3>
       </Specimen>
       <Specimen label="p">
         <P>
-          Drop the plugin, keep{" "}
-          <A href="/posts/hiding-scrollbars-in-tailwind">the full note</A>
-          {", and leave a "}
-          <strong>strong</strong>
-          {" reason with a little "}
+          Body paragraph with a{" "}
+          <A href="#content">link</A>
+          {", "}
+          <strong>strong text</strong>
+          {", and "}
           <em>emphasis.</em>
         </P>
       </Specimen>
       <Specimen label="ul">
         <Ul>
-          <Li>No extra dependency</Li>
-          <Li>The scrollbar stays hidden</Li>
+          <Li>List item</Li>
+          <Li>Second list item</Li>
         </Ul>
       </Specimen>
       <Specimen label="ol">
         <Ol>
-          <Li>Add the utility</Li>
-          <Li>Use it on the scroller</Li>
+          <Li>Ordered list item</Li>
+          <Li>Second ordered list item</Li>
         </Ol>
       </Specimen>
       <Specimen label="blockquote">
         <Blockquote>
-          <P>The default scrollbar fights the layout.</P>
+          <P>Blockquote</P>
         </Blockquote>
       </Specimen>
       <Specimen label="code">
         <P>
-          Add it in <Code>globals.css</Code>.
+          Paragraph with inline <Code>inline code</Code>.
         </P>
       </Specimen>
       <Specimen label="pre">{codeSample}</Specimen>
+      <Specimen label="image">
+        <PostImage
+          src="/images/design-system/article-image.png"
+          alt="Article image"
+        />
+      </Specimen>
     </div>
   );
 }

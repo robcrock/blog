@@ -16,7 +16,7 @@ export function ProjectCard({ project, headingLevel, id }: ProjectCardProps) {
   return (
     <Card
       id={id}
-      interaction="hoverShadow"
+      interaction="interactive"
       className="group/card"
     >
       <Link

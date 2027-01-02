@@ -22,8 +22,8 @@ export const About = meta.story({
       "#color"
     );
     await expect(
-      canvas.getByRole("link", { name: "Together" })
-    ).toHaveAttribute("href", "#together");
+      canvas.getByRole("link", { name: "Components" })
+    ).toHaveAttribute("href", "#components-grid");
   },
 });
 

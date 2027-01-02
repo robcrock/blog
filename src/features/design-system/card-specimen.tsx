@@ -5,16 +5,12 @@ import { cardUsage, UsageNotes } from "./usage-notes";
 
 const cardSamples = {
   none: {
-    title: "Notes",
-    description: "Three things to come back to later.",
+    title: "Card title",
+    description: "Supporting text",
   },
-  hover: {
-    title: "Ripple",
-    description: "A click expands from the pointer.",
-  },
-  hoverShadow: {
-    title: "Bookmark",
-    description: "A product page with a feature list and an FAQ.",
+  interactive: {
+    title: "Card title",
+    description: "Supporting text",
   },
 } as const satisfies Record<
   (typeof cardInteractions)[number],

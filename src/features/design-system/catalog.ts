@@ -8,7 +8,7 @@ export const designSystemPages = [
     documentTitle: "Design system",
     path: "/design-system",
     description:
-      "The whole system on one page: color, type, shape, motion, icons, components, and a real screen.",
+      "The whole system on one page: color, type, shape, motion, icons, and components.",
     sections: [
       { id: "color", title: "Color" },
       { id: "type", title: "Type" },
@@ -16,7 +16,6 @@ export const designSystemPages = [
       { id: "motion-pairs", title: "Motion" },
       { id: "icons", title: "Icons" },
       { id: "components-grid", title: "Components" },
-      { id: "together", title: "Together" },
     ],
   },
   {
@@ -50,7 +49,7 @@ export const designSystemPages = [
     heading: "Patterns",
     documentTitle: "Patterns · Design system",
     path: "/design-system/patterns",
-    description: "Article text as posts render it.",
+    description: "MDX element styles that render posts and craft essays.",
     sections: [{ id: "content", title: "Article" }],
   },
 ] as const;

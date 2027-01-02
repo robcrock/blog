@@ -1,10 +1,14 @@
-import { getDesignSystemSample } from "@/features/content";
 import { MDXBody } from "@/features/posts/mdx-content";
 
 import { ContentView } from "./content-view";
 
-export async function Content() {
-  const sample = getDesignSystemSample();
+const codeSampleSource = `\`\`\`tsx
+export function example() {
+  return "Code block";
+}
+\`\`\`
+`;
 
-  return <ContentView codeSample={<MDXBody source={sample.body.raw} />} />;
+export async function Content() {
+  return <ContentView codeSample={<MDXBody source={codeSampleSource} />} />;
 }

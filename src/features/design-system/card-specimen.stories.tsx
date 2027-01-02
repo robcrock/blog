@@ -27,7 +27,7 @@ export const Default = meta.story({
       }
     }
     await expect(
-      canvas.getByRole("heading", { level: 3, name: "Notes" })
+      canvas.getAllByRole("heading", { level: 3, name: "Card title" })[0]
     ).toBeVisible();
     await expect(
       canvas.getByRole("heading", { level: 3, name: "Usage" })

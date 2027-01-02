@@ -18,7 +18,7 @@ export const Default = meta.story({
       canvas.getByText("primary-foreground on primary fill")
     ).toBeVisible();
     await expect(
-      canvas.getAllByText("Hiding Scrollbars in Tailwind").length
-    ).toBeGreaterThan(0);
+      canvas.getAllByText("Foreground text on this surface.")[0]
+    ).toBeVisible();
   },
 });

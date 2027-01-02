@@ -9,21 +9,16 @@ import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 
-import codeSample from "../../../content/design-system/code-sample.mdx?raw";
 import { ContentView } from "./content-view";
 
-function stripFrontmatter(source: string): string {
-  if (!source.startsWith("---")) {
-    return source;
-  }
-  const end = source.indexOf("\n---", 3);
-  if (end === -1) {
-    return source;
-  }
-  return source.slice(end + 4);
+const codeSampleSource = `\`\`\`tsx
+export function example() {
+  return "Code block";
 }
+\`\`\`
+`;
 
-const { default: CodeSample } = await evaluate(stripFrontmatter(codeSample), {
+const { default: CodeSample } = await evaluate(codeSampleSource, {
   ...runtime,
   remarkPlugins: [remarkGfm],
   rehypePlugins: [rehypeSlug, [rehypePrettyCode, prettyCodeOptions]],

@@ -15,7 +15,6 @@ import { KitchenComponents } from "./kitchen-components";
 import { KitchenIcons } from "./kitchen-icons";
 import { KitchenMotion } from "./kitchen-motion";
 import { KitchenShape } from "./kitchen-shape";
-import { KitchenTogether } from "./kitchen-together";
 import { KitchenType } from "./kitchen-type";
 import { LogoSpecimen } from "./logo-specimen";
 import { Motion } from "./motion";
@@ -39,7 +38,6 @@ const specimens = {
   "motion-pairs": KitchenMotion,
   icons: KitchenIcons,
   "components-grid": KitchenComponents,
-  together: KitchenTogether,
 } as const satisfies Record<
   DesignSystemSectionId,
   ComponentType | (() => Promise<ReactNode>)

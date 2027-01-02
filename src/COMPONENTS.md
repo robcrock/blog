@@ -93,7 +93,7 @@ Playground colors stay in `src/features/craft/playground-tokens.css`. `src/featu
 
 ## Design system
 
-`/design-system` is the kitchen sink: color, type, shape, motion, icons, components, and one real screen. `/design-system/foundations`, `/design-system/components`, and `/design-system/patterns` keep the earlier docs sections. Token and usage rationale live in `DESIGN.md`.
+`/design-system` is the kitchen sink: color, type, shape, motion, icons, and components. `/design-system/foundations`, `/design-system/components`, and `/design-system/patterns` keep the earlier docs sections. Token and usage rationale live in `DESIGN.md`.
 
 - LogoSpecimen: the site mark with a mono label. Use `Logo` for the mark itself. `@/features/design-system/logo-specimen`
 - ColorPalette: one swatch per semantic color token, usage guidance, and the WCAG 2.x contrast of the foreground and background pairs the site paints. `@/features/design-system/color-palette`
@@ -103,4 +103,4 @@ Playground colors stay in `src/features/craft/playground-tokens.css`. `src/featu
 - Motion: the ease-out-quart curve and the fade-in-up animation. Each has a replay control. `@/features/design-system/motion`
 - ButtonSpecimen: every Button variant and size, and a disabled Button. Use Button in the product. `@/features/design-system/button-specimen`
 - CardSpecimen: each Card interaction. Use Card in the product. `@/features/design-system/card-specimen`
-- Content: article text as posts render it. Headings, the paragraph, lists, the blockquote, and inline code use the map in `src/mdx-components.tsx`. The code block is the compiled `content/design-system/code-sample.mdx` sample, rendered with the same MDX pipeline posts use. `@/features/design-system/content`
+- Content: MDX element styles that render posts and craft essays. Headings, the paragraph, lists, the blockquote, inline code, the code block, and the article image use the map in `src/mdx-components.tsx`. The code block is compiled from an inline sample with the same MDX pipeline posts use. `@/features/design-system/content`

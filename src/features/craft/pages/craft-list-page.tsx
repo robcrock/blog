@@ -39,7 +39,7 @@ export function CraftListPage({ crafts }: CraftListPageProps) {
             href={craft.url}
             className="group focus-visible:outline-hidden"
           >
-            <Card interaction="hover">
+            <Card interaction="interactive">
               {/* Preview Media */}
               <div className="overflow-hidden relative w-full aspect-video bg-muted">
                 {craft.video ? (
