@@ -38,10 +38,13 @@ export const designSystemPages = [
     heading: "Components",
     documentTitle: "Components · Design system",
     path: "/design-system/components",
-    description: "Button and Card as they are used on this site.",
+    description:
+      "Button, Card, AspectRatio, and Divider as they are used on this site.",
     sections: [
       { id: "button", title: "Button" },
       { id: "card", title: "Card" },
+      { id: "aspect-ratio", title: "AspectRatio" },
+      { id: "divider", title: "Divider" },
     ],
   },
   {

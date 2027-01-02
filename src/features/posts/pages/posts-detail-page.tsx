@@ -1,3 +1,4 @@
+import { Divider } from "@/design-system/components/divider";
 import Container from "@/shared/layout/container";
 import { MDXContent } from "@/features/posts/mdx-content";
 import type { Post } from "@/features/content";
@@ -43,13 +44,16 @@ export function PostsDetailPage({ post }: PostsDetailPageProps) {
         <MDXContent source={post.body.raw} />
 
         {/* Post Footer */}
-        <footer className="col-span-3 md:col-start-2 md:col-span-1 pt-8 mt-16 border-t border-border">
-          <Link
-            href="/posts"
-            className="inline-flex gap-2 items-center text-ui font-medium transition-colors text-muted-foreground hover:text-link"
-          >
-            ← Back to all posts
-          </Link>
+        <footer className="col-span-3 md:col-start-2 md:col-span-1 mt-16">
+          <Divider />
+          <div className="pt-8">
+            <Link
+              href="/posts"
+              className="inline-flex gap-2 items-center text-ui font-medium transition-colors text-muted-foreground hover:text-link"
+            >
+              ← Back to all posts
+            </Link>
+          </div>
         </footer>
       </article>
     </Container>

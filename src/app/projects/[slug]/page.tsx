@@ -3,6 +3,7 @@ import { Link } from "next-view-transitions";
 
 import { ArrowUpRight, Github } from "lucide-react";
 
+import { Divider } from "@/design-system/components/divider";
 import { SandboxFrame } from "@/features/lab/sandbox-frame";
 import { PROJECTS } from "@/shared/lib/constants";
 import { pageAlternates } from "@/shared/lib/page-alternates";
@@ -81,7 +82,8 @@ export default async function ProjectPage({ params }: PageProps) {
             sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"
           />
         </div>
-        <div className="flex items-center justify-between gap-4 border-t border-border px-4 py-2">
+        <Divider />
+        <div className="flex items-center justify-between gap-4 px-4 py-2">
           <span className="font-mono text-label uppercase text-muted-foreground">
             Live preview
           </span>
@@ -113,10 +115,9 @@ export default async function ProjectPage({ params }: PageProps) {
       )}
 
       {/* Prev / next project */}
-      <nav
-        aria-label="Project navigation"
-        className="mt-16 flex items-stretch justify-between gap-4 border-t border-border pt-4"
-      >
+      <nav aria-label="Project navigation" className="mt-16">
+        <Divider />
+        <div className="flex items-stretch justify-between gap-4 pt-4">
         {prev ? (
           <Link
             href={`/projects/${prev.slug}`}
@@ -147,6 +148,7 @@ export default async function ProjectPage({ params }: PageProps) {
         ) : (
           <span />
         )}
+        </div>
       </nav>
     </Container>
   );

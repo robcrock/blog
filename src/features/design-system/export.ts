@@ -20,9 +20,11 @@ import {
 } from "./spacing-tokens";
 import { fontFamilies, fontWeights, typeRoles } from "./tokens";
 import {
+  aspectRatioUsage,
   buttonUsage,
   cardUsage,
   colorUsage,
+  dividerUsage,
   spacingUsage,
   typographyUsage,
 } from "./usage-notes";
@@ -150,6 +152,8 @@ export function buildDesignSystemTokens() {
       spacing: spacingUsage,
       button: buttonUsage,
       card: cardUsage,
+      aspectRatio: aspectRatioUsage,
+      divider: dividerUsage,
     },
     pages: designSystemPages.map((page) => ({
       slug: catalogSlug(page.path),

@@ -1,4 +1,5 @@
 import { Card } from "@/design-system/components/card";
+import { Divider } from "@/design-system/components/divider";
 import { getAllCrafts } from "@/features/content";
 import { compareDesc, format } from "date-fns";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -22,7 +23,7 @@ export default function CraftSection() {
       {/* Section Header */}
       <div className="flex gap-4 items-center mb-2">
         <h2 className="text-lead whitespace-nowrap">CRAFT</h2>
-        <div className="flex-1 h-px bg-border" />
+        <Divider className="flex-1" />
         <Link
           href="/craft"
           className="flex items-center gap-1 text-ui font-medium text-muted-foreground transition-colors hover:text-link"

@@ -1,5 +1,6 @@
 "use client";
 
+import { Divider } from "@/design-system/components/divider";
 import { ProjectCard } from "@/features/projects/project-card";
 import { NAVIGATION_ITEMS, PROJECTS } from "@/shared/lib/constants";
 import { ArrowRight } from "lucide-react";
@@ -24,7 +25,7 @@ export default function ProjectsSection() {
         <h2 className="text-lead whitespace-nowrap">
           {projectsNavItem.label}
         </h2>
-        <div className="flex-1 h-px bg-border" />
+        <Divider className="flex-1" />
         {projectsNavItem.page && (
           <Link
             href={projectsNavItem.page}

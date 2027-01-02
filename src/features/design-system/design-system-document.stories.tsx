@@ -102,6 +102,12 @@ export const Components = meta.story({
       canvas.getByRole("heading", { level: 2, name: "Card" })
     ).toBeVisible();
     await expect(
+      canvas.getByRole("heading", { level: 2, name: "AspectRatio" })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("heading", { level: 2, name: "Divider" })
+    ).toBeVisible();
+    await expect(
       canvas.getByRole("heading", { level: 3, name: "Variant" })
     ).toBeVisible();
   },

@@ -2,8 +2,10 @@ import type { ComponentType, ReactNode } from "react";
 
 import { Content } from "@/features/design-system/content";
 
+import { AspectRatioSpecimen } from "./aspect-ratio-specimen";
 import { ButtonSpecimen } from "./button-specimen";
 import { CardSpecimen } from "./card-specimen";
+import { DividerSpecimen } from "./divider-specimen";
 import {
   designSystemPage,
   type DesignSystemPath,
@@ -31,6 +33,8 @@ const specimens = {
   motion: Motion,
   button: ButtonSpecimen,
   card: CardSpecimen,
+  "aspect-ratio": AspectRatioSpecimen,
+  divider: DividerSpecimen,
   content: Content,
   color: KitchenColor,
   type: KitchenType,

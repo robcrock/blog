@@ -1,3 +1,4 @@
+import { Divider } from "@/design-system/components/divider";
 import { Link } from "next-view-transitions";
 
 import type { Exhibit } from "./registry";
@@ -26,7 +27,8 @@ export function ExhibitTile({ exhibit }: ExhibitTileProps) {
       </div>
 
       {/* Catalog plate */}
-      <div className="flex grow items-start justify-between gap-4 border-t border-border p-4">
+      <Divider />
+      <div className="flex grow items-start justify-between gap-4 p-4">
         <div className="min-w-0">
           <div className="flex items-baseline gap-2">
             <span className="font-mono text-label text-muted-foreground tabular-nums">

@@ -20,9 +20,11 @@ import {
 } from "./spacing-tokens";
 import { fontFamilies, fontWeights, typeRoles } from "./tokens";
 import {
+  aspectRatioUsage,
   buttonUsage,
   cardUsage,
   colorUsage,
+  dividerUsage,
   spacingUsage,
   typographyUsage,
 } from "./usage-notes";
@@ -126,12 +128,16 @@ it("includes the usage notes as plain text", () => {
   expect(tokens.usage.spacing).toEqual(spacingUsage);
   expect(tokens.usage.button).toEqual(buttonUsage);
   expect(tokens.usage.card).toEqual(cardUsage);
+  expect(tokens.usage.aspectRatio).toEqual(aspectRatioUsage);
+  expect(tokens.usage.divider).toEqual(dividerUsage);
   for (const note of [
     ...colorUsage,
     ...typographyUsage,
     ...spacingUsage,
     ...buttonUsage,
     ...cardUsage,
+    ...aspectRatioUsage,
+    ...dividerUsage,
   ]) {
     expect(typeof note).toBe("string");
     expect(note.length).toBeGreaterThan(0);

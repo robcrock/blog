@@ -1,6 +1,7 @@
 import { AspectRatio } from "@/design-system/components/aspect-ratio";
 import { Button } from "@/design-system/components/button";
 import { Card } from "@/design-system/components/card";
+import { Divider } from "@/design-system/components/divider";
 import { renderSocialIcon } from "@/shared/lib/social-icons";
 import Link from "next/link";
 
@@ -126,6 +127,18 @@ export function KitchenComponents() {
             {kitchenCopy.frame}
           </div>
         </AspectRatio>
+      </GridCell>
+
+      <GridCell name="Divider">
+        <div className="flex flex-col gap-4">
+          <p className="text-ui text-muted-foreground">
+            {kitchenCopy.supportingText}
+          </p>
+          <Divider />
+          <p className="text-ui text-muted-foreground">
+            {kitchenCopy.supportingText}
+          </p>
+        </div>
       </GridCell>
     </div>
   );

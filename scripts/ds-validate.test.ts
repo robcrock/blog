@@ -664,4 +664,57 @@ describe("ds-validate baseline", () => {
     expect(baseline["src/app/page.tsx"]?.["raw-element"]?.["<button>"]).toBe(1);
     expect(countBaseline(baseline)).toBe(1);
   });
+
+  it("flags a raw hr and a border-t divider when Divider replaces them", async () => {
+    const root = fixture({
+      "src/design-system/components/divider.meta.ts": `export const dividerMeta = {
+  component: "Divider",
+  whenNotToUse: [],
+  replaces: ["hr", "border-t"],
+  example: "<Divider>",
+  allowedClasses: ["flex-1"],
+  allowedStyles: [],
+};
+`,
+      "src/app/page.tsx": `export default function Page() {
+  return (
+    <>
+      <hr />
+      <div className="border-t border-border pt-4" />
+      <div className="grid border-l border-t border-border" />
+      <div className="rounded border border-border" />
+    </>
+  );
+}
+`,
+    });
+    const findings = await collectFindings(root);
+    const raw = findings.filter((finding) => finding.rule === RULE.rawElement);
+    expect(raw.map((finding) => finding.text).sort()).toEqual([
+      "<hr>",
+      "border-t",
+    ]);
+  });
+
+  it("leaves lab exhibit border-t dividers exempt", async () => {
+    const root = fixture({
+      "src/design-system/components/divider.meta.ts": `export const dividerMeta = {
+  component: "Divider",
+  whenNotToUse: [],
+  replaces: ["hr", "border-t"],
+  example: "<Divider>",
+  allowedClasses: [],
+  allowedStyles: [],
+};
+`,
+      "src/features/lab/exhibits/demo-exhibit.tsx": `export function DemoExhibit() {
+  return <div className="border-t border-border" />;
+}
+`,
+    });
+    const findings = await collectFindings(root);
+    expect(
+      findings.filter((finding) => finding.rule === RULE.rawElement)
+    ).toEqual([]);
+  });
 });
