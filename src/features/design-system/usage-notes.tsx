@@ -29,6 +29,16 @@ export const cardUsage = [
   "Focus shows as a primary ring when the link inside the card is focused.",
 ] as const;
 
+export const aspectRatioUsage = [
+  "Use AspectRatio for an MDX image frame. Default ratio is 16 / 9.",
+  "Don't use AspectRatio for a project card image; that frame is aspect-video.",
+] as const;
+
+export const dividerUsage = [
+  "Use Divider for a section rule, a footer edge, or a separator above previous and next links.",
+  "Don't use Divider for a tile lattice or a full box border.",
+] as const;
+
 export function UsageNotes({ notes }: { notes: readonly string[] }) {
   return (
     <div>

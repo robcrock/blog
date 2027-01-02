@@ -20,6 +20,7 @@ export const Default = meta.story({
     await expect(canvas.getByText("Button variants")).toBeVisible();
     await expect(canvas.getByText("Card interactive")).toBeVisible();
     await expect(canvas.getByText("AspectRatio")).toBeVisible();
+    await expect(canvas.getByText("Divider")).toBeVisible();
     await expect(canvas.getByRole("link", { name: "GitHub" })).toBeVisible();
     await expect(
       canvas.getByRole("button", { name: "Outline" })

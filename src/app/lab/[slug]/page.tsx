@@ -3,6 +3,7 @@ import { Link } from "next-view-transitions";
 
 import { ArrowUpRight } from "lucide-react";
 
+import { Divider } from "@/design-system/components/divider";
 import { CHAPTERS, EXHIBITS } from "@/features/lab";
 import { ExhibitCode } from "@/features/lab/exhibit-code";
 import { highlightedSourcesFor } from "@/features/lab/exhibit-sources";
@@ -83,11 +84,14 @@ export default async function ExhibitPage({ params }: PageProps) {
           ) : null}
         </div>
         {exhibit.hint && (
-          <div className="flex justify-end border-t border-border px-4 py-2">
-            <span className="font-mono text-label uppercase text-muted-foreground">
-              {exhibit.hint}
-            </span>
-          </div>
+          <>
+            <Divider />
+            <div className="flex justify-end px-4 py-2">
+              <span className="font-mono text-label uppercase text-muted-foreground">
+                {exhibit.hint}
+              </span>
+            </div>
+          </>
         )}
       </div>
 
@@ -96,7 +100,7 @@ export default async function ExhibitPage({ params }: PageProps) {
         <section aria-label="Source code" className="mt-16">
           <div className="mb-4 flex items-baseline gap-4">
             <h2 className="text-lead font-medium">Source</h2>
-            <div className="h-px flex-1 self-center bg-border" />
+            <Divider className="flex-1 self-center" />
             <span className="font-mono text-label text-muted-foreground tabular-nums">
               {files.length} {files.length === 1 ? "file" : "files"}
             </span>
@@ -120,10 +124,9 @@ export default async function ExhibitPage({ params }: PageProps) {
       )}
 
       {/* Prev / next specimen */}
-      <nav
-        aria-label="Specimen navigation"
-        className="mt-16 flex items-stretch justify-between gap-4 border-t border-border pt-4"
-      >
+      <nav aria-label="Specimen navigation" className="mt-16">
+        <Divider />
+        <div className="flex items-stretch justify-between gap-4 pt-4">
         {prev ? (
           <Link
             href={`/lab/${prev.slug}`}
@@ -154,6 +157,7 @@ export default async function ExhibitPage({ params }: PageProps) {
         ) : (
           <span />
         )}
+        </div>
       </nav>
     </Container>
   );

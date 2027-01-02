@@ -1,3 +1,4 @@
+import { Divider } from "@/design-system/components/divider";
 import {
   CHAPTERS,
   EXHIBITS,
@@ -59,7 +60,7 @@ export default function LabPage() {
                   {chapter.numeral}
                 </span>
                 <h2 className="text-lead font-medium">{chapter.title}</h2>
-                <div className="h-px flex-1 self-center bg-border" />
+                <Divider className="flex-1 self-center" />
                 <span className="font-mono text-label text-muted-foreground tabular-nums">
                   {exhibits[0].number}–{exhibits[exhibits.length - 1].number}
                 </span>

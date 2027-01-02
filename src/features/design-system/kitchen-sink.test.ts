@@ -69,7 +69,7 @@ it("does not type hex colors or contrast ratios in kitchen sink source", () => {
   }
 });
 
-it("imports the real Button, Card, and AspectRatio", () => {
+it("imports the real Button, Card, AspectRatio, and Divider", () => {
   const components = readFileSync(
     path.join(here, "kitchen-components.tsx"),
     "utf8"
@@ -77,6 +77,7 @@ it("imports the real Button, Card, and AspectRatio", () => {
   expect(components).toContain("@/design-system/components/button");
   expect(components).toContain("@/design-system/components/card");
   expect(components).toContain("@/design-system/components/aspect-ratio");
+  expect(components).toContain("@/design-system/components/divider");
   expect(components).toContain("render={<Link");
   expect(components).not.toMatch(/<button[\s>]/);
 });

@@ -648,6 +648,9 @@ function scanSource(
             });
           }
         }
+        findings.push(
+          ...dividerClassFindings(file, line, node.text, metas)
+        );
       }
       findings.push(...scaleFindingsIn(file, line, node.text, tokens));
       findings.push(...shadowAndMotionFindingsIn(file, line, node.text, tokens));
@@ -832,6 +835,52 @@ function replacedElements(
     }
   }
   return map;
+}
+
+function classNameTokens(text: string): string[] {
+  return text
+    .split(/\s+/)
+    .map((token) => stripVariants(token.trim()))
+    .filter(Boolean);
+}
+
+function isDividerBorderClassList(text: string): boolean {
+  const tokens = classNameTokens(text);
+  if (!tokens.includes("border-t")) return false;
+  // A full box uses `border`. The lab lattice uses `border-l` with `border-t`.
+  if (tokens.includes("border") || tokens.includes("border-l")) return false;
+  return true;
+}
+
+function dividerClassFindings(
+  file: string,
+  line: number,
+  text: string,
+  metas: ComponentMeta[]
+): Finding[] {
+  if (!isDividerBorderClassList(text)) return [];
+  const owners = metas.filter((meta) => meta.replaces?.includes("border-t"));
+  if (owners.length === 0) return [];
+  if (
+    isComponentDir(file) &&
+    owners.some(
+      (meta) =>
+        path.basename(file).replace(/\.(stories\.)?(tsx|ts|jsx|js)$/, "") ===
+        path.basename(meta.file).replace(/\.meta\.ts$/, "")
+    )
+  ) {
+    return [];
+  }
+  const names = owners.map((meta) => meta.component).join(" or ");
+  return [
+    {
+      file,
+      line,
+      rule: RULE.rawElement,
+      text: "border-t",
+      message: `Raw border-t divider is replaced by ${names}. Use ${owners[0]?.component}: ${owners[0]?.example}`,
+    },
+  ];
 }
 
 function rawElementMessage(element: string, owners: ComponentMeta[]): string {

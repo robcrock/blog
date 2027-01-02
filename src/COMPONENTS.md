@@ -1,6 +1,6 @@
 # Components
 
-Tokens, type roles, spacing, color, documented spacing exceptions, and rationale live in `DESIGN.md`. `src/design-system/scale.ts` is generated from that document. Button, Card, and AspectRatio rules live in `src/design-system/components/*.meta.ts`.
+Tokens, type roles, spacing, color, documented spacing exceptions, and rationale live in `DESIGN.md`. `src/design-system/scale.ts` is generated from that document. Button, Card, AspectRatio, and Divider rules live in `src/design-system/components/*.meta.ts`.
 
 Layers, lowest first, are `src/design-system`, `src/shared`, `src/features`, and `src/app`. A file imports only from its own layer or a lower one.
 
@@ -9,7 +9,7 @@ React components the Next.js app imports. Storybook-only files are not in this l
 ## Chrome
 
 - Header: fixed site header with the logo, social icon buttons, and `ThemeSwitcher`. `@/shared/layout/header`
-- Footer: a Design system link and social icon buttons on a top border. `@/shared/layout/footer`
+- Footer: a Design system link and social icon buttons under a `Divider`. `@/shared/layout/footer`
 - Logo: the header mark. Use this for the site mark. `@/shared/brand/logo`
 - ThemeProvider: `next-themes` with `attribute="class"`, `defaultTheme="light"`, and `enableSystem={false}`. Mounted in `src/app/layout.tsx`. `@/shared/theme/theme-provider`
 - ThemeSwitcher: the only theme toggle. Its accessible name is `Toggle theme`. `@/shared/theme/theme-switcher`
@@ -26,6 +26,7 @@ React components the Next.js app imports. Storybook-only files are not in this l
 - Container: `mx-auto max-w-7xl` around posts, craft, lab, and projects pages. `src/app/layout.tsx` sets `max-w-6xl` on `<body>`, and `Header` uses its own `max-w-6xl` bar. Use `Container` for a new page of that kind. `@/shared/layout/container`
 - Card: `@/design-system/components/card`. Rules: `card.meta.ts` and the Components section of `DESIGN.md`.
 - AspectRatio: `@/design-system/components/aspect-ratio`. Rules: `aspect-ratio.meta.ts` and the Components section of `DESIGN.md`.
+- Divider: a 1px section or footer rule. `@/design-system/components/divider`. Rules: `divider.meta.ts` and the Components section of `DESIGN.md`.
 - ProjectCard: a project image, title, description, and tags inside `Card`. The image frame is `aspect-video` with `next/image` `fill`. The link is `Link` from `next-view-transitions`. Use `Card` for a craft card. Use `PostImage` for an MDX image. `@/features/projects/project-card`
 
 ## Home

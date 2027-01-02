@@ -1,3 +1,4 @@
+import { Divider } from "@/design-system/components/divider";
 import { EXHIBITS, ExhibitTile } from "@/features/lab";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
@@ -14,7 +15,7 @@ export default function LabSection() {
       {/* Section Header */}
       <div className="mb-2 flex items-center gap-4">
         <h2 className="text-lead whitespace-nowrap">LAB</h2>
-        <div className="h-px flex-1 bg-border" />
+        <Divider className="flex-1" />
         <Link
           href="/lab"
           className="flex items-center gap-1 text-ui font-medium text-muted-foreground transition-colors hover:text-link"

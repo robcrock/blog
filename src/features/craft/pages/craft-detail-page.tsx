@@ -1,3 +1,4 @@
+import { Divider } from "@/design-system/components/divider";
 import Container from "@/shared/layout/container";
 import { MDXContent } from "@/features/posts/mdx-content";
 import type { Craft } from "@/features/content";
@@ -62,8 +63,9 @@ export function CraftDetailPage({
         <MDXContent source={craft.body.raw} />
 
         {/* Craft Footer - Prev/Next Navigation */}
-        <footer className="col-span-3 pt-8 mt-16 border-t md:col-start-2 md:col-span-1 border-border">
-          <nav className="flex gap-4 justify-between items-start">
+        <footer className="col-span-3 mt-16 md:col-start-2 md:col-span-1">
+          <Divider />
+          <nav className="flex gap-4 justify-between items-start pt-8">
             {/* Previous */}
             <div className="flex-1">
               {prevCraft ? (
