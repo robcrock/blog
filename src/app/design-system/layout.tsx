@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
+import { Container } from "@/design-system/components/container";
 import { DesignSystemNav } from "@/features/design-system/design-system-nav";
 import { DesignSystemOutline } from "@/features/design-system/design-system-outline";
-import Container from "@/shared/layout/container";
 
 export default function DesignSystemLayout({
   children,

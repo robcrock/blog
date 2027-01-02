@@ -5,23 +5,28 @@ import { Content } from "@/features/design-system/content";
 import { AspectRatioSpecimen } from "./aspect-ratio-specimen";
 import { ButtonSpecimen } from "./button-specimen";
 import { CardSpecimen } from "./card-specimen";
-import { DividerSpecimen } from "./divider-specimen";
 import {
   designSystemPage,
   type DesignSystemPath,
   type DesignSystemSectionId,
 } from "./catalog";
 import { ColorPalette } from "./color-palette";
+import { ContainerSpecimen } from "./container-specimen";
+import { DividerSpecimen } from "./divider-specimen";
 import { KitchenColor } from "./kitchen-color";
 import { KitchenComponents } from "./kitchen-components";
 import { KitchenIcons } from "./kitchen-icons";
 import { KitchenMotion } from "./kitchen-motion";
 import { KitchenShape } from "./kitchen-shape";
 import { KitchenType } from "./kitchen-type";
+import { LogoComponentsSpecimen } from "./logo-components-specimen";
 import { LogoSpecimen } from "./logo-specimen";
 import { Motion } from "./motion";
 import { RadiusAndShadow } from "./radius-and-shadow";
+import { SiteFooterSpecimen } from "./site-footer-specimen";
+import { SiteHeaderSpecimen } from "./site-header-specimen";
 import { SpacingAndLayout } from "./spacing-and-layout";
+import { ThemeToggleSpecimen } from "./theme-toggle-specimen";
 import { Typography } from "./typography";
 
 const specimens = {
@@ -35,6 +40,11 @@ const specimens = {
   card: CardSpecimen,
   "aspect-ratio": AspectRatioSpecimen,
   divider: DividerSpecimen,
+  "logo-component": LogoComponentsSpecimen,
+  container: ContainerSpecimen,
+  "theme-toggle": ThemeToggleSpecimen,
+  "site-header": SiteHeaderSpecimen,
+  "site-footer": SiteFooterSpecimen,
   content: Content,
   color: KitchenColor,
   type: KitchenType,

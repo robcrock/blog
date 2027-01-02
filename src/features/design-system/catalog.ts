@@ -39,12 +39,17 @@ export const designSystemPages = [
     documentTitle: "Components · Design system",
     path: "/design-system/components",
     description:
-      "Button, Card, AspectRatio, and Divider as they are used on this site.",
+      "Button, Card, AspectRatio, Divider, Logo, Container, ThemeToggle, SiteHeader, and SiteFooter as they are used on this site.",
     sections: [
       { id: "button", title: "Button" },
       { id: "card", title: "Card" },
       { id: "aspect-ratio", title: "AspectRatio" },
       { id: "divider", title: "Divider" },
+      { id: "logo-component", title: "Logo" },
+      { id: "container", title: "Container" },
+      { id: "theme-toggle", title: "ThemeToggle" },
+      { id: "site-header", title: "SiteHeader" },
+      { id: "site-footer", title: "SiteFooter" },
     ],
   },
   {

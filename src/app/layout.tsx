@@ -1,17 +1,17 @@
 import { ReactNode } from "react";
 
-import Script from "next/script";
-import { ViewTransitions } from "next-view-transitions";
 import { Analytics } from "@vercel/analytics/react";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
+import { ViewTransitions } from "next-view-transitions";
+import Script from "next/script";
 
 import "./globals.css";
 import "dialkit/styles.css";
 
-import Footer from "@/shared/layout/footer";
-import Header from "@/shared/layout/header";
-import { SITE_URL } from "@/shared/lib/constants";
+import { SiteFooter } from "@/design-system/components/site-footer";
+import { SiteHeader } from "@/design-system/components/site-header";
+import { SITE_URL, SOCIAL_LINKS } from "@/shared/lib/constants";
 import { rssAlternateTypes } from "@/shared/lib/page-alternates";
 import { ThemeProvider } from "@/shared/theme/theme-provider";
 import { Toaster } from "sonner";
@@ -100,9 +100,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </head>
         <body className="container px-4 mx-auto max-w-6xl">
           <ThemeProvider>
-            <Header />
+            <SiteHeader links={SOCIAL_LINKS} />
             <main className="relative z-10">{children}</main>
-            <Footer />
+            <SiteFooter links={SOCIAL_LINKS} />
             <Toaster />
             <Analytics />
           </ThemeProvider>

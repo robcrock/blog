@@ -20,10 +20,14 @@ export const NAVIGATION_ITEMS = [
 ] as const;
 
 export const SOCIAL_LINKS = [
-  { href: "https://www.linkedin.com/in/robertcrocker/", icon: "LinkedIn" },
-  { href: "https://github.com/robcrock", icon: "GitHub" },
-  { href: "https://x.com/robcrock", icon: "X" },
-  { href: "mailto:robert@robcrock.com", icon: "Email" },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/robertcrocker/",
+    icon: "LinkedIn",
+  },
+  { label: "GitHub", href: "https://github.com/robcrock", icon: "GitHub" },
+  { label: "X", href: "https://x.com/robcrock", icon: "X" },
+  { label: "Email", href: "mailto:robert@robcrock.com", icon: "Email" },
 ] as const;
 
 export interface Project {

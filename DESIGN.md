@@ -228,7 +228,7 @@ Lab exhibits (`src/features/lab/exhibits/`) and craft playgrounds (`src/features
 
 ## Components
 
-Reusable components live in `src/design-system/components/`. Button, Card, AspectRatio, and Divider each have a metadata file next to the component: `button.meta.ts`, `card.meta.ts`, `aspect-ratio.meta.ts`, and `divider.meta.ts`. Read that file for when not to use the component, limits, allowed classes, and the example.
+Reusable components live in `src/design-system/components/`. Button, Card, AspectRatio, Divider, Logo, Container, ThemeToggle, SiteHeader, and SiteFooter each have a metadata file next to the component. Read that file for when not to use the component, limits, allowed classes, and the example.
 
 Button `variant` is `default`, `outline`, `secondary`, `ghost`, or `link`. `size` is `default`, `sm`, `lg`, `icon`, or `icon-lg`. `icon` is 36×36px with a 20px icon. `icon-lg` is 40×40px with a 24px icon. Add a variant in `button.tsx`. Header, footer, and hero icon links, the theme toggle, and the MDX copy control use Button. An icon link that should look like Button passes `render={<Link href="..." />}` from `next/link`. `ButtonControl` is the labeled `<button>` inside a craft playground.
 
@@ -237,5 +237,17 @@ Card `interaction` is `none` or `interactive`. Linked cards use `interactive`. B
 AspectRatio is a `relative w-full` div with an `aspectRatio` style. Default `ratio` is `16 / 9`. `PostImage` sets `ratio={16 / 9}`. `ProjectCard` uses `aspect-video` and does not use this component.
 
 Divider is a 1px `bg-border` rule. Call sites may pass `flex-1` to stretch it in a section header, and `self-center` to align it in that row. Use it for footer edges, article footers, preview toolbars, previous and next navigation, exhibit tile captions, and the hairline beside a section title. Do not use it for the lab gallery lattice (`border-l border-t` on the grid) or for a full box border.
+
+Logo is the site mark. SiteHeader sets its size with `h-13.5 w-13.5 md:h-17 md:w-17`.
+
+Container is `mx-auto max-w-7xl`. Call sites may add the narrower design-system column classes. Page padding stays on a wrapper around Container. The root layout body stays `max-w-6xl`.
+
+ThemeToggle is the only theme control. Its accessible name is `Toggle theme`.
+
+SiteHeader is the fixed site chrome: Logo, the site name, social icon buttons, and ThemeToggle. Call sites pass `links`. The design-system specimen renders SiteHeader inside a relatively positioned, overflow-clipped frame.
+
+SiteFooter is the site-wide footer under a Divider: a Design system link and social icon buttons. Call sites pass `links`.
+
+`SOCIAL_LINKS` lives in `src/shared/lib/constants.ts`. `renderSocialIcon` lives in `src/design-system/social-icons.tsx` and draws the LinkedIn, GitHub, X, and email glyphs.
 
 `ThemeProvider` uses `attribute="class"` and is mounted in `src/app/layout.tsx`.

@@ -1,10 +1,10 @@
 import { expect } from "storybook/test";
 
 import preview from "../../../.storybook/preview";
-import { ThemeSwitcher } from "./theme-switcher";
+import { ThemeToggle } from "./theme-toggle";
 
 const meta = preview.meta({
-  component: ThemeSwitcher,
+  component: ThemeToggle,
 });
 
 export const Default = meta.story({

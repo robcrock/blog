@@ -1,6 +1,6 @@
-import Logo from "@/shared/brand/logo";
+import { Logo } from "@/design-system/components/logo";
+import { renderSocialIcon } from "@/design-system/social-icons";
 import { SOCIAL_LINKS } from "@/shared/lib/constants";
-import { renderSocialIcon } from "@/shared/lib/social-icons";
 
 import { CellLabel } from "./kitchen-measure";
 

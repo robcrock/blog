@@ -1,11 +1,15 @@
-import { ComponentProps } from "react";
+import type { ComponentProps } from "react";
 
 import { cn } from "@/design-system/cn";
 
-export function Logo({
-  className,
-  ...restProps
-}: ComponentProps<"svg">) {
+/**
+ * The site mark. Call sites may set the header size
+ * (`h-13.5 w-13.5 md:h-17 md:w-17`). Color stays on the component.
+ *
+ * @systomic-allow className h-13.5 w-13.5 md:h-17 md:w-17
+ * @systomic-allow style none
+ */
+export function Logo({ className, ...restProps }: ComponentProps<"svg">) {
   return (
     <svg
       viewBox="0 0 48 48"
@@ -66,5 +70,3 @@ export function Logo({
     </svg>
   );
 }
-
-export default Logo;

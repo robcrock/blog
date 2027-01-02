@@ -1,22 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 
-import { SOCIAL_LINKS } from "@/shared/lib/constants";
-import { renderSocialIcon } from "@/shared/lib/social-icons";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import Logo from "@/shared/brand/logo";
 import { Button } from "@/design-system/components/button";
-import { ThemeSwitcher } from "@/shared/theme/theme-switcher";
+import { Logo } from "@/design-system/components/logo";
+import { ThemeToggle } from "@/design-system/components/theme-toggle";
+import {
+  renderSocialIcon,
+  type SocialLink,
+} from "@/design-system/social-icons";
 
-export default function Header() {
+export function SiteHeader({ links }: { links: readonly SocialLink[] }) {
   const pathname = usePathname();
   const isHome = pathname === "/";
 
-  // Show header only after hero section has scrolled off screen
   const [heroInView, setHeroInView] = useState(true);
 
   useEffect(() => {
@@ -33,7 +34,7 @@ export default function Header() {
 
   const headerVisible = !isHome || !heroInView;
 
-  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleLogoClick = (e: MouseEvent<HTMLAnchorElement>) => {
     if (isHome) {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -53,22 +54,21 @@ export default function Header() {
           pointerEvents: headerVisible ? "auto" : "none",
         }}
         // @ts-expect-error - Framer Motion 11 + React 19 type compatibility issue
-        className="fixed left-0 right-0 top-0 z-100 bg-background/95 backdrop-blur-xs"
+        className="bg-background/95 fixed top-0 right-0 left-0 z-100 backdrop-blur-xs"
       >
-        <div className="container relative flex flex-col items-center px-4 py-2 mx-auto max-w-6xl md:flex-row">
-          {/* Logo and name container - appears first on mobile */}
-          <div className="flex gap-1 items-center -ml-2 w-full md:w-auto md:gap-4">
+        <div className="relative container mx-auto flex max-w-6xl flex-col items-center px-4 py-2 md:flex-row">
+          <div className="-ml-2 flex w-full items-center gap-1 md:w-auto md:gap-4">
             <div className="shrink-0">
               <Link
                 href="/"
                 onClick={handleLogoClick}
-                className="block rounded ring-offset-1 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
+                className="focus-visible:ring-primary block rounded ring-offset-1 focus-visible:ring-2 focus-visible:outline-hidden"
               >
                 <Logo className="h-13.5 w-13.5 md:h-17 md:w-17" />
               </Link>
             </div>
 
-            <div className="flex flex-col justify-center items-start min-w-0 shrink-0">
+            <div className="flex min-w-0 shrink-0 flex-col items-start justify-center">
               <h1 className="text-heading self-start font-bold whitespace-nowrap">
                 Robert Crocker
               </h1>
@@ -81,7 +81,7 @@ export default function Header() {
 
           <div className="relative z-101 flex w-full items-center md:order-3 md:ml-auto md:w-auto">
             <div className="hidden items-center pr-9 md:flex">
-              {SOCIAL_LINKS.map(({ href, icon }) => (
+              {links.map(({ href, icon }) => (
                 <Button
                   key={href}
                   variant="ghost"
@@ -96,13 +96,12 @@ export default function Header() {
         </div>
       </motion.header>
       <div className="pointer-events-none fixed inset-x-0 top-0 z-101">
-        <div className="container flex justify-end items-center px-4 py-2 mx-auto max-w-6xl h-17.5 md:h-21">
+        <div className="container mx-auto flex h-17.5 max-w-6xl items-center justify-end px-4 py-2 md:h-21">
           <div className="pointer-events-auto">
-            <ThemeSwitcher />
+            <ThemeToggle />
           </div>
         </div>
       </div>
-      {/* Spacer so content isn't hidden under the fixed header on non-home pages */}
       {!isHome && <div className="h-17.5 md:h-21" aria-hidden="true" />}
     </>
   );

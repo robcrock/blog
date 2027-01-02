@@ -1,11 +1,10 @@
 "use client";
 
+import { Button } from "@/design-system/components/button";
 import { LucideMoon, LucideSun } from "lucide-react";
 import { useTheme } from "next-themes";
 
-import { Button } from "@/design-system/components/button";
-
-const ThemeSwitcher = () => {
+export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
 
   return (
@@ -26,6 +25,4 @@ const ThemeSwitcher = () => {
       <span className="sr-only">Toggle theme</span>
     </Button>
   );
-};
-
-export { ThemeSwitcher };
+}
