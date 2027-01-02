@@ -2,7 +2,7 @@
 
 import * as runtime from "react/jsx-runtime";
 
-import { mdxComponents } from "@/mdx-components";
+import { proseComponents } from "@/design-system/components/prose";
 import { prettyCodeOptions } from "@/shared/lib/pretty-code-options";
 import { evaluate } from "@mdx-js/mdx";
 import rehypePrettyCode from "rehype-pretty-code";
@@ -25,5 +25,7 @@ const { default: CodeSample } = await evaluate(codeSampleSource, {
 });
 
 export function Content() {
-  return <ContentView codeSample={<CodeSample components={mdxComponents} />} />;
+  return (
+    <ContentView codeSample={<CodeSample components={proseComponents} />} />
+  );
 }

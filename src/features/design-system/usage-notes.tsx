@@ -64,6 +64,21 @@ export const siteFooterUsage = [
   "Don't use SiteFooter for previous and next article links.",
 ] as const;
 
+export const proseUsage = [
+  "Use Prose and the MDX element map for post and craft essay bodies.",
+  "Don't use Prose for a page title, a list row, or card copy.",
+] as const;
+
+export const postImageUsage = [
+  "Use PostImage for an MDX article image inside AspectRatio.",
+  "Don't use PostImage for a project card image.",
+] as const;
+
+export const transformerCopyButtonUsage = [
+  "Use TransformerCopyButton on an MDX code block.",
+  "Don't use TransformerCopyButton for a header icon or a labeled action.",
+] as const;
+
 export function UsageNotes({ notes }: { notes: readonly string[] }) {
   return (
     <div>

@@ -1,12 +1,5 @@
 // MDX element map for posts, craft essays, and the design-system code sample.
-import {
-  isValidElement,
-  type ComponentPropsWithoutRef,
-  type ReactNode,
-} from "react";
-
-import PostImage from "@/features/posts/post-image";
-import TransformerCopyButton from "@/features/posts/transformer-copy-button";
+import { proseComponents } from "@/design-system/components/prose";
 import {
   ClampedNormalizePlayground,
   DistanceTrianglePlayground,
@@ -17,13 +10,6 @@ import {
   TransformPlayground,
 } from "@/features/craft/playgrounds";
 
-type HeadingProps = ComponentPropsWithoutRef<"h1">;
-type ParagraphProps = ComponentPropsWithoutRef<"p">;
-type ListProps = ComponentPropsWithoutRef<"ul">;
-type ListItemProps = ComponentPropsWithoutRef<"li">;
-type AnchorProps = ComponentPropsWithoutRef<"a">;
-type BlockquoteProps = ComponentPropsWithoutRef<"blockquote">;
-
 // Wrapper so ProximityReveal appears below the header (full-width row)
 const ProximityRevealWrapper = () => (
   <div className="col-span-3 col-start-1 mb-8">
@@ -32,7 +18,7 @@ const ProximityRevealWrapper = () => (
 );
 
 export const mdxComponents = {
-  PostImage,
+  ...proseComponents,
   // Playground components
   ClampedNormalizePlayground,
   TransformPlayground,
@@ -41,101 +27,6 @@ export const mdxComponents = {
   ProximityReveal: ProximityRevealWrapper,
   InteractiveDotGridPlayground,
   DistanceTrianglePlayground,
-  // Figure element wraps code blocks with copy directive - needs grid column styling
-  figure: (props: ComponentPropsWithoutRef<"figure">) => (
-    <figure className="col-span-3 col-start-1 mb-4" {...props} />
-  ),
-  h1: (props: HeadingProps) => (
-    <h1
-      className="text-title col-span-3 mb-8 font-bold text-foreground md:col-span-1 md:col-start-2"
-      {...props}
-    />
-  ),
-  h2: (props: HeadingProps) => (
-    <h2
-      className="text-heading col-span-3 mt-4 mb-2 font-bold text-foreground md:col-span-1 md:col-start-2"
-      {...props}
-    />
-  ),
-  h3: (props: HeadingProps) => (
-    <h3
-      className="text-subheading col-span-3 mt-2 mb-2 font-bold text-foreground md:col-span-1 md:col-start-2"
-      {...props}
-    />
-  ),
-  p: (props: ParagraphProps) => (
-    <p
-      className="text-lead col-span-3 mb-4 text-foreground md:col-span-1 md:col-start-2"
-      {...props}
-    />
-  ),
-  a: ({ children, ...props }: AnchorProps) => (
-    <a
-      className="text-link underline underline-offset-4 wrap-anywhere hover:decoration-2"
-      {...props}
-    >
-      {children}
-    </a>
-  ),
-  blockquote: (props: BlockquoteProps) => (
-    <blockquote
-      className="col-span-3 mb-8 rounded-r-lg border-l-4 border-border bg-muted py-4 pl-8 md:col-span-1 md:col-start-2 [&>p:first-of-type]:mt-0 [&>p:last-of-type]:mb-0 [&>p]:text-muted-foreground"
-      {...props}
-    />
-  ),
-  ul: (props: ListProps) => (
-    <ul
-      className="text-lead col-span-3 pl-8 mb-4 space-y-2 list-disc list-outside text-foreground md:col-span-1 md:col-start-2"
-      {...props}
-    />
-  ),
-  ol: (props: ListProps) => (
-    <ol
-      className="text-lead col-span-3 pl-8 mb-4 space-y-2 list-decimal list-outside text-foreground md:col-span-1 md:col-start-2"
-      {...props}
-    />
-  ),
-  li: (props: ListItemProps) => (
-    <li
-      className="text-lead pl-2 marker:text-muted-foreground"
-      {...props}
-    />
-  ),
-  pre: ({ children, ...props }: ComponentPropsWithoutRef<"pre">) => {
-    // Extract raw text from code element for reliable copying
-    let rawCode: ReactNode = "";
-    if (isValidElement<{ children?: ReactNode }>(children)) {
-      // Try to get raw code from the code element's children
-      rawCode = children.props.children || "";
-    }
-
-    return (
-      <div className="overflow-hidden relative w-full rounded-lg">
-        <pre
-          className="overflow-x-auto scrollbar-thin scrollbar-thumb-muted-foreground scrollbar-track-transparent p-4 text-ui"
-          data-raw-code={typeof rawCode === "string" ? rawCode : ""}
-          {...props}
-        >
-          {children}
-        </pre>
-        <TransformerCopyButton />
-      </div>
-    );
-  },
-  code: (props: ComponentPropsWithoutRef<"code">) => {
-    // Check if code is inside a pre tag (code block) or standalone (inline code)
-    const isInline = !props.className?.includes("language-");
-    if (isInline) {
-      return (
-        <code
-          className="rounded bg-muted px-2 py-1 font-mono text-ui"
-          {...props}
-        />
-      );
-    }
-    // For code blocks, return as-is (handled by pre component)
-    return <code {...props} />;
-  },
 };
 
 export function useMDXComponents(): typeof mdxComponents {

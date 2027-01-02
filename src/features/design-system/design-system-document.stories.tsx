@@ -125,6 +125,15 @@ export const Components = meta.story({
       canvas.getByRole("heading", { level: 2, name: "SiteFooter" })
     ).toBeVisible();
     await expect(
+      canvas.getByRole("heading", { level: 2, name: "Prose" })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("heading", { level: 2, name: "PostImage" })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("heading", { level: 2, name: "TransformerCopyButton" })
+    ).toBeVisible();
+    await expect(
       canvas.getByRole("heading", { level: 3, name: "Variant" })
     ).toBeVisible();
   },

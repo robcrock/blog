@@ -1,6 +1,6 @@
 # Components
 
-Tokens, type roles, spacing, color, documented spacing exceptions, and rationale live in `DESIGN.md`. `src/design-system/scale.ts` is generated from that document. Button, Card, AspectRatio, Divider, Logo, Container, ThemeToggle, SiteHeader, and SiteFooter rules live in `src/design-system/components/*.meta.ts`.
+Tokens, type roles, spacing, color, documented spacing exceptions, and rationale live in `DESIGN.md`. `src/design-system/scale.ts` is generated from that document. Button, Card, AspectRatio, Divider, Logo, Container, ThemeToggle, SiteHeader, SiteFooter, Prose, PostImage, and TransformerCopyButton rules live in `src/design-system/components/*.meta.ts`.
 
 Layers, lowest first, are `src/design-system`, `src/shared`, `src/features`, and `src/app`. A file imports only from its own layer or a lower one.
 
@@ -19,7 +19,7 @@ React components the Next.js app imports. Storybook-only files are not in this l
 
 - Button: `@/design-system/components/button`. Rules: `button.meta.ts` and the Components section of `DESIGN.md`.
 - ButtonControl: a labeled `<button>` in a playground. `variant` is `primary` or `secondary`. Use `Button` outside a playground. `@/features/craft/playground`
-- TransformerCopyButton: copies the nearest `pre` in an MDX code block. `src/mdx-components.tsx` renders it from `pre`. `@/features/posts/transformer-copy-button`
+- TransformerCopyButton: copies the nearest `pre` in an MDX code block. Prose renders it from `pre`. `@/design-system/components/transformer-copy-button`
 
 ## Layout
 
@@ -45,10 +45,11 @@ React components the Next.js app imports. Storybook-only files are not in this l
 - PostsDetailPage: one post. It renders `Container` and `MDXContent`. `@/features/posts`
 - CraftListPage: the craft index. Each card is `Card`. `@/features/craft`
 - CraftDetailPage: one craft essay. It renders `Container` and `MDXContent`. `@/features/craft`
-- MDXContent: server-rendered MDX with the map from `src/mdx-components.tsx`. `@/features/posts/mdx-content`
-- PostImage: an MDX image inside `AspectRatio`. `content/posts/hiding-scrollbars-in-tailwind.mdx` uses the tag. Use `aspect-video` on `ProjectCard` for a project image. `@/features/posts/post-image`
+- MDXContent: compiles MDX in `src/features/posts` and renders it through Prose. Craft playgrounds stay on the map in `src/mdx-components.tsx`. `@/features/posts/mdx-content`
+- Prose: the MDX element map for post and craft essay bodies. `@/design-system/components/prose`
+- PostImage: an MDX image inside `AspectRatio`. `content/posts/hiding-scrollbars-in-tailwind.mdx` uses the tag. Use `aspect-video` on `ProjectCard` for a project image. `@/design-system/components/post-image`
 
-Element tags `h1`, `h2`, `h3`, `p`, `a`, `ul`, `ol`, `li`, `blockquote`, `code`, `pre`, and `figure` are functions in `src/mdx-components.tsx`. There is no separate typography component. `pre` renders `TransformerCopyButton`.
+Element tags `h1`, `h2`, `h3`, `p`, `a`, `ul`, `ol`, `li`, `blockquote`, `code`, `pre`, and `figure` are functions in `src/design-system/components/prose.tsx`. `pre` renders `TransformerCopyButton`.
 
 ## Craft playground
 
@@ -104,4 +105,4 @@ Playground colors stay in `src/features/craft/playground-tokens.css`. `src/featu
 - Motion: the ease-out-quart curve and the fade-in-up animation. Each has a replay control. `@/features/design-system/motion`
 - ButtonSpecimen: every Button variant and size, and a disabled Button. Use Button in the product. `@/features/design-system/button-specimen`
 - CardSpecimen: each Card interaction. Use Card in the product. `@/features/design-system/card-specimen`
-- Content: MDX element styles that render posts and craft essays. Headings, the paragraph, lists, the blockquote, inline code, the code block, and the article image use the map in `src/mdx-components.tsx`. The code block is compiled from an inline sample with the same MDX pipeline posts use. `@/features/design-system/content`
+- Content: MDX element styles that render posts and craft essays. Headings, the paragraph, lists, the blockquote, inline code, the code block, and the article image use Prose. The code block is compiled from an inline sample with the same MDX pipeline posts use. `@/features/design-system/content`

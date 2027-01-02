@@ -8,16 +8,16 @@ interface PostImageProps {
   alt: string;
 }
 
-export default function PostImage({ src, alt }: PostImageProps) {
+export function PostImage({ src, alt }: PostImageProps) {
   return (
-    <div className="col-span-3 md:col-start-2 md:col-span-1 w-full max-w-112.5 sm:max-w-150 lg:max-w-200 my-8 mx-auto">
+    <div className="col-span-3 mx-auto my-8 w-full max-w-112.5 sm:max-w-150 md:col-span-1 md:col-start-2 lg:max-w-200">
       <AspectRatio ratio={16 / 9}>
         <Image
           width={800}
           height={450}
           src={src}
           alt={alt}
-          className="object-cover rounded"
+          className="rounded object-cover"
         />
       </AspectRatio>
     </div>

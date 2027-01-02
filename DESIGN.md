@@ -228,7 +228,7 @@ Lab exhibits (`src/features/lab/exhibits/`) and craft playgrounds (`src/features
 
 ## Components
 
-Reusable components live in `src/design-system/components/`. Button, Card, AspectRatio, Divider, Logo, Container, ThemeToggle, SiteHeader, and SiteFooter each have a metadata file next to the component. Read that file for when not to use the component, limits, allowed classes, and the example.
+Reusable components live in `src/design-system/components/`. Button, Card, AspectRatio, Divider, Logo, Container, ThemeToggle, SiteHeader, SiteFooter, Prose, PostImage, and TransformerCopyButton each have a metadata file next to the component. Read that file for when not to use the component, limits, allowed classes, and the example.
 
 Button `variant` is `default`, `outline`, `secondary`, `ghost`, or `link`. `size` is `default`, `sm`, `lg`, `icon`, or `icon-lg`. `icon` is 36×36px with a 20px icon. `icon-lg` is 40×40px with a 24px icon. Add a variant in `button.tsx`. Header, footer, and hero icon links, the theme toggle, and the MDX copy control use Button. An icon link that should look like Button passes `render={<Link href="..." />}` from `next/link`. `ButtonControl` is the labeled `<button>` inside a craft playground.
 
@@ -247,6 +247,12 @@ ThemeToggle is the only theme control. Its accessible name is `Toggle theme`.
 SiteHeader is the fixed site chrome: Logo, the site name, social icon buttons, and ThemeToggle. Call sites pass `links`. The design-system specimen renders SiteHeader inside a relatively positioned, overflow-clipped frame.
 
 SiteFooter is the site-wide footer under a Divider: a Design system link and social icon buttons. Call sites pass `links`.
+
+Prose is the MDX element map for post and craft essay bodies: headings, paragraphs, links, lists, blockquotes, inline code, code blocks, figures, and PostImage. `MDXContent` compiles the source in `src/features/posts` and renders it through this map. Craft playgrounds are registered on top of the map in `src/mdx-components.tsx`.
+
+PostImage is an MDX article image inside AspectRatio at `16 / 9`.
+
+TransformerCopyButton copies the nearest `pre` in an MDX code block. Prose renders it from `pre`.
 
 `SOCIAL_LINKS` lives in `src/shared/lib/constants.ts`. `renderSocialIcon` lives in `src/design-system/social-icons.tsx` and draws the LinkedIn, GitHub, X, and email glyphs.
 

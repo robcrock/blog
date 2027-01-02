@@ -1,7 +1,7 @@
 import { expect } from "storybook/test";
 
 import preview from "../../../.storybook/preview";
-import TransformerCopyButton from "./transformer-copy-button";
+import { TransformerCopyButton } from "./transformer-copy-button";
 
 function CopyCodeBlock() {
   return (

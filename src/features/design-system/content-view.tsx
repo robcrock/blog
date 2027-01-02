@@ -1,18 +1,18 @@
 import { type ReactNode } from "react";
 
-import { mdxComponents } from "@/mdx-components";
+import { proseComponents } from "@/design-system/components/prose";
 
 function Specimen({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="min-w-0">
-      <p className="text-muted-foreground font-mono text-label">{label}</p>
+      <p className="text-muted-foreground text-label font-mono">{label}</p>
       <div className="mt-4 min-w-0">{children}</div>
     </div>
   );
 }
 
 export function ContentView({ codeSample }: { codeSample: ReactNode }) {
-  const components = mdxComponents;
+  const components = proseComponents;
   const {
     h1: H1,
     h2: H2,
@@ -40,8 +40,7 @@ export function ContentView({ codeSample }: { codeSample: ReactNode }) {
       </Specimen>
       <Specimen label="p">
         <P>
-          Body paragraph with a{" "}
-          <A href="#content">link</A>
+          Body paragraph with a <A href="#content">link</A>
           {", "}
           <strong>strong text</strong>
           {", and "}
