@@ -34,6 +34,11 @@ it("gives every design-system component a meta file and a /design-system specime
     "card-specimen.tsx",
     "aspect-ratio-specimen.tsx",
     "divider-specimen.tsx",
+    "logo-components-specimen.tsx",
+    "container-specimen.tsx",
+    "theme-toggle-specimen.tsx",
+    "site-header-specimen.tsx",
+    "site-footer-specimen.tsx",
   ].map((file) => readFileSync(path.join(here, file), "utf8"));
   const joined = designSystemSources.join("\n");
 

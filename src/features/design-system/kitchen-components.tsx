@@ -2,7 +2,7 @@ import { AspectRatio } from "@/design-system/components/aspect-ratio";
 import { Button } from "@/design-system/components/button";
 import { Card } from "@/design-system/components/card";
 import { Divider } from "@/design-system/components/divider";
-import { renderSocialIcon } from "@/shared/lib/social-icons";
+import { renderSocialIcon } from "@/design-system/social-icons";
 import Link from "next/link";
 
 import { kitchenCopy } from "./kitchen-content";
@@ -123,7 +123,7 @@ export function KitchenComponents() {
 
       <GridCell name="AspectRatio">
         <AspectRatio ratio={16 / 9}>
-          <div className="bg-muted text-muted-foreground flex h-full items-center justify-center text-ui">
+          <div className="bg-muted text-muted-foreground text-ui flex h-full items-center justify-center">
             {kitchenCopy.frame}
           </div>
         </AspectRatio>

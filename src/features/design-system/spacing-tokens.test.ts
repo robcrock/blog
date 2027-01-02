@@ -159,8 +159,11 @@ it("matches breakpoints to the Tailwind theme", () => {
 });
 
 const widthSources: Record<string, readonly string[]> = {
-  "max-w-6xl": ["src/app/layout.tsx", "src/shared/layout/header.tsx"],
-  "max-w-7xl": ["src/shared/layout/container.tsx"],
+  "max-w-6xl": [
+    "src/app/layout.tsx",
+    "src/design-system/components/site-header.tsx",
+  ],
+  "max-w-7xl": ["src/design-system/components/container.tsx"],
   "max-w-2xl": ["src/app/design-system/layout.tsx"],
   "max-w-215": [
     "src/features/posts/pages/posts-detail-page.tsx",
@@ -241,7 +244,7 @@ it("matches page gutters and header spacers to the layout sources", () => {
     classTokens(read("src/app/layout.tsx"), /<body className="([^"]+)"/)
   ).toEqual(expect.arrayContaining(["px-4", "max-w-6xl"]));
 
-  const header = read("src/shared/layout/header.tsx");
+  const header = read("src/design-system/components/site-header.tsx");
   const headerClasses = [...header.matchAll(/className="([^"]+)"/g)].map(
     (match) => match[1]?.split(/\s+/) ?? []
   );
@@ -307,7 +310,9 @@ it("keeps padding, margin, gap, and space on the documented scale", () => {
   }
 
   expect(offenders).toEqual([]);
-  expect(read("src/shared/layout/header.tsx")).toContain("pr-9");
+  expect(read("src/design-system/components/site-header.tsx")).toContain(
+    "pr-9"
+  );
   expect(read("src/features/home/sections/hero-section.tsx")).toContain(
     "md:pt-44"
   );

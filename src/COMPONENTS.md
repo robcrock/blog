@@ -1,6 +1,6 @@
 # Components
 
-Tokens, type roles, spacing, color, documented spacing exceptions, and rationale live in `DESIGN.md`. `src/design-system/scale.ts` is generated from that document. Button, Card, AspectRatio, and Divider rules live in `src/design-system/components/*.meta.ts`.
+Tokens, type roles, spacing, color, documented spacing exceptions, and rationale live in `DESIGN.md`. `src/design-system/scale.ts` is generated from that document. Button, Card, AspectRatio, Divider, Logo, Container, ThemeToggle, SiteHeader, and SiteFooter rules live in `src/design-system/components/*.meta.ts`.
 
 Layers, lowest first, are `src/design-system`, `src/shared`, `src/features`, and `src/app`. A file imports only from its own layer or a lower one.
 
@@ -8,12 +8,12 @@ React components the Next.js app imports. Storybook-only files are not in this l
 
 ## Chrome
 
-- Header: fixed site header with the logo, social icon buttons, and `ThemeSwitcher`. `@/shared/layout/header`
-- Footer: a Design system link and social icon buttons under a `Divider`. `@/shared/layout/footer`
-- Logo: the header mark. Use this for the site mark. `@/shared/brand/logo`
+- SiteHeader: fixed site header with the logo, social icon buttons, and `ThemeToggle`. `@/design-system/components/site-header`
+- SiteFooter: a Design system link and social icon buttons under a `Divider`. `@/design-system/components/site-footer`
+- Logo: the header mark. Use this for the site mark. `@/design-system/components/logo`
 - ThemeProvider: `next-themes` with `attribute="class"`, `defaultTheme="light"`, and `enableSystem={false}`. Mounted in `src/app/layout.tsx`. `@/shared/theme/theme-provider`
-- ThemeSwitcher: the only theme toggle. Its accessible name is `Toggle theme`. `@/shared/theme/theme-switcher`
-- renderSocialIcon: the LinkedIn, GitHub, X, and email icons for `SOCIAL_LINKS`. Use this for those four icons. `@/shared/lib/social-icons`
+- ThemeToggle: the only theme toggle. Its accessible name is `Toggle theme`. `@/design-system/components/theme-toggle`
+- renderSocialIcon: the LinkedIn, GitHub, X, and email icons for `SOCIAL_LINKS`. Use this for those four icons. `@/design-system/social-icons`
 
 ## Actions
 
@@ -23,7 +23,7 @@ React components the Next.js app imports. Storybook-only files are not in this l
 
 ## Layout
 
-- Container: `mx-auto max-w-7xl` around posts, craft, lab, and projects pages. `src/app/layout.tsx` sets `max-w-6xl` on `<body>`, and `Header` uses its own `max-w-6xl` bar. Use `Container` for a new page of that kind. `@/shared/layout/container`
+- Container: `mx-auto max-w-7xl` around posts, craft, lab, and projects pages. Page padding sits on a wrapper. `src/app/layout.tsx` sets `max-w-6xl` on `<body>`, and `SiteHeader` uses its own `max-w-6xl` bar. Use `Container` for a new page of that kind. `@/design-system/components/container`
 - Card: `@/design-system/components/card`. Rules: `card.meta.ts` and the Components section of `DESIGN.md`.
 - AspectRatio: `@/design-system/components/aspect-ratio`. Rules: `aspect-ratio.meta.ts` and the Components section of `DESIGN.md`.
 - Divider: a 1px section or footer rule. `@/design-system/components/divider`. Rules: `divider.meta.ts` and the Components section of `DESIGN.md`.

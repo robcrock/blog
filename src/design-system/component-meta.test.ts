@@ -50,7 +50,12 @@ it("imports every component meta file under src/design-system/components", async
     "aspect-ratio.meta.ts",
     "button.meta.ts",
     "card.meta.ts",
+    "container.meta.ts",
     "divider.meta.ts",
+    "logo.meta.ts",
+    "site-footer.meta.ts",
+    "site-header.meta.ts",
+    "theme-toggle.meta.ts",
   ]);
   for (const file of files) {
     const meta = await loadMeta(file);

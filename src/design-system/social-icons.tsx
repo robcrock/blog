@@ -1,7 +1,8 @@
 import React from "react";
+
+import { SOCIAL_LINKS } from "@/design-system/social-links";
 import { SiGithub, SiX } from "@icons-pack/react-simple-icons";
 import { LucideLinkedin, Mail } from "lucide-react";
-import { SOCIAL_LINKS } from "@/shared/lib/constants";
 
 type IconName = (typeof SOCIAL_LINKS)[number]["icon"];
 
@@ -23,9 +24,9 @@ export function renderSocialIcon({
       return <SiX size={size} />;
     case "Email":
       return <Mail size={size} />;
-    default:
-      // TypeScript should prevent this, but just in case
+    default: {
       const _exhaustive: never = iconName;
       return _exhaustive;
+    }
   }
 }

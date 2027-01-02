@@ -24,8 +24,13 @@ import {
   buttonUsage,
   cardUsage,
   colorUsage,
+  containerUsage,
   dividerUsage,
+  logoUsage,
+  siteFooterUsage,
+  siteHeaderUsage,
   spacingUsage,
+  themeToggleUsage,
   typographyUsage,
 } from "./usage-notes";
 
@@ -154,6 +159,11 @@ export function buildDesignSystemTokens() {
       card: cardUsage,
       aspectRatio: aspectRatioUsage,
       divider: dividerUsage,
+      logo: logoUsage,
+      container: containerUsage,
+      themeToggle: themeToggleUsage,
+      siteHeader: siteHeaderUsage,
+      siteFooter: siteFooterUsage,
     },
     pages: designSystemPages.map((page) => ({
       slug: catalogSlug(page.path),

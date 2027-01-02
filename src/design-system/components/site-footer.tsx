@@ -1,10 +1,10 @@
 import { Button } from "@/design-system/components/button";
 import { Divider } from "@/design-system/components/divider";
-import { SOCIAL_LINKS } from "@/shared/lib/constants";
-import { renderSocialIcon } from "@/shared/lib/social-icons";
+import { renderSocialIcon } from "@/design-system/social-icons";
+import { SOCIAL_LINKS } from "@/design-system/social-links";
 import Link from "next/link";
 
-export default function Footer() {
+export function SiteFooter() {
   return (
     <>
       <Divider />
@@ -12,7 +12,7 @@ export default function Footer() {
         <div className="flex items-center justify-between">
           <Link
             href="/design-system"
-            className="rounded text-ui font-medium text-muted-foreground transition-colors duration-200 hover:text-link focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
+            className="text-ui text-muted-foreground hover:text-link focus-visible:ring-primary rounded font-medium transition-colors duration-200 focus-visible:ring-2 focus-visible:outline-hidden"
           >
             Design system
           </Link>

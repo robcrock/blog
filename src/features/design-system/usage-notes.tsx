@@ -39,6 +39,31 @@ export const dividerUsage = [
   "Don't use Divider for a tile lattice or a full box border.",
 ] as const;
 
+export const logoUsage = [
+  "Use Logo for the site mark in SiteHeader.",
+  "Don't use Logo for a social icon.",
+] as const;
+
+export const containerUsage = [
+  "Use Container for posts, craft, lab, and projects pages.",
+  "Don't use Container for the site chrome bar; that bar is max-w-6xl.",
+] as const;
+
+export const themeToggleUsage = [
+  "Use ThemeToggle as the only light and dark control. Its accessible name is Toggle theme.",
+  "Don't add a second theme control.",
+] as const;
+
+export const siteHeaderUsage = [
+  "Use SiteHeader once, in the root layout.",
+  "Don't add primary nav labels to the header.",
+] as const;
+
+export const siteFooterUsage = [
+  "Use SiteFooter once, in the root layout, under the page content.",
+  "Don't use SiteFooter for previous and next article links.",
+] as const;
+
 export function UsageNotes({ notes }: { notes: readonly string[] }) {
   return (
     <div>

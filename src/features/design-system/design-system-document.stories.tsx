@@ -43,7 +43,9 @@ export const About = meta.story({
       ).toBeVisible();
     }
     await expect(canvas.getAllByText("Card title")[0]).toBeVisible();
-    await expect(canvas.queryByRole("heading", { name: "Together" })).toBeNull();
+    await expect(
+      canvas.queryByRole("heading", { name: "Together" })
+    ).toBeNull();
   },
 });
 
@@ -106,6 +108,21 @@ export const Components = meta.story({
     ).toBeVisible();
     await expect(
       canvas.getByRole("heading", { level: 2, name: "Divider" })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("heading", { level: 2, name: "Logo" })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("heading", { level: 2, name: "Container" })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("heading", { level: 2, name: "ThemeToggle" })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("heading", { level: 2, name: "SiteHeader" })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("heading", { level: 2, name: "SiteFooter" })
     ).toBeVisible();
     await expect(
       canvas.getByRole("heading", { level: 3, name: "Variant" })

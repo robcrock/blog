@@ -24,8 +24,13 @@ import {
   buttonUsage,
   cardUsage,
   colorUsage,
+  containerUsage,
   dividerUsage,
+  logoUsage,
+  siteFooterUsage,
+  siteHeaderUsage,
   spacingUsage,
+  themeToggleUsage,
   typographyUsage,
 } from "./usage-notes";
 
@@ -130,6 +135,11 @@ it("includes the usage notes as plain text", () => {
   expect(tokens.usage.card).toEqual(cardUsage);
   expect(tokens.usage.aspectRatio).toEqual(aspectRatioUsage);
   expect(tokens.usage.divider).toEqual(dividerUsage);
+  expect(tokens.usage.logo).toEqual(logoUsage);
+  expect(tokens.usage.container).toEqual(containerUsage);
+  expect(tokens.usage.themeToggle).toEqual(themeToggleUsage);
+  expect(tokens.usage.siteHeader).toEqual(siteHeaderUsage);
+  expect(tokens.usage.siteFooter).toEqual(siteFooterUsage);
   for (const note of [
     ...colorUsage,
     ...typographyUsage,
@@ -138,6 +148,11 @@ it("includes the usage notes as plain text", () => {
     ...cardUsage,
     ...aspectRatioUsage,
     ...dividerUsage,
+    ...logoUsage,
+    ...containerUsage,
+    ...themeToggleUsage,
+    ...siteHeaderUsage,
+    ...siteFooterUsage,
   ]) {
     expect(typeof note).toBe("string");
     expect(note.length).toBeGreaterThan(0);

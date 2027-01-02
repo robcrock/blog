@@ -2,15 +2,14 @@ import { expect } from "storybook/test";
 
 import preview from "../../../.storybook/preview";
 
-// next/link reads process.env while the module loads.
 if (typeof globalThis.process === "undefined") {
   globalThis.process = { env: {} } as never;
 }
 
-const { default: Footer } = await import("./footer");
+const { SiteFooter } = await import("./site-footer");
 
 const meta = preview.meta({
-  component: Footer,
+  component: SiteFooter,
   parameters: {
     layout: "fullscreen",
   },

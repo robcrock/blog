@@ -1,26 +1,33 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 
-import { SOCIAL_LINKS } from "@/shared/lib/constants";
-import { renderSocialIcon } from "@/shared/lib/social-icons";
+import { Button } from "@/design-system/components/button";
+import { Logo } from "@/design-system/components/logo";
+import { ThemeToggle } from "@/design-system/components/theme-toggle";
+import { renderSocialIcon } from "@/design-system/social-icons";
+import { SOCIAL_LINKS } from "@/design-system/social-links";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import Logo from "@/shared/brand/logo";
-import { Button } from "@/design-system/components/button";
-import { ThemeSwitcher } from "@/shared/theme/theme-switcher";
-
-export default function Header() {
+/**
+ * Site chrome. `placement="static"` is only for the design-system specimen,
+ * so the fixed bar does not cover the docs page. The live site uses the default.
+ */
+export function SiteHeader({
+  placement = "fixed",
+}: {
+  placement?: "fixed" | "static";
+}) {
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const isFixed = placement === "fixed";
 
-  // Show header only after hero section has scrolled off screen
   const [heroInView, setHeroInView] = useState(true);
 
   useEffect(() => {
-    if (!isHome) return;
+    if (!isHome || !isFixed) return;
     const hero = document.getElementById("hero-section");
     if (!hero) return;
     const observer = new IntersectionObserver(
@@ -29,11 +36,11 @@ export default function Header() {
     );
     observer.observe(hero);
     return () => observer.disconnect();
-  }, [isHome]);
+  }, [isHome, isFixed]);
 
-  const headerVisible = !isHome || !heroInView;
+  const headerVisible = !isFixed || !isHome || !heroInView;
 
-  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleLogoClick = (e: MouseEvent<HTMLAnchorElement>) => {
     if (isHome) {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -53,22 +60,25 @@ export default function Header() {
           pointerEvents: headerVisible ? "auto" : "none",
         }}
         // @ts-expect-error - Framer Motion 11 + React 19 type compatibility issue
-        className="fixed left-0 right-0 top-0 z-100 bg-background/95 backdrop-blur-xs"
+        className={
+          isFixed
+            ? "bg-background/95 fixed top-0 right-0 left-0 z-100 backdrop-blur-xs"
+            : "bg-background/95 relative backdrop-blur-xs"
+        }
       >
-        <div className="container relative flex flex-col items-center px-4 py-2 mx-auto max-w-6xl md:flex-row">
-          {/* Logo and name container - appears first on mobile */}
-          <div className="flex gap-1 items-center -ml-2 w-full md:w-auto md:gap-4">
+        <div className="relative container mx-auto flex max-w-6xl flex-col items-center px-4 py-2 md:flex-row">
+          <div className="-ml-2 flex w-full items-center gap-1 md:w-auto md:gap-4">
             <div className="shrink-0">
               <Link
                 href="/"
                 onClick={handleLogoClick}
-                className="block rounded ring-offset-1 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
+                className="focus-visible:ring-primary block rounded ring-offset-1 focus-visible:ring-2 focus-visible:outline-hidden"
               >
                 <Logo className="h-13.5 w-13.5 md:h-17 md:w-17" />
               </Link>
             </div>
 
-            <div className="flex flex-col justify-center items-start min-w-0 shrink-0">
+            <div className="flex min-w-0 shrink-0 flex-col items-start justify-center">
               <h1 className="text-heading self-start font-bold whitespace-nowrap">
                 Robert Crocker
               </h1>
@@ -95,15 +105,22 @@ export default function Header() {
           </div>
         </div>
       </motion.header>
-      <div className="pointer-events-none fixed inset-x-0 top-0 z-101">
-        <div className="container flex justify-end items-center px-4 py-2 mx-auto max-w-6xl h-17.5 md:h-21">
+      <div
+        className={
+          isFixed
+            ? "pointer-events-none fixed inset-x-0 top-0 z-101"
+            : "pointer-events-none relative"
+        }
+      >
+        <div className="container mx-auto flex h-17.5 max-w-6xl items-center justify-end px-4 py-2 md:h-21">
           <div className="pointer-events-auto">
-            <ThemeSwitcher />
+            <ThemeToggle />
           </div>
         </div>
       </div>
-      {/* Spacer so content isn't hidden under the fixed header on non-home pages */}
-      {!isHome && <div className="h-17.5 md:h-21" aria-hidden="true" />}
+      {isFixed && !isHome && (
+        <div className="h-17.5 md:h-21" aria-hidden="true" />
+      )}
     </>
   );
 }
