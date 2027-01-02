@@ -1,15 +1,20 @@
 import * as runtime from "react/jsx-runtime";
 
+import { Prose } from "@/design-system/components/prose";
 import { mdxComponents } from "@/mdx-components";
 import { prettyCodeOptions } from "@/shared/lib/pretty-code-options";
 import { evaluate } from "@mdx-js/mdx";
-import type { MDXContent as MDXContentComponent } from "mdx/types";
+import type {
+  MDXComponents,
+  MDXContent as MDXContentComponent,
+} from "mdx/types";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 
 interface MDXContentProps {
   source: string;
+  components?: MDXComponents;
 }
 
 const compiled = new Map<string, MDXContentComponent>();
@@ -30,15 +35,18 @@ async function compileMdx(source: string): Promise<MDXContentComponent> {
   return Content;
 }
 
-export async function MDXBody({ source }: MDXContentProps) {
+export async function MDXBody({
+  source,
+  components = mdxComponents,
+}: MDXContentProps) {
   const Content = await compileMdx(source);
-  return <Content components={mdxComponents} />;
+  return <Content components={components} />;
 }
 
 export async function MDXContent({ source }: MDXContentProps) {
   return (
-    <div style={{ display: "contents" }}>
+    <Prose>
       <MDXBody source={source} />
-    </div>
+    </Prose>
   );
 }

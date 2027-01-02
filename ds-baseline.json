@@ -41,11 +41,6 @@
       "<button>": 2
     }
   },
-  "src/features/posts/transformer-copy-button.tsx": {
-    "allowed-class": {
-      "group": 1
-    }
-  },
   "src/features/projects/project-card.tsx": {
     "allowed-class": {
       "group/card": 1

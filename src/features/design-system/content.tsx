@@ -1,3 +1,4 @@
+import { proseComponents } from "@/design-system/components/prose";
 import { MDXBody } from "@/features/posts/mdx-content";
 
 import { ContentView } from "./content-view";
@@ -10,5 +11,11 @@ export function example() {
 `;
 
 export async function Content() {
-  return <ContentView codeSample={<MDXBody source={codeSampleSource} />} />;
+  return (
+    <ContentView
+      codeSample={
+        <MDXBody source={codeSampleSource} components={proseComponents} />
+      }
+    />
+  );
 }

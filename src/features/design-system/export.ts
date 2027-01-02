@@ -27,10 +27,13 @@ import {
   containerUsage,
   dividerUsage,
   logoUsage,
+  postImageUsage,
+  proseUsage,
   siteFooterUsage,
   siteHeaderUsage,
   spacingUsage,
   themeToggleUsage,
+  transformerCopyButtonUsage,
   typographyUsage,
 } from "./usage-notes";
 
@@ -164,6 +167,9 @@ export function buildDesignSystemTokens() {
       themeToggle: themeToggleUsage,
       siteHeader: siteHeaderUsage,
       siteFooter: siteFooterUsage,
+      prose: proseUsage,
+      postImage: postImageUsage,
+      transformerCopyButton: transformerCopyButtonUsage,
     },
     pages: designSystemPages.map((page) => ({
       slug: catalogSlug(page.path),

@@ -22,11 +22,14 @@ import { KitchenType } from "./kitchen-type";
 import { LogoComponentsSpecimen } from "./logo-components-specimen";
 import { LogoSpecimen } from "./logo-specimen";
 import { Motion } from "./motion";
+import { PostImageSpecimen } from "./post-image-specimen";
+import { ProseSpecimen } from "./prose-specimen";
 import { RadiusAndShadow } from "./radius-and-shadow";
 import { SiteFooterSpecimen } from "./site-footer-specimen";
 import { SiteHeaderSpecimen } from "./site-header-specimen";
 import { SpacingAndLayout } from "./spacing-and-layout";
 import { ThemeToggleSpecimen } from "./theme-toggle-specimen";
+import { TransformerCopyButtonSpecimen } from "./transformer-copy-button-specimen";
 import { Typography } from "./typography";
 
 const specimens = {
@@ -45,6 +48,9 @@ const specimens = {
   "theme-toggle": ThemeToggleSpecimen,
   "site-header": SiteHeaderSpecimen,
   "site-footer": SiteFooterSpecimen,
+  prose: ProseSpecimen,
+  "post-image": PostImageSpecimen,
+  "transformer-copy-button": TransformerCopyButtonSpecimen,
   content: Content,
   color: KitchenColor,
   type: KitchenType,

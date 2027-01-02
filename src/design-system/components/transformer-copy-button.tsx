@@ -9,7 +9,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 /** Matches `--ease-out-quart` in `src/design-system/tokens.css`. */
 const EASE_OUT_QUART = [0.165, 0.84, 0.44, 1] as const;
 
-const TransformerCopyButton = () => {
+export function TransformerCopyButton() {
   const [copied, setCopied] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const reduceMotion = useReducedMotion();
@@ -59,7 +59,7 @@ const TransformerCopyButton = () => {
       size="icon"
       ref={buttonRef}
       onClick={copy}
-      className="absolute top-4 right-4 group"
+      className="group absolute top-4 right-4"
       aria-label={copied ? "Copied!" : "Copy code"}
     >
       <span className="relative inline-flex size-5">
@@ -94,6 +94,4 @@ const TransformerCopyButton = () => {
       </span>
     </Button>
   );
-};
-
-export default TransformerCopyButton;
+}
